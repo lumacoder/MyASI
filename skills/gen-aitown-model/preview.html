@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AITown 风向庭样件</title>
+<style>
+  body { margin: 0; font: 16px system-ui, sans-serif; color: #1a2440; }
+  canvas { display: block; }
+  form { position: absolute; top: 1rem; left: 1rem; padding: .65rem; background: #f6f8fd; border-radius: .4rem; }
+  label { display: inline-flex; align-items: center; margin-right: .6rem; }
+</style>
+<form>
+  <label>时间（秒） <input id="time" type="range" min="0" step="0.25"> <output id="seconds"></output></label>
+  <label><input id="night" type="checkbox">夜晚</label>
+  <label>视角 <select id="angle"><option value="main">主视</option><option value="back">背面</option><option value="top">顶视</option></select></label>
+</form>
+<script type="importmap">
+  {"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { AITOWN, createModel, liveModels, selfCheck } from './wind-court-sample.js';
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = AITOWN.host.exposure;
+  renderer.shadowMap.enabled = true;
+  document.body.append(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.2, 100);
+  const room = new RoomEnvironment();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const environment = pmrem.fromScene(room, 0.04);
+  scene.environment = environment.texture;
+  room.dispose();
+  pmrem.dispose();
+  const fill = new THREE.HemisphereLight('#f3f6ff', '#c7d0ee');
+  const sun = new THREE.DirectionalLight('#fff3db');
+  sun.position.set(-7.8, 10, -3.6);
+  sun.castShadow = true;
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -11;
+  sun.shadow.camera.right = sun.shadow.camera.top = 11;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.normalBias = 0.04;
+  scene.add(fill, sun);
+
+  const time = document.querySelector('#time');
+  const night = document.querySelector('#night');
+  const angle = document.querySelector('#angle');
+  const seconds = document.querySelector('#seconds');
+  const model = createModel();
+  scene.add(model.object);
+  time.value = model.referenceSeconds;
+  time.max = model.cycleSeconds;
+  const poses = { main: [16, 17, 24], back: [-16, 15, -24], top: [0, 32, 0.0001] };
+
+  function draw(t = Number(time.value), isNight = night.checked, view = angle.value) {
+    model.seek(t);
+    model.setNight(isNight);
+    time.value = model.time;
+    night.checked = isNight;
+    angle.value = view;
+    seconds.value = model.time.toFixed(2);
+    scene.background = new THREE.Color(isNight ? '#19253f' : AITOWN.host.background);
+    scene.environmentIntensity = isNight ? 0.12 : AITOWN.host.environmentIntensity;
+    fill.intensity = isNight ? 0.30 : 2.3;
+    sun.intensity = isNight ? 0.08 : 2.2;
+    camera.position.set(...poses[view]);
+    camera.lookAt(0, 0.8, 0);
+    renderer.render(scene, camera);
+  }
+
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    draw();
+  }
+
+  function dispose() {
+    model.dispose();
+    environment.dispose();
+    sun.dispose();
+    renderer.dispose();
+  }
+
+  const controls = document.querySelector('form');
+  controls.addEventListener('input', () => draw());
+  controls.addEventListener('submit', event => event.preventDefault());
+  addEventListener('resize', resize);
+  addEventListener('pagehide', event => { if (!event.persisted) dispose(); });
+  window.samplePreview = { draw, model, scene, camera, renderer, createModel, liveModels, selfCheck };
+  resize();
+</script>

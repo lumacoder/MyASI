@@ -1,0 +1,11 @@
+{
+  "name": "aitown-external-model-sample",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node smoke.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  }
+}

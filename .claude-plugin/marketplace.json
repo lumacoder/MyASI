@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "gen-aitown-model",
-      "description": "写一个自包含的 ES Module：调用 createModel() 返回 AITown 可用的动画园区模型；只依赖 three@0.186，规范参数与内联工具原样复制，seek 纯函数、selfCheck 门禁。",
-      "version": "0.1.0",
+      "description": "写一个自包含的 ES Module：调用 createModel() 返回 AITown 可用的动画园区模型；只依赖 three@0.186，原样复制 AITOWN、内联工具与 selfCheck；seek 为纯函数并过 selfCheck 门禁。含 v2 click-motion（专门响应点击才开始或续播，默认 null），以及 v2.2 从文字、单图或尺寸板按真实结构与浏览器画面逐阶段验证，并检查实例私有夜景与静态场景。",
+      "version": "2.2.0",
       "source": "./",
       "strict": false,
       "skills": [
