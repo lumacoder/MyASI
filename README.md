@@ -67,7 +67,6 @@ npx skills add lumacoder/myasi --skill mano-asi -g -a codex -y   # Vercel Skills
 | **`mano-code2motion`** | — | `0.5.0` | 395 KB | **代码创作动画与视频**：时间总谱先行、导演简报、18 仓库机制精华、设计帧对照与三门独立像素审阅 | [SKILL.md](skills/mano-code2motion/SKILL.md) |
 | **`mano-3dmodel-gen`** | — | `0.3.0` | 21 KB | **Web 3D 玩具比例工作流**：场景简报 → Three.js / WebGL2 纯函数时间轴 `render(t)` 与 1:1 像素/穿模审核门禁 | [SKILL.md](skills/mano-3dmodel-gen/SKILL.md) |
 | **`myasi`** | — | `0.1.0` | 2 KB | **按名解析与跨端同步元 Skill**：自动查重、别名解析与安全 MCP/CLI 同步 | [SKILL.md](skills/myasi/SKILL.md) |
-| **`town-model-gen`** | — | `0.1.0` | 66 KB | **AITown 建筑与园区 JSON**：生成带 Schema 校验的微缩建筑、街景与大型园区模型 | [SKILL.md](skills/town-model-gen/SKILL.md) |
 | **`gen-aitown-model`** | — | `2.2.0` | 85 KB | **AITown 动画园区模块**：文字、单图或尺寸板 → 自包含 ES Module，`createModel()`，`three@0.186`，`seek` 纯函数、`click-motion` 与 `selfCheck` | [SKILL.md](skills/gen-aitown-model/SKILL.md) |
 | **`hello-myasi`** | `hello` | `0.1.0` | 1 KB | **最小参考模板**：演示 `get / update / remove` 闭环及标准 skill 目录结构 | [SKILL.md](skills/hello-myasi/SKILL.md) |
 

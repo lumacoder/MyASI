@@ -41,7 +41,6 @@
 
 - mano-design 管静态视觉，mano-motion 管动效，mano-code2motion 管代码成片的工作流。
 - mano-3dmodel-gen 管自然语言到 3D 模型：提示词扩写、场景规格、模型词汇、时间轴。要一个 3D 场景时先用本 skill 定场景与模型，再按 mano-code2motion 的交付契约出片。
-- town-model-gen（同仓库）输出可导入 AITown 的模型 JSON（schema 约束的静态建筑/园区数据）；本 skill 输出浏览器里跑的动态 Web 3D 场景与动画。两者互补：要一份能导入的数据用 town-model-gen，要一个会动的场景用本 skill。
 
 ## 未核实的事
 
