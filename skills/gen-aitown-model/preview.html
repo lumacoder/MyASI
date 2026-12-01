@@ -2,94 +2,273 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AITown 风向庭样件</title>
+<title>AITown 独立预览</title>
 <style>
-  body { margin: 0; font: 16px system-ui, sans-serif; color: #1a2440; }
-  canvas { display: block; }
-  form { position: absolute; top: 1rem; left: 1rem; padding: .65rem; background: #f6f8fd; border-radius: .4rem; }
-  label { display: inline-flex; align-items: center; margin-right: .6rem; }
+  body { margin: 0; font: 15px system-ui, sans-serif; color: #1a2440; }
+  main { display: flex; align-items: center; min-height: 100vh; background: #e9edf5; }
+  canvas { display: block; margin-inline: auto; }
+  #reference { width: 50%; max-height: 100vh; object-fit: contain; }
+  details { position: absolute; top: .75rem; left: .75rem; max-width: calc(100vw - 1.5rem); background: #f6f8fd; padding: .55rem; }
+  label { display: inline-flex; align-items: center; margin: .35rem; }
+  input[type="number"] { width: 5rem; }
+  #result { max-height: 40vh; overflow: auto; white-space: pre-wrap; }
 </style>
-<form>
-  <label>时间（秒） <input id="time" type="range" min="0" step="0.25"> <output id="seconds"></output></label>
+<main><img id="reference" hidden alt="原始参考图"></main>
+<details>
+  <summary>预览设置</summary>
+  <label>时间（秒） <input id="time" type="number" min="0" step="any"></label>
   <label><input id="night" type="checkbox">夜晚</label>
   <label>视角 <select id="angle"><option value="main">主视</option><option value="back">背面</option><option value="top">顶视</option></select></label>
-</form>
+  <label>主视机位 JSON <input id="camera" size="48"></label>
+  <label>原始参考图 <input id="file" type="file" accept="image/*"></label>
+  <button id="apply">重绘</button>
+  <button id="check">运行浏览器检查</button>
+  <button id="download">保存当前帧</button>
+  <pre id="result" role="status"></pre>
+</details>
 <script type="importmap">
   {"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
 </script>
 <script type="module">
   import * as THREE from 'three';
   import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-  import { AITOWN, createModel, liveModels, selfCheck } from './wind-court-sample.js';
+  import { checkModel } from './checks.js';
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = AITOWN.host.exposure;
-  renderer.shadowMap.enabled = true;
-  document.body.append(renderer.domElement);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(28, 1, 0.2, 100);
-  const room = new RoomEnvironment();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(room, 0.04);
-  scene.environment = environment.texture;
-  room.dispose();
-  pmrem.dispose();
-  const fill = new THREE.HemisphereLight('#f3f6ff', '#c7d0ee');
-  const sun = new THREE.DirectionalLight('#fff3db');
-  sun.position.set(-7.8, 10, -3.6);
-  sun.castShadow = true;
-  sun.shadow.camera.left = sun.shadow.camera.bottom = -11;
-  sun.shadow.camera.right = sun.shadow.camera.top = 11;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.normalBias = 0.04;
-  scene.add(fill, sun);
-
-  const time = document.querySelector('#time');
-  const night = document.querySelector('#night');
-  const angle = document.querySelector('#angle');
-  const seconds = document.querySelector('#seconds');
-  const model = createModel();
-  scene.add(model.object);
-  time.value = model.referenceSeconds;
-  time.max = model.cycleSeconds;
-  const poses = { main: [16, 17, 24], back: [-16, 15, -24], top: [0, 32, 0.0001] };
-
-  function draw(t = Number(time.value), isNight = night.checked, view = angle.value) {
-    model.seek(t);
-    model.setNight(isNight);
-    time.value = model.time;
-    night.checked = isNight;
-    angle.value = view;
-    seconds.value = model.time.toFixed(2);
-    scene.background = new THREE.Color(isNight ? '#19253f' : AITOWN.host.background);
-    scene.environmentIntensity = isNight ? 0.12 : AITOWN.host.environmentIntensity;
-    fill.intensity = isNight ? 0.30 : 2.3;
-    sun.intensity = isNight ? 0.08 : 2.2;
-    camera.position.set(...poses[view]);
-    camera.lookAt(0, 0.8, 0);
-    renderer.render(scene, camera);
+  const field = id => document.getElementById(id);
+  function fail(error) {
+    window.previewError = String(error);
+    field('result').textContent = String(error);
+    document.querySelector('details').open = true;
   }
 
-  function resize() {
-    renderer.setSize(innerWidth, innerHeight);
-    camera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix();
+  async function start() {
+    const path = new URLSearchParams(location.search).get('model') || './model-starter.js';
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw Error('模型地址必须和预览使用同一本地源');
+    const module = await import(url.href);
+    const { AITOWN, META, createModel } = module;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = AITOWN.host.exposure;
+    renderer.shadowMap.enabled = true;
+    renderer.domElement.addEventListener('webglcontextlost', () => fail('WebGL context lost'));
+    document.querySelector('main').append(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera();
+    const room = new RoomEnvironment();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const environment = pmrem.fromScene(room, 0.04);
+    scene.environment = environment.texture;
+    room.dispose();
+    pmrem.dispose();
+    const fill = new THREE.HemisphereLight('#f3f6ff', '#c7d0ee');
+    const sun = new THREE.DirectionalLight('#fff3db');
+    const [width, depth] = META.lot.size;
+    const scale = Math.max(width, depth);
+    sun.position.set(-scale, scale * 1.6, -scale * 0.5);
+    sun.castShadow = true;
+    sun.shadow.camera.left = sun.shadow.camera.bottom = -scale;
+    sun.shadow.camera.right = sun.shadow.camera.top = scale;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.normalBias = 0.04;
+    scene.add(fill, sun);
+
+    let model = createModel();
+    scene.add(model.object);
+    model.object.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(model.object);
+    const height = bounds.max.y - bounds.min.y;
+    const size = Math.max(scale, height);
+    const autoCamera = { azimuth: 40, elevation: 32, span: 1.3 * size, target: [0, height * 0.36, 0] };
+    field('camera').value = JSON.stringify(autoCamera);
+    field('time').value = model.referenceSeconds;
+    field('time').max = model.cycleSeconds;
+    let locked;
+    let last;
+    function draw(t = Number(field('time').value), night = field('night').checked, view = field('angle').value) {
+      locked = JSON.parse(field('camera').value);
+      if (![locked.azimuth, locked.elevation, locked.span].every(Number.isFinite) ||
+          !(locked.span > 0) || Math.abs(locked.elevation) >= 90 ||
+          !Array.isArray(locked.target) || locked.target.length !== 3 || !locked.target.every(Number.isFinite))
+        throw Error('机位需要 azimuth、elevation、正数 span 和 XYZ target');
+      const reference = field('reference');
+      const aspect = reference.hidden ? innerWidth / innerHeight : reference.naturalWidth / reference.naturalHeight;
+      const maxWidth = reference.hidden ? innerWidth : innerWidth / 2;
+      const pixelHeight = Math.max(1, Math.round(Math.min(innerHeight, maxWidth / aspect)));
+      const pixelWidth = Math.max(1, Math.round(pixelHeight * aspect));
+      renderer.setSize(pixelWidth, pixelHeight);
+      const settings = view === 'top' ? { ...locked, elevation: 89.999, azimuth: 0, target: [0, 0, 0] }
+        : view === 'back' ? { ...locked, azimuth: locked.azimuth + 180 } : locked;
+      const azimuth = THREE.MathUtils.degToRad(settings.azimuth);
+      const elevation = THREE.MathUtils.degToRad(settings.elevation);
+      const radius = Math.max(size, settings.span) * 3;
+      camera.position.set(Math.cos(elevation) * Math.sin(azimuth),
+        Math.sin(elevation), Math.cos(elevation) * Math.cos(azimuth)).multiplyScalar(radius);
+      camera.position.add(new THREE.Vector3(...settings.target));
+      camera.lookAt(...settings.target);
+      camera.left = -settings.span * aspect / 2;
+      camera.right = -camera.left;
+      camera.top = settings.span / 2;
+      camera.bottom = -camera.top;
+      camera.near = 0.01;
+      camera.far = 3 * radius;
+      camera.updateProjectionMatrix();
+
+      model.seek(t);
+      model.setNight(night);
+      field('time').value = model.time;
+      field('night').checked = night;
+      field('angle').value = view;
+      scene.background = new THREE.Color(night ? '#19253f' : AITOWN.host.background);
+      scene.environmentIntensity = night ? 0.12 : AITOWN.host.environmentIntensity;
+      fill.intensity = night ? 0.30 : 2.3;
+      sun.intensity = night ? 0.08 : 2.2;
+      renderer.render(scene, camera);
+      last = { view, camera: settings, position: camera.position.toArray(), width: pixelWidth, height: pixelHeight,
+        reference: reference.hidden ? null : { width: reference.naturalWidth, height: reference.naturalHeight },
+        seconds: model.time, night, revision: THREE.REVISION, exposure: renderer.toneMappingExposure,
+        webgl2: renderer.getContext() instanceof WebGL2RenderingContext };
+      return last;
+    }
+
+    function check(options = {}) {
+      const prior = last;
+      if (options.camera) {
+        field('camera').value = JSON.stringify(options.camera);
+        draw(prior.seconds, prior.night, prior.view);
+      }
+      model.dispose();
+      const scratch = document.createElement('canvas');
+      const ctx = scratch.getContext('2d', { willReadFrequently: true });
+      let report;
+      try {
+        report = checkModel(module, {
+          ...options,
+          pixels(image) {
+            if (!(image instanceof HTMLCanvasElement ||
+                  typeof OffscreenCanvas !== 'undefined' && image instanceof OffscreenCanvas)) return;
+            if (scratch.width !== image.width || scratch.height !== image.height) {
+              scratch.width = image.width;
+              scratch.height = image.height;
+            }
+            ctx.clearRect(0, 0, image.width, image.height);
+            ctx.drawImage(image, 0, 0);
+            return ctx.getImageData(0, 0, image.width, image.height).data;
+          },
+          renderPair(root) {
+            scene.add(root);
+            try { renderer.render(scene, camera); } finally { root.removeFromParent(); }
+          },
+        });
+      } finally {
+        model = createModel();
+        scene.add(model.object);
+        draw(prior.seconds, prior.night, prior.view);
+      }
+      if (report.measurements.cycle) {
+        const frames = observeFrames(prior.night);
+        report.measurements.renderedCycle = frames;
+        if (frames.closure.fraction > 0.001 && frames.replay.fraction <= 0.001)
+          report.work.push({ id: 'rendered-loop-closure', status: 'check-model',
+            detail: '0s and ' + frames.duration + 's differ in ' + frames.closure.changed +
+              ' rendered pixels; same-time repeat changes ' + frames.replay.changed +
+              '. Compare cycle-end, seam-before and seam-after at the same camera and inspect changing surfaces.' });
+        if (frames.replay.fraction > 0.001)
+          report.work.push({ id: 'rendered-loop-closure', status: 'unknown',
+            detail: 'Same-time WebGL readback varied. Inspect before attributing a jump to the loop.' });
+      }
+      return report;
+    }
+
+    function observeFrames(night) {
+      const prior = last;
+      const duration = model.cycleSeconds;
+      const dt = Math.min(0.001, duration / 1000);
+      const gl = renderer.getContext();
+      function frame(seconds) {
+        draw(seconds, night, 'main');
+        const buffer = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+        gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, buffer);
+        return buffer;
+      }
+      function difference(a, b) {
+        let changed = 0;
+        for (let i = 0; i < a.length; i += 4) {
+          if (Math.abs(a[i] - b[i]) > 16 || Math.abs(a[i + 1] - b[i + 1]) > 16 ||
+              Math.abs(a[i + 2] - b[i + 2]) > 16) changed++;
+        }
+        return { changed, fraction: changed / (a.length / 4) };
+      }
+      try {
+        const zero = frame(0), camera = last;
+        const closure = difference(zero, frame(duration));
+        const seam = difference(zero, frame(duration - dt));
+        const adjacent = difference(zero, frame(dt));
+        const replay = difference(zero, frame(0));
+        return { camera, duration, dt, thresholdRgb8: 16, closure, seam, adjacent, replay };
+      } finally {
+        draw(prior.seconds, prior.night, prior.view);
+      }
+    }
+
+    function capture(cameraSettings) {
+      if (cameraSettings) field('camera').value = JSON.stringify(cameraSettings);
+      const prior = last;
+      const T = model.cycleSeconds;
+      const dt = Math.min(0.001, T / 1000);
+      const poses = [['main-day', model.referenceSeconds, false, 'main'],
+        ['main-night', model.referenceSeconds, true, 'main'],
+        ['top', model.referenceSeconds, false, 'top'], ['back', model.referenceSeconds, false, 'back'],
+        ['phase-25', T * 0.25, false, 'main'], ['phase-50', T * 0.5, false, 'main'],
+        ['phase-75', T * 0.75, false, 'main'], ['cycle-end', T, false, 'main'], ['seam-before', T - dt, false, 'main'],
+        ['seam-after', 0, false, 'main']];
+      const settings = {}, images = {};
+      for (const [name, ...args] of poses) {
+        settings[name] = draw(...args);
+        images[name] = renderer.domElement.toDataURL('image/webp');
+      }
+      draw(prior.seconds, prior.night, prior.view);
+      return { settings, images };
+    }
+
+    function update() {
+      try { draw(); } catch (error) { field('result').textContent = String(error); }
+    }
+
+    for (const id of ['apply', 'night', 'angle', 'time'])
+      field(id).addEventListener(id === 'apply' ? 'click' : 'change', update);
+    field('file').addEventListener('change', () => {
+      const reference = field('reference');
+      if (reference.src.startsWith('blob:')) URL.revokeObjectURL(reference.src);
+      const file = field('file').files[0];
+      reference.hidden = true;
+      if (!file) { update(); return; }
+      reference.onload = () => { reference.hidden = false; update(); };
+      reference.src = URL.createObjectURL(file);
+    });
+    field('check').addEventListener('click', () => {
+      try { field('result').textContent = JSON.stringify(check(), null, 2); }
+      catch (error) { field('result').textContent = String(error); }
+    });
+    field('download').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.href = renderer.domElement.toDataURL('image/webp');
+      link.download = META.id + '-' + last.view + '.webp';
+      link.click();
+      field('result').textContent = JSON.stringify(last, null, 2);
+    });
+    addEventListener('resize', update);
+    addEventListener('pagehide', event => {
+      if (event.persisted) return;
+      model.dispose();
+      environment.dispose();
+      sun.dispose();
+      renderer.dispose();
+    });
     draw();
+    window.modelPreview = { draw, check, capture };
   }
 
-  function dispose() {
-    model.dispose();
-    environment.dispose();
-    sun.dispose();
-    renderer.dispose();
-  }
-
-  const controls = document.querySelector('form');
-  controls.addEventListener('input', () => draw());
-  controls.addEventListener('submit', event => event.preventDefault());
-  addEventListener('resize', resize);
-  addEventListener('pagehide', event => { if (!event.persisted) dispose(); });
-  window.samplePreview = { draw, model, scene, camera, renderer, createModel, liveModels, selfCheck };
-  resize();
+  start().catch(fail);
 </script>

@@ -1,9 +1,9 @@
 {
-  "name": "aitown-external-model-sample",
+  "name": "aitown-external-model-kit",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node smoke.mjs"
+    "test": "node check.mjs ./model-starter.js --use use.example.json --required required.example.json"
   },
   "dependencies": {
     "three": "0.186.1"

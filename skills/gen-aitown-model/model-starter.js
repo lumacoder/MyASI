@@ -179,14 +179,62 @@ function decalMat(map, { rough = 0.6 } = {}) {
 
 // ── Canvas 纹理（品牌字标、编号、招牌） ───────────────────────────────────
 const FONT = "'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif";
-function canvasTex(key, w, h, draw, { repeat = false } = {}) {
-  let t = SHARED.tex.get(key); if (t) return t;
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
-  t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  SHARED.tex.set(key, t); return t;
+function instanceCanvas(w, h, { repeat = false, fallback = [255, 255, 255, 255] } = {}) {
+  const canvas = typeof document === 'undefined' ? null : document.createElement('canvas');
+  if (canvas) { canvas.width = w; canvas.height = h; }
+  const context = canvas?.getContext('2d');
+  const texture = context ? new THREE.CanvasTexture(canvas)
+    : new THREE.DataTexture(new Uint8Array(fallback), 1, 1);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  if (repeat) texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.needsUpdate = true;
+  return {
+    texture,
+    redraw(draw) {
+      if (!context) return;
+      context.clearRect(0, 0, w, h);
+      draw(context, w, h);
+      texture.needsUpdate = true;
+    },
+  };
+}
+function canvasTex(key, w, h, draw, options = {}) {
+  let texture = SHARED.tex.get(key);
+  if (!texture) {
+    const surface = instanceCanvas(w, h, options);
+    surface.redraw(draw);
+    texture = surface.texture;
+    SHARED.tex.set(key, texture);
+  }
+  return texture;
+}
+
+// Call once per instance. Register only instance-owned resources with own().
+function modelLifetime(root) {
+  const owned = new Set();
+  let disposed = false;
+  LIVE++;
+  return {
+    own(resource) { owned.add(resource); return resource; },
+    mergeStatic(group) {
+      const geometries = mergeStatic(group);
+      geometries.forEach(geometry => owned.add(geometry));
+      return geometries;
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      root.removeFromParent();
+      root.traverse(node => {
+        if (node.isInstancedMesh || node.isLight && typeof node.dispose === 'function') owned.add(node);
+      });
+      root.clear();
+      owned.forEach(resource => resource.dispose());
+      owned.clear();
+      if (--LIVE === 0) releaseShared();
+    },
+  };
 }
 
 // ── 几何 ─────────────────────────────────────────────────────────────────
@@ -273,21 +321,20 @@ function mergeStatic(root) {
   } return made;
 }
 
-// 场景主体。通过导出脚本拼入 §A、§C、§D 后使用。
+// Edit from META to the end of createModel. Use your own geometry and materials.
 export const META = Object.freeze({
-  id: 'wind-court-sample',
-  name: '风向庭样件',
+  id: 'model-starter',
+  name: '模型骨架',
   type: 'scene',
   version: 1,
-  brand: 'WINDCOURT',
+  brand: 'STUDY',
   lot: { size: [12, 12], footprint: [3, 3], groundY: 0 },
   needsRoad: true,
   entrances: [{ id: 'gate', at: [0, 0, 6], facing: 'south', clearWidth: 4 }],
-  heroes: ['wind-rotor'],
-  parts: ['court-floor', 'court-fence', 'entry-path', 'wind-foot', 'wind-mast',
-    'wind-rotor', 'wind-hub', 'wind-blade', 'rest-ledge', 'wind-marker', 'marker-lamp'],
-  referenceSeconds: 6,
-  budgetEstimate: { estimate: true, triangles: 6600, draws: 24 },
+  heroes: ['mass'],
+  parts: ['ground', 'mass'],
+  referenceSeconds: 0,
+  budgetEstimate: { estimate: true, triangles: 24, draws: 2 },
   events: { 'click-motion': null },
   residentBehavior: { enterable: false },
 });
@@ -295,97 +342,33 @@ export const META = Object.freeze({
 export function createModel() {
   const object = new THREE.Group();
   object.name = META.id;
+  const [w, d] = META.lot.size;
+  const life = modelLifetime(object);
   const colors = AITOWN.palette;
-  const finishes = AITOWN.material.finish;
+  mesh(cg('ground', () => new THREE.BoxGeometry(w, 0.1, d)), toyMat(colors.ground),
+    object, 0, 0.05, 0, { name: 'ground' });
+  mesh(cg('mass', () => new THREE.BoxGeometry(2, 2.6, 1.8)), toyMat(colors.blue),
+    object, 0, 1.4, -1, { name: 'mass' });
+
   const cycleSeconds = 24;
   const referenceSeconds = META.referenceSeconds;
   const sequence = { duration: cycleSeconds, stages: [
-    { id: 'turn', label: '测风轮转动', start: 0, end: 24, focusActor: 'wind-rotor' },
+    { id: 'view', label: '查看', start: 0, end: cycleSeconds, focusActor: 'mass' },
   ] };
-  const focus = { 'wind-rotor': [-1.75, 3.1, -1.2] };
+  const focus = { mass: [0, 1.4, -1] };
   const anchors = { entrance: new THREE.Vector3(...META.entrances[0].at) };
+  let time = referenceSeconds;
 
-  function box(name, w, h, d, r, material, x, y, z) {
-    return mesh(rbox(w, h, d, r, 2), material, object, x, y, z, { name });
-  }
-  const panel = toyMat(colors.panel, finishes.airsideWall);
-  const blue = toyMat(colors.blue, finishes.blueBody);
-  const pavement = toyMat(colors.road, finishes.pavement);
-  box('court-floor', 12, 0.12, 12, 0.025, toyMat(colors.ground, finishes.pavement), 0, 0.06, 0);
-  box('entry-path', 3.8, 0.04, 7.8, 0.014, pavement, 0, 0.14, 2.1);
-  for (const x of [-5.78, 5.78]) box('court-fence', 0.18, 0.64, 11.55, 0.06, panel, x, 0.44, 0);
-  box('court-fence', 11.55, 0.64, 0.18, 0.06, panel, 0, 0.44, -5.78);
-  for (const x of [-3.9, 3.9]) box('court-fence', 3.8, 0.64, 0.18, 0.06, panel, x, 0.44, 5.78);
-  for (const x of [2.5, 4.35]) box('rest-ledge', 0.3, 0.38, 0.62, 0.05, panel, x, 0.31, -2.9);
-  box('rest-ledge', 2.4, 0.16, 0.72, 0.06, blue, 3.42, 0.56, -2.9);
-  const marker = typeof document === 'undefined' ? panel : decalMat(canvasTex('wind-marker', 256, 128, (ctx, w, h) => {
-    ctx.fillStyle = colors.panel;
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = colors.blueDeep;
-    ctx.font = 'bold 46px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('WIND ↗', w / 2, 78);
-    for (let x = 32; x < w; x += 32) ctx.fillRect(x, 98, 3, 17);
-  }));
-  box('wind-marker', 1.16, 0.58, 0.1, 0.025, marker, 2.8, 0.41, -1.8).castShadow = false;
-
-  const mastX = -1.75, mastZ = -1.2;
-  const mastProfile = [[0, 0], [0.19, 0], [0.13, 0.35], [0.09, 2.9], [0.17, 2.98], [0, 2.98]];
-  mesh(lathe('wind-mast', mastProfile, 24), blue, object, mastX, 0.12, mastZ, { name: 'wind-mast' });
-  box('wind-foot', 1.04, 0.19, 1.04, 0.06, panel, mastX, 0.215, mastZ);
-
-  const rotor = new THREE.Group();
-  rotor.name = 'wind-rotor';
-  rotor.position.set(mastX, 3.12, mastZ);
-  rotor.userData.moving = true;
-  object.add(rotor);
-  const hub = lathe('wind-hub', [[0, 0], [0.17, 0], [0.24, 0.13], [0.12, 0.31], [0, 0.36]], 24);
-  mesh(hub, blue, rotor, 0, 0, 0, { name: 'wind-hub' });
-  const blade = rbox(0.62, 0.17, 0.29, 0.07, 2);
-  for (let i = 0; i < 3; i++) {
-    const angle = i * Math.PI * 2 / 3;
-    mesh(blade, panel, rotor, Math.cos(angle) * 0.41, 0.14, Math.sin(angle) * 0.41,
-      { ry: -angle, name: 'wind-blade' });
-  }
-
-  // The lamp's geometry is shared. Its independently mutable material belongs to this instance.
-  const lamp = new THREE.MeshStandardMaterial({
-    color: colors.workLamp, roughness: 0.45, emissive: colors.workLamp, emissiveIntensity: 0,
-  });
-  mesh(rbox(0.30, 0.21, 0.30, 0.05, 2), lamp, rotor, 0, 0.43, 0,
-    { name: 'marker-lamp', shadow: false });
-  const light = new THREE.PointLight(colors.workLamp, 0, 5);
-  light.position.set(0, 0.52, 0);
-  rotor.add(light);
-
-  let time = 0;
-  let disposed = false;
   function seek(seconds) {
     if (!Number.isFinite(seconds)) return;
     time = clamp(seconds, 0, cycleSeconds);
-    rotor.rotation.y = time === cycleSeconds ? 0 : Math.PI * 4 * time / cycleSeconds;
+    // For a loop, evaluate all moving channels from time % cycleSeconds.
   }
-  function setNight(value) {
-    const night = typeof value === 'boolean' ? Number(value) : value;
-    if (!Number.isFinite(night)) return;
-    lamp.emissiveIntensity = AITOWN.material.glow.mid * sat(night);
-    light.intensity = 12 * sat(night);
+  function setNight(_value) {
+    // Update only this instance's lights or owned materials when present.
   }
-  function dispose() {
-    if (disposed) return;
-    disposed = true;
-    object.removeFromParent();
-    object.clear();
-    lamp.dispose();
-    light.dispose();
-    LIVE--;
-    if (LIVE === 0) releaseShared();
-  }
-
-  seek(referenceSeconds);
-  LIVE++;
   return { object, cycleSeconds, referenceSeconds, sequence, focus, anchors,
-    seek, setNight, get time() { return time; }, dispose };
+    seek, setNight, get time() { return time; }, dispose: life.dispose };
 }
 
 export function selfCheck(model, { step = 0.25 } = {}) {

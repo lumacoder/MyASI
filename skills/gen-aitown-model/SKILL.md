@@ -1,16 +1,22 @@
 ---
 name: gen-aitown-model
-description: 写一个自包含的 ES Module：调用 createModel() 返回 AITown 可用的动画园区模型；只依赖 three@0.186，原样复制 AITOWN、内联工具与 selfCheck；seek 为纯函数并过 selfCheck 门禁。含 v2 click-motion（专门响应点击才开始或续播，默认 null），以及 v2.2 从文字、单图或尺寸板按真实结构与浏览器画面逐阶段验证，并检查实例私有夜景与静态场景。
-version: "2.2"
+description: 写一个自包含的 ES Module：调用 createModel() 返回 AITown 可用的动画园区模型；只依赖 three@0.186，原样复制 AITOWN、内联工具与 selfCheck；seek 为纯函数并过 selfCheck 门禁。含 v2 click-motion（专门响应点击才开始或续播，默认 null），以及 v2.2 从文字、单图或尺寸板按真实结构与浏览器画面逐阶段验证，并检查实例私有夜景与静态场景；v2.3–v2.5 提供最小骨架（model-starter.js）、离线 Node/WebGL 检查（check.mjs），以及可选的维护者确认路线要求与作者实测核对。
+version: "2.5"
 ---
 # gen-aitown-model
 
-写一个自包含的 ES Module，调用 `createModel()` 返回 AITown 可用的动画园区模型。
-只依赖 three@0.186；§A 的 `AITOWN` 常量和 §C 的工具函数**原样复制**进你的文件；代码中引用参数名，不另写魔法数字。
+写一个自包含的 ES Module，调用 `createModel()` 返回 AITown 可用的模型。
+ZIP 交付从 `model-starter.js` 复制一份并改场景段。只有本文时，内联 §A、§C、§D。交付 JS 只依赖 three@0.186。
 文件必须完整可运行，不能出现 `...`、`// 省略`、`TODO`。
 默认风格见 §A.1。场景的布局、构造、图案和叙事由输入决定。
 
 ## 版本说明
+
+- v2.5（2026-11-30）：可传入由题面或维护者确认的路线要求，逐项核对作者实测是否覆盖。
+
+- v2.4（2026-11-30）：按实际使用状态复跑路线与承托，补真实像素首尾、几何归属和独立首交后的自纠对照。
+
+- v2.3（2026-11-30）：提供最小骨架、离线运行时、可换模型的 Node/WebGL 检查与原图对照预览。保留 `aitown-model/1`。
 
 - v2.2（2026-11-30）：从文字、单图或尺寸板起步，按真实结构和浏览器画面逐阶段验证。更新实例私有夜景与静态场景的检查口径，保留 `aitown-model/1` 接口和旧事件兼容；附独立试载样件。
 - v2.1（2026-11-28）：收紧 `click-motion` 判定：只登记专门响应点击才开始或续播的动作；新模型默认 `null`；`launch-sequence` 仅作专属点击动作示例，`play-animation` 仅用于明确专供点击且可由整段 `seek` 驱动的动作；修正 `null` 注释。
@@ -34,12 +40,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 ## 从输入开始
 
-1. **定范围。** 用几行 Brief 写主角、用途、场界、米制尺度和「入口 → 服务或作业位 → 离开」等功能关系。把确认条件、观察/推定、冲突分别列出。纯文字用用途、剪影和可指出的识别特征定义验收；单图标可见地标与遮挡，以门或构件等尺度线索估计背面与深度，记录可信范围；尺寸板把尺寸与对应视图和构件绑在一起，先核对单位、投影和净空。冲突时写保留的硬约束、让步和原因，未知项选择可逆假设。
-2. **锁住主视，验证灰模。** 选能重复定位的同名地标（如台角、门槛、支脚、屋脊尖），先用全景锁相机类型、姿位、视野、画幅及裁窗。用顶视、侧背、剖切或隐藏遮挡层，按实际网格变换核对开口、支撑接触、连通地坪、通行净空与扫掠。必要时在已知高度面反投地标，记录与地块/净空同时可达的范围。
-3. **按读图需要完成表面。** 灰模通过后，影响剪影、接触或通行的部分用真实几何；沿面识别的标记和图案用程序纹理或贴花；同角色的静态表面复用材质，动态发光、透明度或纹理变换独立持有。出现图案扭曲或遮挡歧义时，可在预览外壳临时用无光照色标隔离 UV、遮挡与照明，随后恢复正式材料。
-4. **实渲染并回归。** 留灰模和着色关键帧。局部变更后，在原相机与原状态复查改动及已通过的地标、结构和画面。参考图以相同像素比例并排真实浏览器截图，局部用共同裁窗；量取有意义的同名点偏移、测量误差及约束残差。按当前 Brief 检查缩略图、侧背、同一绝对秒的昼夜；有动作时留关键连续帧或可重复播放的时间点，并测首尾、跳转和倒序。静态原图只提供可见状态，动作依据来自需求或另有时间信息的资料。
-
-例｜风向庭从「路人能看懂风向并坐下等候」起步。主角取测风轮，入口、轮座、座沿作同名地标。顶视查入口到座区的净空，侧视查轮座贴地与叶片扫掠；叶片、支柱与座沿走几何，风向刻度走程序图案。缩略图应辨出测风轮，侧背能看见支柱与座沿，交付时写清哪些尺寸取自需求、哪些由作者设定。随包 `wind-court-sample.js` 示范小地块、程序图案与生命周期，可按题面换造型和表现手法。
+1. **读输入，写识别清单。** 有图先实际打开，写下在主视能指认的轮廓、配色、图案或部件以及它们的相对位置、大小、遮挡。每项写成能核对的句子，并给可重复定位的地标。区分实际所见、尺寸板给定和背面推定。纯文字以用途、场界、米制尺度和简短的功能路径起步。
+2. **锁机位，先验证体块。** 用地块角点和主体地标对齐原图与正交预览，记方位、俯角、视幅、目标、画幅，再看入口、承托、通路和场界。真实开口用有缺口的网格，透明门扇仍是实体。有连桥或通路时先连起两端的走面，沿入口和两端发水平射线查阻挡，向下查地面，向上查净空。需要尺寸或接触证据就留坐标。
+3. **做表面，按差距修模型。** 影响轮廓、接触或通行的部分走真实几何；附着在表面的图案可以走程序纹理。先在原图旁打开等宽、等比例的真实 WebGL 主视，逐项指认第 1 步特征，写下具体可见差距（位置、尺寸、剪影、遮挡、对比度或 UV），修改相应几何、材质或纹理，再用原机位和同一秒复验。可临时用无光照材质诊断纹理坐标。保留侧背与同秒昼夜证据。静态参考提供一个可见状态，动画按需求设计。
 
 ---
 
@@ -117,62 +120,11 @@ export const AITOWN = Object.freeze({
 });
 ```
 
-## §A.1 默认主题｜浅薰衣草地坪与蓝白涂装
+## §A.1 默认色材
 
-飞机物流园区提供冷色硬铺装、白色机身和蓝色涂装的基线。建筑工地提供暖沙、干湿混凝土和黄色机械的基线。默认以浅色哑光大面承托蓝白主体，再用材料本色区分用途。以下 HEX 均为源码中的 sRGB 基色。材质表采用参考实现的参数，模型属性采用制作与验收建议。
+`AITOWN.palette` 的 HEX 是 sRGB 基色。默认浅色哑光大面用 `ground`、`panel`、`white`；品牌漆取 `blue` 或同一角色的新色；深蓝用在阴面、框架和小件。铺面、植物、土、玻璃、木材按用途区分。用 §C 的 `toyMat` 搭配 `AITOWN.material.finish`，材质表保留原参数。题面有外观要求时用 `SCENE_COLORS` 记录用途和理由。环境照明与曝光归宿主。
 
-### 共用色板
-
-| 角色 | sRGB | 用在什么地方 |
-|---|---|---|
-| `bg` / `ground` / `groundDeep` | `#DFE6FA` / `#D5DEF7` / `#C3CFF3` | 地块外背景 / 浅薰衣草地坪 / 边带与压深地块。背景由宿主负责 |
-| `white` / `panel` / `shade` | `#F6F8FD` / `#E9EDF8` / `#C9D1EA` | 机身及白色壳面 / 浅板材 / 背板与底面 |
-| `blue` / `roof` / `blueDeep` / `blueLight` | `#3166EA` / `#4A85F0` / `#2448C8` / `#8FB0F7` | 主品牌蓝 / 蓝色屋面 / 涂装阴面与框架 / 宽边和轮毂亮部 |
-| `lane` / `bay`、`yellow` | `#FFFFFF` / `#F2B33A` | 白色车道线。黄色用于泊位线、安全边界和作业机械 |
-| `orange` / `red` / `workLamp` | `#FF8A3D` / `#E5484D` / `#FBF1D4` | 少量路锥或提示 / 红色信号 / 暖白灯罩 |
-| `navy` / `glass` / `tyre` / `chassis` | `#1A2440` / `#22304F` / `#1F2433` / `#2B3248` | 深蓝小件 / 驾驶窗 / 橡胶轮胎 / 底盘 |
-| `green` / `greenDeep` / `trunk` | `#7FDAA0` / `#4FBF7D` / `#B08A6A` | 树冠亮面 / 树冠深部 / 树干。植物绿留给绿化 |
-
-### 两个参考物的专用色
-
-| 参考物 | 色彩角色 | sRGB | 用在什么地方 |
-|---|---|---|---|
-| 飞机物流园区 | `road` / `airsideServiceRoad` | `#E6EAF8` / `#CCD6F4` | 浅色机坪与装卸场 / 略深的服务车道 |
-| 飞机物流园区 | `airsideWall` / `airsideWing` / `airsideSlat` | `#E8ECF7` / `#DCE2F3` / `#DFE4F2` | 微带蓝紫的货站墙 / 比机身暗一阶的机翼 / 卷帘与折板 |
-| 飞机物流园区 | `airsideInterior` / `airsideInteriorDeep` / `airsideWindow` | `#D3D9EE` / `#BCC5E3` / `#9CB2EF` | 装卸门内壁 / 更深的内壁 / 机库和邻楼小窗 |
-| 飞机物流园区 | `airsidePost` / `airsidePane` / `airsideSteel` | `#98A3C6` / `#EEF1FB` / `#C3CBE3` | 围栏立柱和横档 / 半透栏板 / 起落架杆件 |
-| 飞机物流园区 | `teal` / `airsideTealLight` / `airsideTealDeep` | `#21B3A3` / `#8FDCD2` / `#178F83` | 可选 KESTREL 次涂装色。每区选主蓝或青色涂装，统一货站和设备的识别色 |
-| 飞机物流园区 | `cardboard` / `airsidePallet` / `steel` | `#E3B07A` / `#C99A62` / `#A9B3CF` | 纸箱 / 托盘 / 地勤设备剪叉和液压杆 |
-| 建筑工地 | `sand` / `sandCut` / `soil` / `sandLevel` / `soilDeep` | `#F2DFBA` / `#DBA06A` / `#E2B07C` / `#E8C096` / `#D39A62` | 未扰动地表 / 新挖切面 / 松土或坑底 / 压实面 / 深土块 |
-| 建筑工地 | `concrete` / `concreteWet` / `siteBlock` | `#C6C1B8` / `#9A958D` / `#D8D3CA` | 干混凝土 / 湿混凝土 / 砌块 |
-| 建筑工地 | `siteTimber` / `siteRebar` / `siteTrack` / `yellowDeep` | `#DCB27C` / `#3B4055` / `#2A2F40` / `#E0A02E` | 木垫块 / 钢筋 / 履带 / 铲斗与车斗内侧深黄 |
-
-`wall`（`#7FA6F2`）可用来做浅蓝辅板。机场参考货站大墙用 `airsideWall`。工地围挡、值班房和模板沿用白板、蓝边与深色小件，土方和混凝土保留暖色材料本色。
-
-### PBR 材质参数
-
-`rough` 对应 Three.js `roughness`，`metal` 对应 `metalness`。普通实体使用 `MeshStandardMaterial`。标为漆面的角色使用 `MeshPhysicalMaterial`，`clearcoat = 0.35`，`clearcoatRoughness = 0.35`。表中未指定金属度的角色起始值为 `0`。
-
-| 对象 | 参考值与默认用法 | 表面处理 |
-|---|---|---|
-| 机身、机翼、蓝色车身、黄色设备 | 机身 `rough 0.46`，机翼 `0.50`，蓝色车身 `0.48`，黄色设备 `0.50` | 漆面。白机身与略暗机翼分色，品牌漆集中在侧带、尾翼和设备外壳 |
-| 货站外墙、蓝色屋顶、卷帘 | `rough 0.72 / 0.62 / 0.60` | 哑光。墙板用细筋和门洞做出结构节奏，屋面保持整块蓝色 |
-| 机坪和服务路、土坡和松土 | 机坪与道面 `rough 0.95`，土坡与松土 `0.95–0.96` | 程序化色差跟随土层与坡面。标线为贴面，避免闪烁和投影 |
-| 干、湿混凝土 | 干地板 `rough 0.90`，湿地板 `0.28`。设备内干料 `0.85`，湿料漆面 `0.30` | 湿料用深暖灰加窄高光，干后提亮且变哑。工地母版底板用湿度渐变，简版可用两个材质状态 |
-| 装卸纸箱、木托盘和垫木、胶轮、履带 | `rough 0.82 / 0.85 / 0.82 / 0.80` | 都保留哑面。纸箱做折边，轮胎与轮毂分件 |
-| 地勤液压杆、施工钢筋 | 液压杆 `rough 0.42, metal 0.25`。钢筋 `rough 0.55–0.60, metal 0.20` | 银灰杆件和暗钢网用受控反射。飞机起落架若用 `airsideSteel`，母版为 `rough 0.45, metal 0` |
-| 机窗、车窗、建筑窗、半透栏板 | 机窗跟随机身漆面 `rough 0.46`，车窗漆面 `0.12–0.14`，货站深色采光窗 `0.16`，机库和邻楼浅色小窗 `0.40`，栏板 `0.30, opacity 0.55` | 机窗为机身涂装的一部分，车窗靠深色实体和反射。半透栏板关闭 `depthWrite` 和投影 |
-| 地勤与施工设备的前灯、尾灯、警示灯 | 夜间发光强度 `0.22 / 0.35 / 0.90`。新模型白天默认 `0` | 暖白、红、琥珀分档。按夜间状态切换，白天保留灯罩基色 |
-
-外部模型直接调用 `toyMat(AITOWN.palette.airsideWall, AITOWN.material.finish.airsideWall)`。工地湿浇筑面可用 `toyMat(AITOWN.palette.concreteWet, AITOWN.material.finish.slabWet)`。自定义材质只在部件需要独立变化时单独创建，例如浇筑过程中的湿度过渡。
-
-### 模型属性与验收
-
-- **色面**　建筑主视角按可见投影面积检查。浅色主体 ≥55%，品牌色 25–35%，深色 ≤10%，实际发光 ≤5%。每片建筑立面玻璃 ≤20%。这些是制作目标，场地土方、纸箱等保留材料本色。
-- **比例与轮廓**　以 2.2 m 人行门建立尺度。关键道具可在真实尺寸基础上放大 1.3–1.5 倍，普通主体控制在 9 m 内，专用地标按单独 Brief 定高。新作业园区的设备圆角从最短边的 8–20% 取值，楼体从 1–4% 取值。主角做三层体块，拆成底盘或地脚、主壳体、功能附件。缩到 50 px 仍能辨认轮廓。
-- **飞机物流**　用收分翼面、连续截面放样的机身、带轮毂起落架、货站开洞和卷帘给出结构。优先让镜头看清货舱、剪叉平台、挂斗或叉车与货站的交接。白色大面、黄色停位线和暖色货物各有用途。
-- **建筑工地**　保留土面高差、深浅土层、钢筋网孔、白板蓝边模板和湿浇筑面。挖机或自卸车用圆角曲面壳、轮拱或多件履带、液压杆和带暗内面的铲斗，主件补格栅、踏板、把手与编号。让液压动作、料斗和物料落点在同一工序对上。
-- **成像**　共用宿主的 `NeutralToneMapping`、PMREM 和接触阴影。以方位 38°、俯角 36°、垂直 FOV 28° 作为新模型初始验收机位。检查正午、夜间和交接近景。用几何、顶点色和 Canvas 贴花表述纹理，字标贴花关闭投影并用 `polygonOffset`。
+先用入口和承托建立尺度，再按用途选择主角剪影、功能附件和近景细节。缩略图以剪影和相邻色面分辨，近景以几何接触、材质与真实开口分辨。程序贴花视需要关闭投影并用 `polygonOffset`。
 
 ---
 
@@ -405,14 +357,62 @@ function decalMat(map, { rough = 0.6 } = {}) {
 
 // ── Canvas 纹理（品牌字标、编号、招牌） ───────────────────────────────────
 const FONT = "'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif";
-function canvasTex(key, w, h, draw, { repeat = false } = {}) {
-  let t = SHARED.tex.get(key); if (t) return t;
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
-  t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  SHARED.tex.set(key, t); return t;
+function instanceCanvas(w, h, { repeat = false, fallback = [255, 255, 255, 255] } = {}) {
+  const canvas = typeof document === 'undefined' ? null : document.createElement('canvas');
+  if (canvas) { canvas.width = w; canvas.height = h; }
+  const context = canvas?.getContext('2d');
+  const texture = context ? new THREE.CanvasTexture(canvas)
+    : new THREE.DataTexture(new Uint8Array(fallback), 1, 1);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  if (repeat) texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.needsUpdate = true;
+  return {
+    texture,
+    redraw(draw) {
+      if (!context) return;
+      context.clearRect(0, 0, w, h);
+      draw(context, w, h);
+      texture.needsUpdate = true;
+    },
+  };
+}
+function canvasTex(key, w, h, draw, options = {}) {
+  let texture = SHARED.tex.get(key);
+  if (!texture) {
+    const surface = instanceCanvas(w, h, options);
+    surface.redraw(draw);
+    texture = surface.texture;
+    SHARED.tex.set(key, texture);
+  }
+  return texture;
+}
+
+// Call once per instance. Register only instance-owned resources with own().
+function modelLifetime(root) {
+  const owned = new Set();
+  let disposed = false;
+  LIVE++;
+  return {
+    own(resource) { owned.add(resource); return resource; },
+    mergeStatic(group) {
+      const geometries = mergeStatic(group);
+      geometries.forEach(geometry => owned.add(geometry));
+      return geometries;
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      root.removeFromParent();
+      root.traverse(node => {
+        if (node.isInstancedMesh || node.isLight && typeof node.dispose === 'function') owned.add(node);
+      });
+      root.clear();
+      owned.forEach(resource => resource.dispose());
+      owned.clear();
+      if (--LIVE === 0) releaseShared();
+    },
+  };
 }
 
 // ── 几何 ─────────────────────────────────────────────────────────────────
@@ -616,7 +616,7 @@ export const liveModels = () => LIVE;
 - 主角靠轮廓、体块层次、结构与识别特征成立。用车床、挤出、圆角体、放样等适合的程序几何。小图仍能辨认用途，近看能读得出支撑、连接和功能。活动件有用途时写节拍与交接点，绝对秒重算姿态，连续运动可用 `rampTravel`，联动可用 `rodBetween`。静态场景仍保留完整实例接口，`seek` 更新 `time`，姿态固定，扫掠结果可为 `null`。
 - 地块整体在 XZ 场界内，地坪为 0 m；活动件至少退界 0.4 m，并给南侧主入口留净宽 ≥3.6 m。需要接路的入口落在南边线。园区大小按 4 m/格逐轴向上取整，长边 ≤20 格、短边 ≤14 格、面积 ≤260 格。零自带人物，不嵌角色几何、贴片、骨骼和动作。
 - 用 §A.1 的默认色材角色，题面需要额外颜色时以有来由的 `SCENE_COLORS` 记录。颜色与分层服务于剪影、材质和用途；贴花、灯型和近景小件按可读性和题面选择。先实例化重复件，再在永久静止且无需单独选取/命名的子组内 `mergeStatic`。预算报告三角形和绘制数，元数据中以正整数保守估计，可按实测上浮约 20%，仍须符合宿主限制。
-- 只共享不可变几何、材质与贴图，缓存键覆盖构造参数。每个 `createModel` 持有自己的节点、时钟、动作闭包、局部灯和需改变的材质或纹理。新增的程序纹理按需在浏览器 DOM 中创建。使用独立贴图状态时须区分共享与自有的纹理副本。点光和聚光合计至多 8 盏，白天强度为 0。若夜间状态参与动画，`setNight` 后按当前 `time` 重算。
+- 只共享不可变几何、材质与贴图，缓存键覆盖构造参数。每个 `createModel` 持有自己的节点、时钟、动作闭包、局部灯和需改变的材质或纹理。使用 §C 的 `canvasTex` 或 `instanceCanvas` 使浏览器维持程序贴图、裸 Node 用明确的 RGBA 降级创建同一套网格。动态像素或 UV 使用实例私有纹理，`const surface = instanceCanvas(w, h)` 后用 `life.own(surface.texture)` 和 `surface.redraw(draw)`。变昼夜的材质同样由 `life.own` 管理，缓存材质保持共享且不可变。点光和聚光合计至多 8 盏，白天强度为 0。若夜间状态参与动画，`setNight` 后按当前 `time` 重算。
 - `seek(t)` 按秒夹到 `[0, cycleSeconds]`；同样的 t 与昼夜状态得到同样的画面，首尾闭合。只在最外层运动节点上标 `userData.moving`。检查器按步长采样到终点；小于采样间隔的动作或净空变化要加密验证。
 - `dispose()` 可重复调用。首次释放从父节点摘下根组，释放自有几何（含 `mergeStatic` 返回值）、材质、贴图、局部灯阴影资源和实例缓冲（`InstancedMesh.dispose()`）；`LIVE` 加减配对，存活数为 0 时 `releaseShared()`。卸载一个实例后验证另一个仍能渲染与切换。
 
@@ -626,20 +626,31 @@ export const liveModels = () => LIVE;
 - **独立外观评审**用原始输入和可重播版本，按 Brief 判断缩略图识别、主次比例、真实构造、功能可读性和材质表现。参考图并排要保存原图与截图的尺寸、比例、裁窗和同名点；无图时按 Brief 的功能、轮廓、识别条件评审。保留可观察差异和复验结果。
 - **维护者试装**在隔离游戏环境用实际 Three.js、当前地图与宿主 profile。预检格数、接路、旋转、占用与高度，核对 ID 唯一、草稿登记字段和入口映射。以薄适配器接入真实加载分发，保留实例 API、原样转发 `actions`，登记归一化 `events`。环境循环要试跑越过一个周期。若宿主传入累计秒数，由适配层按周期换算为相位，模型仍按 `[0, cycleSeconds]` 采样。验证镇内装配、昼夜/动作、退出和再进入。商品图、管理员审核和发布由维护者按游戏流程单独处理。预览若使用 `createScene` 等包装入口、全局光和渲染器，它们只留在预览外壳。
 
-## 随包试用
+## 离线复跑
 
-完整公共包包含本正文、`wind-court-sample.js`、`package.json`、`smoke.mjs`、`preview.html`。可直接把正文交给生成者，给出需求及允许分享的附件。完整包便于无仓库环境跑样件。生成新模型时保留 §A、§C、§D，替换样件场景主体。样件用于验证接口和独立渲染，正式作品按自己的 Brief 交付。
+1. 解压到工作目录。Node 22+，包内有 Three.js 0.186.1 的所需模块。从 `model-starter.js` 另存 `my-model.js`，改 META、几何和状态。若 kit 单独设为只读，作者工作根目录需要三依赖，例如 `ln -s kit/node_modules node_modules`。给 JS 保留 ESM 上下文。
+2. 运行 `node check.mjs ./my-model.js`。它实跑裸 Node 创建与 `selfCheck`，独立测登记预算、采样状态和双实例卸载。看 JSON 的 `hard` 与 `review`。预算按整件模型可见主通道提交估算，覆盖参考与离散采样的昼夜峰值。宿主剔除、阴影及透明额外通道另计。画面是否过关由实渲染判定。
+3. 在包目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问 `http://127.0.0.1:8000/preview.html?model=./my-model.js`。在预览设置选原始参考图，修改主视机位 JSON，锁定后保存关键帧。运行浏览器检查，再从多角度读图。有 Playwright 和 Chrome 时可执行 `CHROME_PATH=/path/to/chrome node check.mjs ./my-model.js --browser --camera camera.json --output views`。`--camera` 可省，`PLAYWRIGHT_MODULE` 可指向预装的 Playwright ESM 入口。只需普通本地浏览器时用网页按钮。独立预览使用包内成像，镇内 profile 与装配由维护者复验。
+4. 用 `--use use.json` 查用途与承托。从 `use.example.json` 改自己的 XYZ、实际用途和状态。路线点是脚底高度。把地块边入口、门后开放区、桥或坡的接续落点连起来，侧转按真实走线写 waypoint。需要接路的那一段填 `entranceId`，从登记点或向内最多 0.05 m 起测。填实际需求的连续宽、高、可接受台阶、`seconds` 与 `night`。未知的接续或未测状态写 `status: "unknown"` 和原因。装饰、静态或无通路任务按题面注明 `not-applicable`。明确关闭的门只在确实开放的状态下测跨门路径，或把路径终点选在可使用的门前区域并据实说明。透明表面参与探针。
+5. 承托证据选择穿过上下两个命名实体的垂直剖线。填 `above`、`below` 部件名或检查器输出的路径、`at`、上下搜索距离和容许缝隙，复查两个命中点与剖面同一位置。记录未找到的表面。老 `--probes` 可定位任意单线，只能说明那条线的结果。用途检查每约 0.15 m 采样脚底、宽度带和头顶，报告命中、未覆盖的脚点和测试状态。净宽与净高是该路径的样本结果，连续人体扫掠、地图接路和结构承载另验。
+6. 有动作按需加 `--expect-motion`，把所有循环绘制通道按 `time % cycleSeconds` 统一求相位，浏览器真实像素与 Canvas 源分别读回。查看锁机位的 `cycle-end`、`seam-before`、`seam-after`，同时核对中段确有变化。程序新建的几何（包括线框）用 `life.own()` 管理；静态合批优先用 `life.mergeStatic(group)` 自动登记生成的几何。缓存几何归共享，最后一份实例释放时处理。报告未采到的纹理状态或未运行的浏览器。
 
-把包内容解压到空目录。Node 22 或更新版，Three.js 0.186.1 由 npm 安装或从已有依赖复制到 `node_modules/three`。
+### 核对题面要求的路线
+
+题面或维护者先确认必要起点、关键过渡和可使用的目的地。将它们按实际经过顺序写入 `required.json`，与作者的 `use.json` 一起运行。用 `required.example.json` 看格式。每个 `checkpoint` 给脚底 XYZ 和可选 `radius`（默认 0.25 m），路线给所需 `width`、`height`，面向动态开闭时给 `seconds` 或 `night`。若许可从侧面落地，可将侧转与落点作为要求的一部分。若允许一条路线止于门前，将门前作为目的地。用途待澄清写 `status: "unknown"` 与原因。无公共通路时由题面或维护者确认 `not-applicable`。
 
 ```sh
-npm install --no-audit --no-fund
-npm test
-python3 -m http.server 8000 --bind 127.0.0.1
+node check.mjs ./my-model.js --use use.json --required required.json --browser
 ```
 
-打开 `http://127.0.0.1:8000/preview.html`，试切同一秒的昼夜，拖动时间到开头、末尾及已看过的时刻。浏览器 import map 指向包目录中的 Three.js（包括 `three.core.js` 和 addons）。独立预览的灯与相机记录在外壳，镇内另行试装。
+在 `measurements.requiredUse` 复查同一条实测路线的有序点、脚底范围、宽高和状态。缺文件、缺终点、证据太窄或开闭状态不同都留作待核。作者若声明门关闭，门前段的局部测量仍可留存，跨门要求仍按原题面核对。覆盖完整时继续查看几何结果和命中点。该检查先匹配声明的脚底折线，再用同一顺序的实际地面命中确认高度和位置；完整通行和实际地图接路由维护者复验。
 
----
+### 首交后自主复验
+
+独立首交保存 JS、锁定相机、用途声明、检查 JSON 和主视图。返工开始先跑一遍同样的命令，浏览器检查输出保存整份，定位优先顺序：
+
+1. `hard` 先修，再处理 `work` 里与承诺用途或关键画面直接相关的 `check-model`。点击/注册状态、门与接续、实体接触、循环和资源先于花色与装饰。修对应模型构件或声明的可用状态。用相同用途探针与相机复跑；明确未知和缺证据。
+2. 从锁机位并排里选最影响识别的一处具体差距，记实际部位与原因。回到几何、UV、纹理或材质做修正，再拍同一帧；保留前后两张图与结论。关键问题仍存在时留作交付事项。
+3. 用同一条命令加 `--before submission-1/check.json` 输出首交/当前的模型摘要以及硬项、待修项和未证实项。核对 `sameEvidence`。如果覆盖条件改变，先按现有证据重跑首交再比较。旧报告只保留历史。交付说明记读到了哪条反馈、改了哪个部件、用哪个新报告和同机位帧证实。
 
 **← 在这一行后面写你的场景需求**

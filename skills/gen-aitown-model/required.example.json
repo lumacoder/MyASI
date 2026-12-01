@@ -1,0 +1,16 @@
+{
+  "routes": [
+    {
+      "id": "public-paving",
+      "checkpoints": [
+        { "id": "lot-edge", "at": [0, 0.1, 6] },
+        { "id": "paving-junction", "at": [0, 0.1, 4] },
+        { "id": "forecourt", "at": [0, 0.1, 2] }
+      ],
+      "width": 0.7,
+      "height": 2,
+      "seconds": 0,
+      "night": 0
+    }
+  ]
+}

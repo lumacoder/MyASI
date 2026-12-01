@@ -12,7 +12,7 @@
   },
   "skills": {
     "gen-aitown-model": {
-      "description": "写一个自包含的 ES Module：调用 createModel() 返回 AITown 可用的动画园区模型；只依赖 three@0.186，原样复制 AITOWN、内联工具与 selfCheck；seek 为纯函数并过 selfCheck 门禁。含 v2 click-motion（专门响应点击才开始或续播，默认 null），以及 v2.2 从文字、单图或尺寸板按真实结构与浏览器画面逐阶段验证，并检查实例私有夜景与静态场景。",
+      "description": "写一个自包含的 ES Module：调用 createModel() 返回 AITown 可用的动画园区模型；只依赖 three@0.186，原样复制 AITOWN、内联工具与 selfCheck；seek 为纯函数并过 selfCheck 门禁。含 v2 click-motion（专门响应点击才开始或续播，默认 null），以及 v2.2 从文字、单图或尺寸板按真实结构与浏览器画面逐阶段验证，并检查实例私有夜景与静态场景；v2.3–v2.5 提供最小骨架（model-starter.js）、离线 Node/WebGL 检查（check.mjs），以及可选的维护者确认路线要求与作者实测核对。",
       "tags": [
         "aitown",
         "3d-model",
@@ -23,14 +23,14 @@
         "model-generation",
         "self-check"
       ],
-      "version": "2.2.0",
+      "version": "2.5.0",
       "path": "skills/gen-aitown-model",
       "clients": [
         "*"
       ],
       "profiles": [],
       "license": "MIT",
-      "size_kb": 85
+      "size_kb": 129
     },
     "hello-myasi": {
       "description": "示例 / 模板 skill（不是真实工具）。只在用户明确说 hello-myasi、要演示或测试 myasi 的 get / update / remove 流程时使用；新建自己的 skill 时可以照着它的结构写，或直接运行 myasi new <name>。",
