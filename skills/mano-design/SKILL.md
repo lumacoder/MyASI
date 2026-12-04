@@ -1,7 +1,7 @@
 ---
 name: mano-design
 description: >-
-  当需要生成、重做、评审或修复任何类型的 Web/App 界面（落地页、SaaS 控制台、后台看板、工作流、电商、内容/文档、移动 H5、数据可视化、表单引导、AI 聊天、作品集、3D/游戏等），且要求好看、有创意、交互友好、不像 AI 做的时使用。两层把关：①视觉与创意——识别页面原型与模式、逐区块对标主流基准、写风格规格、按行业/受众自动选主题（中国传统材质改用 16 套传统色的面积比；叙事和电影感改用 10 套深时四色竖向渐变）、做一个领域签名可视化/交互、截图对照苛刻评审、0—10 视觉评分 ≥8 才交付；②交互正确性——组件选型（开关不做成下拉、同级视图用左右 Tabs）、状态、对比度、点击区、中文文案，用 ui_lint/browser_check 检查。含自测用例与 RSI 自我改进回路。也用于把「高级感、有创意、流畅」等模糊要求翻译成规格。
+  当需要生成、重做、评审或修复任何类型的 Web/App 界面（落地页、SaaS 控制台、后台看板、工作流、电商、内容/文档、移动 H5、数据可视化、表单引导、AI 聊天、作品集、3D/游戏等），且要求好看、有创意、交互友好、不像 AI 做的时使用。两层把关：①视觉与创意——识别页面原型与模式、逐区块对标主流基准、写风格规格、按行业/受众自动选主题（中国传统材质改用 16 套传统色的面积比；叙事和电影感改用 10 套深时四色竖向渐变；海洋和潜水改用 10 套深潜四色竖向渐变）、做一个领域签名可视化/交互、截图对照苛刻评审、0—10 视觉评分 ≥8 才交付；②交互正确性——组件选型（开关不做成下拉、同级视图用左右 Tabs）、状态、对比度、点击区、中文文案，用 ui_lint/browser_check 检查。含自测用例与 RSI 自我改进回路。也用于把「高级感、有创意、流畅」等模糊要求翻译成规格。
 ---
 # Mano-Design｜视觉 + 交互体验把关
 > 相对路径基于本 skill 目录；只在需要时读取引用文件。大 JSON 用脚本查询，不通读。
@@ -25,6 +25,7 @@ description: >-
 | 主题 | `python3 scripts/theme.py --pick "<行业 受众>" --mode Operate`；`--css <id>` |
 | 中国传统色（16 套面积模板） | `capabilities/chinese-palettes.md`；`python3 scripts/theme.py --palette-pick "<用途>"`；`--palette <id 或中文名>` |
 | 深时渐变（10 套，180° 四色） | `capabilities/deeptime-palettes.md`；`python3 scripts/theme.py --deeptime-pick "<世界>"`；`--deeptime <id 或中文名>` |
+| 深潜渐变（10 套，180°，停在 0/33/67/100） | `capabilities/ocean-palettes.md`；`python3 scripts/theme.py --ocean-pick "<深度>"`；`--ocean <id 或中文名>` |
 | 领域创意 | `visual/creative-patterns.json`（51 个签名模式） |
 | 截图对照 + 评审提示 | `python3 scripts/visual_capture.py <页面> --views ... --archetype 主,次 --dark --mobile` |
 | 视觉评分门禁 | `visual/rubric.md`；`python3 scripts/visual_score.py score.json --check-files` |
@@ -44,7 +45,7 @@ description: >-
 2. **原型**：`archetype.py` → 主原型（外壳）+ 次原型（局部）+ 模式。
 3. **基准**：整页 + 逐区块各找参考，写「借什么」；只借思路不抄。
 4. **风格规格**：填 DESIGN.md-lite（材质隐喻、4—6 色、字阶、布局线框、签名、动效预算、不做什么）。
-5. **主题**：未指定 → `theme.py --pick`，说明理由；语义色不与品牌色撞；明暗两套。传统材质先 `--palette-pick`，命中就用那一套的面积比。叙事、电影感、地球史、夜间城市先 `--deeptime-pick`，命中就用那一条 180° 渐变。两套模板不要叠在同一页。
+5. **主题**：未指定 → `theme.py --pick`，说明理由；语义色不与品牌色撞；明暗两套。传统材质先 `--palette-pick`，命中就用那一套的面积比。叙事、电影感、地球史、夜间城市先 `--deeptime-pick`，命中就用那一条 180° 渐变。潜水、珊瑚、水下、海岸先 `--ocean-pick`，命中就用那一条按 0/33/67/100 停靠的 180° 渐变。三套模板不要叠在同一页。
 6. **创意 pass**：从 `creative-patterns.json` 选 1 个签名，写交互与降级。
 7. **反默认自审**：对照 `visual-design.md` ⑥ 清单改掉「默认」。
 8. **组件决策 + 实现**：先出组件决策 JSON，再用主流组件与 token 实现，补齐 8 种状态。

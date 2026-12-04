@@ -30,6 +30,7 @@
 | ④ 主题按行业/受众 | refero（真实产品配色）、taste-skill、frontend-design（AI 默认色避让） |
 | ④b 传统材质用面积比，而不是五个等宽色 | [keva7in 16 套效果卡](https://x.com/keva7in/status/2128453066437660935)：背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9；浅色只铺面。落到 `visual/chinese-palettes.json`、`capabilities/chinese-palettes.md`、`theme.py --palette` |
 | ④c 叙事页用一条竖向渐变 | [Breajklo 10 套深时卡](https://x.com/Breajklo/status/2128452358619484545)：180°，FROM → 两个 VIA → TO，字坐在 TO 上。落到 `visual/deeptime-palettes.json`、`capabilities/deeptime-palettes.md`、`theme.py --deeptime` |
+| ④d 水下页用一条按深度停下的渐变 | [yasirahmadnoori 10 套深潜卡](https://x.com/yasirahmadnoori/status/2128422484319838301)：180°，停在 0% / 33% / 67% / 100%，字坐在 TO 上。落到 `visual/ocean-palettes.json`、`capabilities/ocean-palettes.md`、`theme.py --ocean` |
 | ⑤ 领域创意 pass（一个记忆点） | frontend-design（boldness in one place）、scrolltide/snapblocks/scrollshaders（素材）、huashu |
 | ⑥ 反默认自审 | frontend-design 聚类清单、hallmark Floor、impeccable 禁令、unslop signs.md |
 | ⑥b 改多少（重度/轻度/无 slop） | unslop「Decide how much to change」 |

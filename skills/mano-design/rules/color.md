@@ -13,4 +13,7 @@
 - 一页一套。板上没有的色相，语义色退回正文色，状态靠图标和文字，不要再加一套荧光红绿。
 
 ## 深时：一条 180° 渐变
-10 套在 `visual/deeptime-palettes.json`，用法在 `capabilities/deeptime-palettes.md`。FROM 在顶，两个 VIA 在中段，TO 在底。渐变是画面，正文坐在 TO 上并过 AA。不要把四个色标拆成四个按钮，也不要和传统色的面积比叠在同一页。
+10 套在 `visual/deeptime-palettes.json`，用法在 `capabilities/deeptime-palettes.md`。FROM 在顶，两个 VIA 在中段，TO 在底。渐变是画面，正文坐在 TO 上并过 AA。不要把四个色标拆成四个按钮，也不要和传统色的面积比、深潜的深度剖面叠在同一页。
+
+## 深潜：一条按深度停下的 180° 渐变
+10 套在 `visual/ocean-palettes.json`，用法在 `capabilities/ocean-palettes.md`。FROM 在顶，两个 VIA 在 33% 和 67%，TO 在 100%。渐变是水，正文坐在 TO 上并过 AA。温度、气压和光是这一深度的说明，不是另一套颜色。

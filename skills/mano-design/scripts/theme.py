@@ -10,7 +10,10 @@
   python3 scripts/theme.py --deeptime                                           # 10 套深时四色渐变
   python3 scripts/theme.py --deeptime-pick "冰期"                               # 按世界挑一套
   python3 scripts/theme.py --deeptime molten                                    # 180° 渐变 + 坐在 TO 上的明暗 token
-  python3 scripts/theme.py --check                                              # 主题、传统色、深时 WCAG 实测，失败退出 1
+  python3 scripts/theme.py --ocean                                              # 10 套深潜四色渐变
+  python3 scripts/theme.py --ocean-pick "珊瑚"                                  # 按深度挑一套
+  python3 scripts/theme.py --ocean coral-reef                                   # 0/33/67/100 的 180° 渐变
+  python3 scripts/theme.py --check                                              # 主题、传统色、深时、深潜 WCAG 实测，失败退出 1
 """
 import argparse
 import json
@@ -22,6 +25,7 @@ from _common import ROOT, utf8_stdio  # noqa: E402
 THEMES = ROOT / "visual" / "themes.json"
 PALETTES = ROOT / "visual" / "chinese-palettes.json"
 DEEPTIME = ROOT / "visual" / "deeptime-palettes.json"
+OCEAN = ROOT / "visual" / "ocean-palettes.json"
 ROLES = ("background", "ink", "primary", "accent", "auxiliary")
 TEXT_PAIRS = [("foreground", "background", 4.5), ("foreground", "card", 4.5), ("muted-foreground", "background", 4.5),
               ("muted-foreground", "card", 4.5), ("muted-foreground", "muted", 4.0), ("primary-foreground", "primary", 4.5),
@@ -497,6 +501,83 @@ def deeptime_css(doc, p):
     return head + "\n" + css({"id": p["id"], "metaphor": p["metaphor"], "light": light, "dark": dark})
 
 
+def load_ocean():
+    return json.loads(OCEAN.read_text(encoding="utf-8"))
+
+
+def ocean_gradient(p):
+    return "linear-gradient(180deg, %s 0%%, %s 33%%, %s 67%%, %s 100%%)" % (
+        p["from"], p["via"][0], p["via"][1], p["to"])
+
+
+def derive_ocean(p):
+    """和深时同一套推导：字坐在 TO 上，渐变不改色。停靠点按卡片写成 0/33/67/100。"""
+    light, dark, meta = derive_deeptime(p)
+    g = ocean_gradient(p)
+    light["gradient"] = dark["gradient"] = g
+    return light, dark, meta
+
+
+def check_ocean(doc=None):
+    doc = doc or load_ocean()
+    errs = []
+    if doc.get("angle") != 180:
+        errs.append("深潜渐变角度应为 180")
+    if doc.get("stops") != [0, 33, 67, 100]:
+        errs.append("深潜停靠点应为 0/33/67/100")
+    if len(doc["palettes"]) != 10:
+        errs.append("深潜应有 10 套，实际 %d" % len(doc["palettes"]))
+    by = {}
+    for p in doc["palettes"]:
+        by[p["id"]] = p
+        hx = [p["from"]] + list(p["via"]) + [p["to"]]
+        if len(hx) != 4 or any(len(c) != 7 or not c.startswith("#") for c in hx):
+            errs.append("%s 色标不是 4 个 hex" % p["id"])
+            continue
+        light, dark, _meta = derive_ocean(p)
+        errs.extend(check([{"id": "ocean-" + p["id"], "light": light, "dark": dark}]))
+        if "33%" not in light.get("gradient", "") or "67%" not in light.get("gradient", ""):
+            errs.append("%s 渐变没有按 33/67 停靠" % p["id"])
+        if p["from"] not in light.get("gradient", "") or p["to"] not in light.get("gradient", ""):
+            errs.append("%s 渐变没有保住首尾原色" % p["id"])
+    if by.get("sunlit", {}).get("to") != "#95edd8":
+        errs.append("日光的底色应为 #95edd8")
+    reef = by.get("coral-reef", {})
+    if reef.get("via", [None, None])[1] != "#14c1ef" or reef.get("to") != "#15baf1":
+        errs.append("珊瑚礁的 67% 应为 #14c1ef，底应为 #15baf1")
+    deep = by.get("challenger-deep", {})
+    if deep.get("via", [None])[0] != "#00163b" or deep.get("to") != "#000b26":
+        errs.append("挑战者深渊的第一个 VIA 应为 #00163b，底应为 #000b26")
+    return errs
+
+
+def ocean_pick(doc, text):
+    text = text.lower()
+    rows = []
+    for p in doc["palettes"]:
+        hits = [w for w in p["fits"] if w.lower() in text]
+        score = 3 * len(hits)
+        if p["name"].lower() in text or p["name_zh"] in text or p["depth"].lower() in text:
+            score += 6
+        rows.append((score, hits, p))
+    rows = [r for r in rows if r[0] > 0]
+    rows.sort(key=lambda r: -r[0])
+    return [{"id": p["id"], "name": p["name"], "name_zh": p["name_zh"], "score": s, "matched": hits,
+             "depth": p["depth"], "conditions": p["conditions"], "metaphor": p["metaphor"]} for s, hits, p in rows[:3]]
+
+
+def ocean_css(doc, p):
+    light, dark, meta = derive_ocean(p)
+    head = "\n".join([
+        "/* %s %s（%s）%s */" % (p["depth"], p["name"], p["name_zh"], p["metaphor"]),
+        "/* %s · %s · %s */" % (doc["series"], p["world"], p["conditions"]),
+        "/* 180°：%s 0%% → %s 33%% → %s 67%% → %s 100%%。渐变是水，字坐在 TO 上。 */" % (
+            p["from"], p["via"][0], p["via"][1], p["to"]),
+        "/* 按钮角色：%s。 */" % meta["button"],
+    ])
+    return head + "\n" + css({"id": p["id"], "metaphor": p["metaphor"], "light": light, "dark": dark})
+
+
 def css(t):
     def block(sel, tok):
         lines = [f"{sel} {{"]
@@ -521,17 +602,35 @@ def main(argv=None):
     ap.add_argument("--palette-pick")
     ap.add_argument("--deeptime", nargs="?", const="", default=None)
     ap.add_argument("--deeptime-pick")
+    ap.add_argument("--ocean", nargs="?", const="", default=None)
+    ap.add_argument("--ocean-pick")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     themes = load()
     if a.check:
-        errs = check(themes) + check_palettes() + check_deeptime()
+        errs = check(themes) + check_palettes() + check_deeptime() + check_ocean()
         for e in errs:
             print("✗ " + e)
         n_pal = len(load_palettes()["palettes"])
         n_dt = len(load_deeptime()["palettes"])
-        print(f"主题 {len(themes)} 个、传统色 {n_pal} 套、深时 {n_dt} 套，对比度检查{'通过' if not errs else f'失败 {len(errs)} 处'}")
+        n_oc = len(load_ocean()["palettes"])
+        print(f"主题 {len(themes)} 个、传统色 {n_pal} 套、深时 {n_dt} 套、深潜 {n_oc} 套，对比度检查{'通过' if not errs else f'失败 {len(errs)} 处'}")
         return 1 if errs else 0
+    if a.ocean is not None or a.ocean_pick:
+        doc = load_ocean()
+        if a.ocean_pick:
+            print(json.dumps(ocean_pick(doc, a.ocean_pick), ensure_ascii=False, indent=1))
+            return 0
+        if a.ocean:
+            p = next((p for p in doc["palettes"] if p["id"] == a.ocean or p["name"].lower() == a.ocean.lower() or p["name_zh"] == a.ocean), None)
+            if not p:
+                print("未知深潜配色；--ocean 查看", file=sys.stderr)
+                return 2
+            print(ocean_css(doc, p))
+            return 0
+        for p in doc["palettes"]:
+            print(f"{p['index']:2} {p['id']:16} {p['name_zh']:6} {p['depth']:8} {p['metaphor']}")
+        return 0
     if a.deeptime is not None or a.deeptime_pick:
         doc = load_deeptime()
         if a.deeptime_pick:
