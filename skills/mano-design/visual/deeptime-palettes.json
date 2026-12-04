@@ -1,0 +1,234 @@
+{
+ "note": "10 套深时配色。每套 4 个色标，角度 180°：FROM 在上，两个 VIA 在中段，TO 在下，也是名字所在的底色。色值来自 @Breajklo 效果卡上的 FROM / VIA / TO 标注。这是一条竖向渐变，不是五个等宽角色，也不和中国传统色的面积比混用。",
+ "source": {
+  "post": "https://x.com/Breajklo/status/2128452358619484545",
+  "author": "@Breajklo",
+  "extracted": "2026-12-04"
+ },
+ "series": "deep time, one planet, ten earths",
+ "angle": 180,
+ "palettes": [
+  {
+   "id": "molten",
+   "index": 1,
+   "name": "Molten",
+   "name_zh": "熔融",
+   "when": "-4.5 B yr",
+   "world": "Hadean magma ocean, 4–6 h day",
+   "metaphor": "岩浆海是底，橙色只在中段烧一下。",
+   "fits": [
+    "熔岩",
+    "火山",
+    "起源",
+    "地心",
+    "热",
+    "岩浆"
+   ],
+   "from": "#2a1522",
+   "via": [
+    "#5c1a16",
+    "#db5a22"
+   ],
+   "to": "#2a0f0f"
+  },
+  {
+   "id": "first-life",
+   "index": 2,
+   "name": "First Life",
+   "name_zh": "初生",
+   "when": "-3.5 B yr",
+   "world": "Archean stromatolites, no free oxygen",
+   "metaphor": "浅滩日出，绿只落到水里。",
+   "fits": [
+    "生命",
+    "海洋",
+    "浅滩",
+    "晨",
+    "微生物"
+   ],
+   "from": "#fce8d2",
+   "via": [
+    "#f6cca6",
+    "#d3d3a8"
+   ],
+   "to": "#92bba2"
+  },
+  {
+   "id": "oxygen",
+   "index": 3,
+   "name": "Oxygen",
+   "name_zh": "氧气",
+   "when": "-2.4 B yr",
+   "world": "Proterozoic, first oxygen, iron rusts",
+   "metaphor": "铁锈红铺开，氧是后来才有的。",
+   "fits": [
+    "氧",
+    "锈",
+    "红土",
+    "地质",
+    "氧化"
+   ],
+   "from": "#f8dbcb",
+   "via": [
+    "#edad8e",
+    "#d6805e"
+   ],
+   "to": "#c26248"
+  },
+  {
+   "id": "snowball",
+   "index": 4,
+   "name": "Snowball",
+   "name_zh": "雪球",
+   "when": "-650 M yr",
+   "world": "Cryogenian, ice to the equator, −50 °C avg",
+   "metaphor": "冰盖到赤道，整页只留冷蓝。",
+   "fits": [
+    "冰",
+    "雪",
+    "冷",
+    "极地",
+    "冰川"
+   ],
+   "from": "#f7fafc",
+   "via": [
+    "#dfedf7",
+    "#b3d2ea"
+   ],
+   "to": "#7faad3"
+  },
+  {
+   "id": "first-eyes",
+   "index": 5,
+   "name": "First Eyes",
+   "name_zh": "初眼",
+   "when": "-520 M yr",
+   "world": "Cambrian, life explodes, trilobites",
+   "metaphor": "浅海突然有了眼睛，青在水下。",
+   "fits": [
+    "寒武",
+    "海洋",
+    "生物",
+    "三叶虫",
+    "青"
+   ],
+   "from": "#d7f7f1",
+   "via": [
+    "#9be5dd",
+    "#4fc3c3"
+   ],
+   "to": "#2e98b0"
+  },
+  {
+   "id": "coal-forest",
+   "index": 6,
+   "name": "Coal Forest",
+   "name_zh": "煤林",
+   "when": "-300 M yr",
+   "world": "Carboniferous, ~35% oxygen, giant insects",
+   "metaphor": "密林压成煤，绿色往下沉。",
+   "fits": [
+    "森林",
+    "煤",
+    "暗绿",
+    "昆虫",
+    "石炭"
+   ],
+   "from": "#4c7769",
+   "via": [
+    "#2f5e48",
+    "#284a2e"
+   ],
+   "to": "#141f14"
+  },
+  {
+   "id": "last-sunset",
+   "index": 7,
+   "name": "Last Sunset",
+   "name_zh": "末次日落",
+   "when": "-66 M yr",
+   "world": "Cretaceous, 10 km asteroid, 23.5 h day",
+   "metaphor": "撞击前的最后一层暖，紫把天收住。",
+   "fits": [
+    "灭绝",
+    "暮",
+    "紫",
+    "小行星",
+    "白垩"
+   ],
+   "from": "#5a4a8c",
+   "via": [
+    "#9e5f90",
+    "#e58272"
+   ],
+   "to": "#3a1e3c"
+  },
+  {
+   "id": "ice-age",
+   "index": 8,
+   "name": "Ice Age",
+   "name_zh": "冰期",
+   "when": "-20 K yr",
+   "world": "Pleistocene, sea −120 m, 6 °C colder",
+   "metaphor": "海退之后的灰蓝，几乎没有暖色。",
+   "fits": [
+    "冰期",
+    "冰川",
+    "冷",
+    "灰蓝",
+    "更新世"
+   ],
+   "from": "#eef0f6",
+   "via": [
+    "#d4d8e8",
+    "#a9b2cc"
+   ],
+   "to": "#7884a6"
+  },
+  {
+   "id": "harvest",
+   "index": 9,
+   "name": "Harvest",
+   "name_zh": "收获",
+   "when": "-10 K yr",
+   "world": "Holocene, first farms, ~5 M humans",
+   "metaphor": "第一批田，麦色从天上落到土里。",
+   "fits": [
+    "农",
+    "丰收",
+    "麦",
+    "田",
+    "暖",
+    "全新世"
+   ],
+   "from": "#fff2da",
+   "via": [
+    "#f8d79b",
+    "#ebaf5e"
+   ],
+   "to": "#c9784a"
+  },
+  {
+   "id": "tonight",
+   "index": 10,
+   "name": "Tonight",
+   "name_zh": "今夜",
+   "when": "0 yr",
+   "world": "Today, 8.3 B humans, 24 h day",
+   "metaphor": "夜里的城，只有一盏暖光。",
+   "fits": [
+    "今夜",
+    "城市",
+    "夜",
+    "现在",
+    "灯"
+   ],
+   "from": "#090d22",
+   "via": [
+    "#1b2858",
+    "#c98f4a"
+   ],
+   "to": "#16142c"
+  }
+ ]
+}

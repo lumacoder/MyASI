@@ -1,5 +1,9 @@
 # 更新记录
 
+## 0.3.1 — 2026-12-04
+- 从 @Breajklo 的 10 张深时效果卡抽出四色模板。每套角度 180°：FROM 在上，两个 VIA 在中段，TO 在下，也是名字所在的底色。
+- `visual/deeptime-palettes.json` 记下时刻和原色；`theme.py --deeptime` 保住渐变原色，正文和按钮调到实测 AA。叙事页用这一套，不和传统色的面积比叠在同一页。
+
 ## 0.3.0 — 2026-12-04
 - 从 @keva7in 的 16 张中国传统色效果卡抽出配色模板：同一面积比（背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9），色名与 HEX 与 colors.app.stdrc.cc 色谱一致。
 - `visual/chinese-palettes.json` 记下 16 套的气质、用法和原色；`theme.py --palette` 保留原色在 `--swatch-*`，正文和按钮调到实测 AA（春融、秋实的正文落到淡松烟，藤黄只铺面）。`--check` 覆盖 8 个主题 + 16 套模板。

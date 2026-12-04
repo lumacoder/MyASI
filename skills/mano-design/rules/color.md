@@ -11,3 +11,6 @@
 16 套模板在 `visual/chinese-palettes.json`，用法在 `capabilities/chinese-palettes.md`。每套都是同一面积比：背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9。
 - 角色色先占它的面积。对比度不够的「文本」只做大标题或浅色块；SOFT 的不能当正文。`theme.py --palette` 会把正文和按钮换成同板里过 AA 的颜色，`--swatch-*` 仍是卡片原色。
 - 一页一套。板上没有的色相，语义色退回正文色，状态靠图标和文字，不要再加一套荧光红绿。
+
+## 深时：一条 180° 渐变
+10 套在 `visual/deeptime-palettes.json`，用法在 `capabilities/deeptime-palettes.md`。FROM 在顶，两个 VIA 在中段，TO 在底。渐变是画面，正文坐在 TO 上并过 AA。不要把四个色标拆成四个按钮，也不要和传统色的面积比叠在同一页。

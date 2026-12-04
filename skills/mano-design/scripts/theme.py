@@ -7,7 +7,10 @@
   python3 scripts/theme.py --palettes                                           # 16 套中国传统色模板
   python3 scripts/theme.py --palette-pick "国潮 海报"                            # 按气质/用途挑传统色
   python3 scripts/theme.py --palette guo-chao-jin-zhu                           # 面积比 + 原色 + 过 AA 的明暗 token
-  python3 scripts/theme.py --check                                              # 主题与传统色模板 WCAG 实测，失败退出 1
+  python3 scripts/theme.py --deeptime                                           # 10 套深时四色渐变
+  python3 scripts/theme.py --deeptime-pick "冰期"                               # 按世界挑一套
+  python3 scripts/theme.py --deeptime molten                                    # 180° 渐变 + 坐在 TO 上的明暗 token
+  python3 scripts/theme.py --check                                              # 主题、传统色、深时 WCAG 实测，失败退出 1
 """
 import argparse
 import json
@@ -18,6 +21,7 @@ from _common import ROOT, utf8_stdio  # noqa: E402
 
 THEMES = ROOT / "visual" / "themes.json"
 PALETTES = ROOT / "visual" / "chinese-palettes.json"
+DEEPTIME = ROOT / "visual" / "deeptime-palettes.json"
 ROLES = ("background", "ink", "primary", "accent", "auxiliary")
 TEXT_PAIRS = [("foreground", "background", 4.5), ("foreground", "card", 4.5), ("muted-foreground", "background", 4.5),
               ("muted-foreground", "card", 4.5), ("muted-foreground", "muted", 4.0), ("primary-foreground", "primary", 4.5),
@@ -315,6 +319,184 @@ def palette_css(doc, p):
     return head + "\n" + css({"id": p["id"], "metaphor": p["metaphor"], "light": light, "dark": dark})
 
 
+def load_deeptime():
+    return json.loads(DEEPTIME.read_text(encoding="utf-8"))
+
+
+def deeptime_stops(p):
+    return [("from", p["from"]), ("via-1", p["via"][0]), ("via-2", p["via"][1]), ("to", p["to"])]
+
+
+def ensure_away(color, bg, need):
+    """往对比度升高的方向推。浅底不把色标再推向白。"""
+    if contrast(color, bg) >= need - 1e-9:
+        return color
+    options = []
+    for toward in ("#000000", "#ffffff"):
+        c, t = ensure(color, bg, need, toward)
+        if contrast(c, bg) >= need - 1e-9:
+            options.append((t, c))
+    return min(options)[1] if options else color
+
+
+def ink_for(bg):
+    light, dark = "#f6f3ee", "#16140f"
+    if contrast(light, bg) >= 4.5 and contrast(light, bg) >= contrast(dark, bg):
+        return light
+    if contrast(dark, bg) >= 4.5:
+        return dark
+    toward = "#ffffff" if contrast(light, bg) >= contrast(dark, bg) else "#000000"
+    return ensure(light if toward == "#ffffff" else dark, bg, 4.5, toward)[0]
+
+
+def fit_button(candidates, bg):
+    best = None
+    for key, src in candidates:
+        dark_fill, t_dark = ensure(src, "#ffffff", 4.5, "#000000")
+        if contrast(dark_fill, bg) < 3.0:
+            dark_fill, t_more = ensure(dark_fill, bg, 3.0, "#000000")
+            t_dark = max(t_dark, t_more)
+        light_fill, t_light = ensure(src, "#16140f", 4.5, "#ffffff")
+        if contrast(light_fill, bg) < 3.0:
+            light_fill, t_more = ensure(light_fill, bg, 3.0, "#ffffff")
+            t_light = max(t_light, t_more)
+        if t_dark <= t_light:
+            fill, shift, label = dark_fill, t_dark, "#ffffff"
+        else:
+            fill, shift, label = light_fill, t_light, "#16140f"
+        if contrast(label, fill) < 4.5 or contrast(fill, bg) < 3.0:
+            continue
+        if best is None or shift < best[0]:
+            best = (shift, key, fill, label)
+    return best
+
+
+def derive_deeptime(p):
+    """底色用 TO。渐变保持 180° 原色，不为了对比度改地球的颜色。"""
+    named = deeptime_stops(p)
+    bg = p["to"]
+    fg = ink_for(bg)
+    # 卡片比底更靠向字的反方向，避免一抬升就把对比度吃掉
+    card = mix(bg, "#000000" if lum(fg) > lum(bg) else "#ffffff", 0.05)
+    muted = mix(bg, "#000000" if lum(fg) > lum(bg) else "#ffffff", 0.08)
+    fg = ensure_away(fg, card, 4.5)
+    fg = ensure_away(fg, muted, 4.5)
+    picked = fit_button(named[:3], bg)
+    if picked is None:
+        picked = (0, "to", ensure(p["to"], "#ffffff", 4.5, "#000000")[0], "#ffffff")
+    _shift, btn_key, primary, pfg = picked
+    groups = {"success": [], "warning": [], "danger": [], "info": []}
+    for _key, hx in named:
+        H, sat = hue_sat(hx)
+        if H is None or sat < 0.25:
+            continue
+        if 75 <= H < 165:
+            groups["success"].append((sat, hx))
+        elif 28 <= H < 75:
+            groups["warning"].append((sat, hx))
+        elif H < 18 or H >= 345:
+            groups["danger"].append((sat, hx))
+        elif 190 <= H < 270:
+            groups["info"].append((sat, hx))
+    sem = {name: ensure(max(items)[1], bg, 4.5, "#000000" if lum(bg) > lum(fg) else "#ffffff")[0] if items else fg
+           for name, items in groups.items()}
+    charts = []
+    for _key, hx in named:
+        c = ensure_away(hx, bg, 3.0)
+        if c not in charts:
+            charts.append(c)
+    light = {
+        "background": bg, "foreground": fg, "card": card, "muted": muted,
+        "muted-foreground": secondary(fg, bg, card, muted),
+        "border": mix(bg, fg, 0.18), "primary": primary, "primary-foreground": pfg,
+        "accent": mix(bg, p["via"][1], 0.18),
+        "ring": primary, "success": sem["success"], "warning": sem["warning"],
+        "danger": sem["danger"], "info": sem["info"], "chart": charts,
+        "gradient": "linear-gradient(180deg, %s, %s, %s, %s)" % (p["from"], p["via"][0], p["via"][1], p["to"]),
+    }
+    darkest = min((hx for _k, hx in named), key=lum)
+    lightest = max((hx for _k, hx in named), key=lum)
+    page = darkest if contrast(lightest, darkest) >= 4.5 else ensure_away(mix(darkest, "#14120f", 0.5), lightest, 4.5)
+    paper = lightest if contrast(lightest, page) >= 4.5 else ensure_away(lightest, page, 4.5)
+    dcard = mix(page, "#000000" if lum(paper) > lum(page) else "#ffffff", 0.05)
+    dmuted = mix(page, "#000000" if lum(paper) > lum(page) else "#ffffff", 0.08)
+    paper = ensure_away(paper, dcard, 4.5)
+    paper = ensure_away(paper, dmuted, 4.5)
+    dpicked = fit_button(named[:3], page) or picked
+    _dshift, _dkey, dprimary, dpfg = dpicked
+    dsem = {name: ensure(max(items)[1], page, 4.5, "#ffffff")[0] if items else paper for name, items in groups.items()}
+    dcharts = []
+    for _key, hx in named:
+        c = ensure_away(hx, page, 3.0)
+        if c not in dcharts:
+            dcharts.append(c)
+    dark = {
+        "background": page, "foreground": paper, "card": dcard, "muted": dmuted,
+        "muted-foreground": secondary(paper, page, dcard, dmuted),
+        "border": mix(page, paper, 0.2), "primary": dprimary, "primary-foreground": dpfg,
+        "accent": mix(page, p["via"][1], 0.3),
+        "ring": dprimary, "success": dsem["success"], "warning": dsem["warning"],
+        "danger": dsem["danger"], "info": dsem["info"], "chart": dcharts,
+        "gradient": light["gradient"],
+    }
+    for key, hx in named:
+        light["swatch-" + key] = dark["swatch-" + key] = hx
+    return light, dark, {"button": btn_key}
+
+
+def check_deeptime(doc=None):
+    doc = doc or load_deeptime()
+    errs = []
+    if doc.get("angle") != 180:
+        errs.append("深时渐变角度应为 180")
+    if len(doc["palettes"]) != 10:
+        errs.append("深时应有 10 套，实际 %d" % len(doc["palettes"]))
+    by = {}
+    for p in doc["palettes"]:
+        by[p["id"]] = p
+        hx = [p["from"]] + list(p["via"]) + [p["to"]]
+        if len(hx) != 4 or any(len(c) != 7 or not c.startswith("#") for c in hx):
+            errs.append("%s 色标不是 4 个 hex" % p["id"])
+            continue
+        light, dark, _meta = derive_deeptime(p)
+        errs.extend(check([{"id": "deeptime-" + p["id"], "light": light, "dark": dark}]))
+        if light.get("swatch-to") != p["to"]:
+            errs.append("%s 丢了 TO 原色" % p["id"])
+        if p["from"] not in light.get("gradient", "") or p["to"] not in light.get("gradient", ""):
+            errs.append("%s 渐变没有保住首尾原色" % p["id"])
+    if by.get("molten", {}).get("to") != "#2a0f0f":
+        errs.append("熔融的底色应为 #2a0f0f")
+    if by.get("snowball", {}).get("to") != "#7faad3":
+        errs.append("雪球的底色应为 #7faad3")
+    return errs
+
+
+def deeptime_pick(doc, text):
+    text = text.lower()
+    rows = []
+    for p in doc["palettes"]:
+        hits = [w for w in p["fits"] if w.lower() in text]
+        score = 3 * len(hits)
+        if p["name"].lower() in text or p["name_zh"] in text:
+            score += 6
+        rows.append((score, hits, p))
+    rows = [r for r in rows if r[0] > 0]
+    rows.sort(key=lambda r: -r[0])
+    return [{"id": p["id"], "name": p["name"], "name_zh": p["name_zh"], "score": s, "matched": hits,
+             "when": p["when"], "world": p["world"], "metaphor": p["metaphor"]} for s, hits, p in rows[:3]]
+
+
+def deeptime_css(doc, p):
+    light, dark, meta = derive_deeptime(p)
+    head = "\n".join([
+        "/* %s %s（%s）%s */" % (p["when"], p["name"], p["name_zh"], p["metaphor"]),
+        "/* %s · %s */" % (doc["series"], p["world"]),
+        "/* 180° 从上到下：%s → %s → %s → %s。渐变是画面，字坐在 TO 上。 */" % (p["from"], p["via"][0], p["via"][1], p["to"]),
+        "/* 按钮角色：%s。 */" % meta["button"],
+    ])
+    return head + "\n" + css({"id": p["id"], "metaphor": p["metaphor"], "light": light, "dark": dark})
+
+
 def css(t):
     def block(sel, tok):
         lines = [f"{sel} {{"]
@@ -337,16 +519,34 @@ def main(argv=None):
     ap.add_argument("--palettes", action="store_true")
     ap.add_argument("--palette")
     ap.add_argument("--palette-pick")
+    ap.add_argument("--deeptime", nargs="?", const="", default=None)
+    ap.add_argument("--deeptime-pick")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     themes = load()
     if a.check:
-        errs = check(themes) + check_palettes()
+        errs = check(themes) + check_palettes() + check_deeptime()
         for e in errs:
             print("✗ " + e)
         n_pal = len(load_palettes()["palettes"])
-        print(f"主题 {len(themes)} 个、传统色 {n_pal} 套，对比度检查{'通过' if not errs else f'失败 {len(errs)} 处'}")
+        n_dt = len(load_deeptime()["palettes"])
+        print(f"主题 {len(themes)} 个、传统色 {n_pal} 套、深时 {n_dt} 套，对比度检查{'通过' if not errs else f'失败 {len(errs)} 处'}")
         return 1 if errs else 0
+    if a.deeptime is not None or a.deeptime_pick:
+        doc = load_deeptime()
+        if a.deeptime_pick:
+            print(json.dumps(deeptime_pick(doc, a.deeptime_pick), ensure_ascii=False, indent=1))
+            return 0
+        if a.deeptime:
+            p = next((p for p in doc["palettes"] if p["id"] == a.deeptime or p["name"].lower() == a.deeptime.lower() or p["name_zh"] == a.deeptime), None)
+            if not p:
+                print("未知深时配色；--deeptime 查看", file=sys.stderr)
+                return 2
+            print(deeptime_css(doc, p))
+            return 0
+        for p in doc["palettes"]:
+            print(f"{p['index']:2} {p['id']:14} {p['name_zh']:6} {p['when']:12} {p['metaphor']}")
+        return 0
     if a.palettes or a.palette or a.palette_pick:
         doc = load_palettes()
         if a.palette:
