@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.3.0 — 2026-12-04
+- 从 @keva7in 的 16 张中国传统色效果卡抽出配色模板：同一面积比（背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9），色名与 HEX 与 colors.app.stdrc.cc 色谱一致。
+- `visual/chinese-palettes.json` 记下 16 套的气质、用法和原色；`theme.py --palette` 保留原色在 `--swatch-*`，正文和按钮调到实测 AA（春融、秋实的正文落到淡松烟，藤黄只铺面）。`--check` 覆盖 8 个主题 + 16 套模板。
+- 传统材质（茶、瓷、园林、节气、文博、国潮、纸媒）走这套面积比，不再从通用主题里凑一个暖纸。
+
 ## 0.2.2 — 2026-11-16
 - RSI 第 4 轮（案例 v2 商户治理首轮验证暴露的工具缺陷）：① ty.font-family-sprawl 把打包产物里库样式的 var() 回退栈、系统字体栈、等宽栈里的 Monaco 当成设计字体 → 识别系统字体栈与等宽栈；ty.heavy-weight 不再把 preflight 的 bolder 当重字重（holdout us-lib-font-stacks-ok 先写后测，首轮 REJECT 96.57）；② cs.destructive-no-confirm 把「清空搜索」当危险操作 → 只改视图状态的清空/清除搜索/筛选/输入不算（holdout clear-search-not-destructive，首轮 REJECT 97.62）；两条都配了仍应报的反例。另：visual_capture --views 步骤按书写顺序执行（先 wait 等回放再 click），多原型基准轮流取（次原型的 React Flow 基准不再被挤掉）；workflow-graph-replay 增加 pitfalls（React Flow 不可选节点吞点击等）
 - eval：110/110，score 100.0，holdout 100.0
