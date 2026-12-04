@@ -37,6 +37,10 @@ Operate/Read 的大胆体现为**精确与克制 + 一个签名可视化**；Per
 2. **语义色不与品牌色撞**：大量「成功/盈利」用绿 → 品牌别选绿；大量「需关注」用琥珀 → 品牌别选橙。
 3. 明暗两套都要做；Operate 页面提供切换。
 4. 不知道选什么时**不要**落到 AI 默认（暖奶油+衬线+陶土色、黑底+荧光绿、紫蓝渐变，见 ⑥）。
+5. 产品世界是中国传统材质（茶、瓷、园林、节气、文博、国潮、纸媒、服饰）时，不要从上面 8 套里凑一个暖纸。先 `python3 scripts/theme.py --palette-pick "<用途>"`，读 `capabilities/chinese-palettes.md`：16 套按**背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9** 占面积。浅色主色铺面，按钮和正文用脚本给出的、过了 AA 的 token。
+6. 叙事、电影感、地球史或夜间城市：`python3 scripts/theme.py --deeptime-pick "<世界>"`，读 `capabilities/deeptime-palettes.md`。10 套是 180° 四色渐变，字坐在最底下的 TO 上。不要和传统色叠用。
+7. 潜水、珊瑚、水母、鲸、海岸或水下：`python3 scripts/theme.py --ocean-pick "<深度>"`，读 `capabilities/ocean-palettes.md`。10 套同样是 180° 四色，停在 0% / 33% / 67% / 100%。地球史里的浅海仍用深时。不要和上面两套叠用。
+8. 系统界面、设置、播放器或小组件要液态玻璃：`python3 scripts/theme.py --glass-pick "<色相>"`，读 `capabilities/liquid-glass.md`。10 套都是单色五阶，雾面是底，色核是控件。不要和上面三套叠用。
 
 ## ⑤ 领域创意 pass（一页一个记忆点）
 从 `visual/creative-patterns.json` 选 **1 个**签名可视化/交互（主原型或次原型的 `signature_patterns`），写清：

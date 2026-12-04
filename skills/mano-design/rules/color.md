@@ -6,3 +6,17 @@
 - **渐变**：默认不用；需要时同色相明度渐变。紫色跨色相渐变记 `co.ai-gradient`。
 - **暗色模式**：背景 #0B0B0F—#18181B，正文 #E4E4E7 左右，次要文字仍需 ≥4.5:1；主色提高明度、降低饱和；不用纯 #000/#FFF（`co.dark-mode-pure`）。
 - **状态不只靠颜色**：红绿状态同时有图标或文字（`co.color-only-status`）。
+
+## 中国传统色：先占面积，再决定能不能当字
+16 套模板在 `visual/chinese-palettes.json`，用法在 `capabilities/chinese-palettes.md`。每套都是同一面积比：背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9。
+- 角色色先占它的面积。对比度不够的「文本」只做大标题或浅色块；SOFT 的不能当正文。`theme.py --palette` 会把正文和按钮换成同板里过 AA 的颜色，`--swatch-*` 仍是卡片原色。
+- 一页一套。板上没有的色相，语义色退回正文色，状态靠图标和文字，不要再加一套荧光红绿。
+
+## 深时：一条 180° 渐变
+10 套在 `visual/deeptime-palettes.json`，用法在 `capabilities/deeptime-palettes.md`。FROM 在顶，两个 VIA 在中段，TO 在底。渐变是画面，正文坐在 TO 上并过 AA。不要把四个色标拆成四个按钮，也不要和传统色的面积比、深潜的深度剖面叠在同一页。
+
+## 深潜：一条按深度停下的 180° 渐变
+10 套在 `visual/ocean-palettes.json`，用法在 `capabilities/ocean-palettes.md`。FROM 在顶，两个 VIA 在 33% 和 67%，TO 在 100%。渐变是水，正文坐在 TO 上并过 AA。温度、气压和光是这一深度的说明，不是另一套颜色。
+
+## 液态玻璃：一个色相的五个阶
+10 套在 `visual/liquid-glass.json`，用法在 `capabilities/liquid-glass.md`。从左到右是雾面、薄纱、透光、染色、色核。浅的三阶是玻璃，染色和色核才当控件。正文坐在雾面上并过 AA。不要把五个阶排成五个按钮，也不要和传统色、深时、深潜叠在同一页。

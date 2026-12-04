@@ -1,0 +1,838 @@
+{
+ "note": "16 套中国传统色配色模板。色名与 HEX 来自 https://colors.app.stdrc.cc/ 的色谱（与 @keva7in 效果卡上的 HEX 一致）；五角色、面积比、气质、标题和用法句来自其 16 张效果卡。面积比五张卡相同：背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9。这是面积模板，不是五个都能当按钮的色。正文是否能用「文本」色，由 scripts/theme.py 按 WCAG 实测，不看卡片上的 AA+ 标注。",
+ "source": {
+  "post": "https://x.com/keva7in/status/2128453066437660935",
+  "author": "@keva7in",
+  "site": "https://colors.app.stdrc.cc/",
+  "extracted": "2026-12-04"
+ },
+ "ratio": [
+  {
+   "role": "background",
+   "zh": "背景",
+   "code": "BG",
+   "percent": 42
+  },
+  {
+   "role": "ink",
+   "zh": "文本",
+   "code": "INK",
+   "percent": 16
+  },
+  {
+   "role": "primary",
+   "zh": "主色",
+   "code": "PRI",
+   "percent": 20
+  },
+  {
+   "role": "accent",
+   "zh": "强调",
+   "code": "ACC",
+   "percent": 13
+  },
+  {
+   "role": "auxiliary",
+   "zh": "辅助",
+   "code": "AUX",
+   "percent": 9
+  }
+ ],
+ "books": {
+  "fengya": {
+   "series": "风雅色",
+   "title": "《中国传统配色手册·风雅色》",
+   "href": "https://search.worldcat.org/title/1542925334"
+  },
+  "guose": {
+   "series": "国色之美",
+   "title": "《国色之美：中国经典传统色配色速查手册》",
+   "href": "https://search.worldcat.org/title/1396087160"
+  },
+  "theory": {
+   "series": "配色原理",
+   "title": "《中国传统色：配色原理与实践应用》",
+   "href": "https://search.worldcat.org/title/1456528097"
+  },
+  "theme": {
+   "series": "主题配色",
+   "title": "《中国传统色主题配色手册》",
+   "href": "https://books.google.com/books?id=UNhn0AEACAAJ"
+  }
+ },
+ "palettes": [
+  {
+   "id": "qing-chu-yu-lan",
+   "name": "青出于蓝",
+   "book": "fengya",
+   "temperament": "沉稳知性",
+   "headline": "青蓝澄澈，君子之风",
+   "specimen": "鱼肚白打底，靛青立主骨，适合技术文档与理性叙事。",
+   "metaphor": "纸上的青蓝等高线：大面积留白，靛青只立主骨。",
+   "fits": [
+    "技术文档",
+    "知识",
+    "开发者",
+    "理性",
+    "文档"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "鱼肚白",
+     "pinyin": "yú dù bái",
+     "hex": "#f7f4ed"
+    },
+    {
+     "role": "ink",
+     "name": "青灰",
+     "pinyin": "qīng huī",
+     "hex": "#2b333e"
+    },
+    {
+     "role": "primary",
+     "name": "靛青",
+     "pinyin": "diàn qīng",
+     "hex": "#1661ab"
+    },
+    {
+     "role": "accent",
+     "name": "群青",
+     "pinyin": "qún qīng",
+     "hex": "#1772b4"
+    },
+    {
+     "role": "auxiliary",
+     "name": "景泰蓝",
+     "pinyin": "jǐng tài lán",
+     "hex": "#2775b6"
+    }
+   ]
+  },
+  {
+   "id": "luo-hong-you-qing",
+   "name": "落红有情",
+   "book": "fengya",
+   "temperament": "温柔浪漫",
+   "headline": "落花有意，温润生辉",
+   "specimen": "荷花白衬托桃红与月季红，适合生活美学与故事长文。",
+   "metaphor": "荷花白托住一层桃红，真正开口的是月季红。",
+   "fits": [
+    "生活美学",
+    "故事",
+    "长文",
+    "内容",
+    "生活方式"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "荷花白",
+     "pinyin": "hé huā bái",
+     "hex": "#fbecde"
+    },
+    {
+     "role": "ink",
+     "name": "雁灰",
+     "pinyin": "yàn huī",
+     "hex": "#80766e"
+    },
+    {
+     "role": "primary",
+     "name": "桃红",
+     "pinyin": "táo hóng",
+     "hex": "#f0ada0"
+    },
+    {
+     "role": "accent",
+     "name": "月季红",
+     "pinyin": "yuè jì hóng",
+     "hex": "#ce5777"
+    },
+    {
+     "role": "auxiliary",
+     "name": "榴花红",
+     "pinyin": "liú huā hóng",
+     "hex": "#f34718"
+    }
+   ]
+  },
+  {
+   "id": "shui-lv-xiang-yi",
+   "name": "水绿相宜",
+   "book": "fengya",
+   "temperament": "清新自然",
+   "headline": "清泉映竹，疏朗透气",
+   "specimen": "月白配绿灰读感极轻，竹绿点睛，适合健康与效率产品。",
+   "metaphor": "月白是水面，竹绿只点一眼。",
+   "fits": [
+    "健康",
+    "效率",
+    "自然",
+    "清新"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "月白",
+     "pinyin": "yuè bái",
+     "hex": "#eef7f2"
+    },
+    {
+     "role": "ink",
+     "name": "绿灰",
+     "pinyin": "lǜ huī",
+     "hex": "#314a43"
+    },
+    {
+     "role": "primary",
+     "name": "蛋白石绿",
+     "pinyin": "dàn bái shí lǜ",
+     "hex": "#579572"
+    },
+    {
+     "role": "accent",
+     "name": "竹绿",
+     "pinyin": "zhú lǜ",
+     "hex": "#1ba784"
+    },
+    {
+     "role": "auxiliary",
+     "name": "海青",
+     "pinyin": "hǎi qīng",
+     "hex": "#22a2c3"
+    }
+   ]
+  },
+  {
+   "id": "bai-li-wu-se",
+   "name": "白立五色",
+   "book": "fengya",
+   "temperament": "现代极简",
+   "headline": "素纸立骨，五色分明",
+   "specimen": "银白与水牛灰撑起高对比秩序，靛青与银朱各司其职。",
+   "metaphor": "素纸和水牛灰维持秩序，青与朱各站一边。",
+   "fits": [
+    "秩序",
+    "工具",
+    "极简",
+    "多色",
+    "系统"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "银白",
+     "pinyin": "yín bái",
+     "hex": "#f1f0ed"
+    },
+    {
+     "role": "ink",
+     "name": "水牛灰",
+     "pinyin": "shuǐ niú huī",
+     "hex": "#2f2f35"
+    },
+    {
+     "role": "primary",
+     "name": "靛青",
+     "pinyin": "diàn qīng",
+     "hex": "#1661ab"
+    },
+    {
+     "role": "accent",
+     "name": "银朱",
+     "pinyin": "yín zhū",
+     "hex": "#f43e06"
+    },
+    {
+     "role": "auxiliary",
+     "name": "金盏黄",
+     "pinyin": "jīn zhǎn huáng",
+     "hex": "#fcc307"
+    }
+   ]
+  },
+  {
+   "id": "gong-qiang-dan-huang",
+   "name": "宫墙丹黄",
+   "book": "guose",
+   "temperament": "庄重明艳",
+   "headline": "朱墙琉璃，气象万千",
+   "specimen": "鱼肚白压住朱红与金盏黄的张力，海报灰保持端正读感。",
+   "metaphor": "宫墙的朱红和金，灰把端正留在字上。",
+   "fits": [
+    "庄重",
+    "节庆",
+    "品牌",
+    "餐饮",
+    "宫殿"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "鱼肚白",
+     "pinyin": "yú dù bái",
+     "hex": "#f7f4ed"
+    },
+    {
+     "role": "ink",
+     "name": "海报灰",
+     "pinyin": "hǎi bào huī",
+     "hex": "#483332"
+    },
+    {
+     "role": "primary",
+     "name": "朱红",
+     "pinyin": "zhū hóng",
+     "hex": "#ed5126"
+    },
+    {
+     "role": "accent",
+     "name": "金盏黄",
+     "pinyin": "jīn zhǎn huáng",
+     "hex": "#fcc307"
+    },
+    {
+     "role": "auxiliary",
+     "name": "鹦鹉绿",
+     "pinyin": "yīng wǔ lǜ",
+     "hex": "#5bae23"
+    }
+   ]
+  },
+  {
+   "id": "jiang-shan-qing-lv",
+   "name": "江山青绿",
+   "book": "guose",
+   "temperament": "山水雅致",
+   "headline": "千里青绿，墨韵含蓄",
+   "specimen": "竹篁绿铺陈浅面，青矾绿与靛青点染山脊，古典而不陈旧。",
+   "metaphor": "浅青铺开山坡，青矾绿点在脊线上。",
+   "fits": [
+    "古典",
+    "山水",
+    "文博",
+    "园林",
+    "国画"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "鱼肚白",
+     "pinyin": "yú dù bái",
+     "hex": "#f7f4ed"
+    },
+    {
+     "role": "ink",
+     "name": "夏云灰",
+     "pinyin": "xià yún huī",
+     "hex": "#617172"
+    },
+    {
+     "role": "primary",
+     "name": "竹篁绿",
+     "pinyin": "zhú huáng lǜ",
+     "hex": "#b9dec9"
+    },
+    {
+     "role": "accent",
+     "name": "青矾绿",
+     "pinyin": "qīng fán lǜ",
+     "hex": "#2c9678"
+    },
+    {
+     "role": "auxiliary",
+     "name": "靛青",
+     "pinyin": "diàn qīng",
+     "hex": "#1661ab"
+    }
+   ]
+  },
+  {
+   "id": "yan-xia-tao-jiang",
+   "name": "烟霞桃绛",
+   "book": "guose",
+   "temperament": "烟霞婉约",
+   "headline": "暮霭微霞，柔中有锋",
+   "specimen": "芡食白偏冷调，把桃红与莲瓣红的甜腻滤成高级粉绛。",
+   "metaphor": "冷调芡食白滤掉甜腻，留下粉绛。",
+   "fits": [
+    "美妆",
+    "婉约",
+    "粉",
+    "女性",
+    "服饰"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "芡食白",
+     "pinyin": "qiàn shí bái",
+     "hex": "#e2e1e4"
+    },
+    {
+     "role": "ink",
+     "name": "雁灰",
+     "pinyin": "yàn huī",
+     "hex": "#80766e"
+    },
+    {
+     "role": "primary",
+     "name": "桃红",
+     "pinyin": "táo hóng",
+     "hex": "#f0ada0"
+    },
+    {
+     "role": "accent",
+     "name": "莲瓣红",
+     "pinyin": "lián bàn hóng",
+     "hex": "#ea517f"
+    },
+    {
+     "role": "auxiliary",
+     "name": "紫荆红",
+     "pinyin": "zǐ jīng hóng",
+     "hex": "#ee2c79"
+    }
+   ]
+  },
+  {
+   "id": "ji-xue-lan-qing",
+   "name": "霁雪岚青",
+   "book": "guose",
+   "temperament": "清冷高级",
+   "headline": "雪霁初晴，远山岚青",
+   "specimen": "云峰白与景泰蓝同频呼吸，适合数据看板与科技品牌。",
+   "metaphor": "雪后远山：云峰白和景泰蓝同一种冷。",
+   "fits": [
+    "数据",
+    "看板",
+    "科技",
+    "清冷",
+    "仪表"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "云峰白",
+     "pinyin": "yún fēng bái",
+     "hex": "#d8e3e7"
+    },
+    {
+     "role": "ink",
+     "name": "鱼尾灰",
+     "pinyin": "yú wěi huī",
+     "hex": "#5e616d"
+    },
+    {
+     "role": "primary",
+     "name": "景泰蓝",
+     "pinyin": "jǐng tài lán",
+     "hex": "#2775b6"
+    },
+    {
+     "role": "accent",
+     "name": "海青",
+     "pinyin": "hǎi qīng",
+     "hex": "#22a2c3"
+    },
+    {
+     "role": "auxiliary",
+     "name": "鸢尾蓝",
+     "pinyin": "yuān wěi lán",
+     "hex": "#158bb8"
+    }
+   ]
+  },
+  {
+   "id": "chun-rong",
+   "name": "春融",
+   "book": "theory",
+   "temperament": "春日明快",
+   "headline": "草色遥看，融融春意",
+   "specimen": "月白配麦苗绿与淡橘橙，轻盈明快；正文建议搭深松烟。",
+   "metaphor": "春草很浅。艾绿只配占浅色块，正文要换松烟。",
+   "fits": [
+    "春天",
+    "季节",
+    "活动",
+    "轻盈",
+    "节气"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "月白",
+     "pinyin": "yuè bái",
+     "hex": "#eef7f2"
+    },
+    {
+     "role": "ink",
+     "name": "艾绿",
+     "pinyin": "ài lǜ",
+     "hex": "#cad3c3"
+    },
+    {
+     "role": "primary",
+     "name": "麦苗绿",
+     "pinyin": "mài miáo lǜ",
+     "hex": "#55bb8a"
+    },
+    {
+     "role": "accent",
+     "name": "淡橘橙",
+     "pinyin": "dàn jú chéng",
+     "hex": "#fba414"
+    },
+    {
+     "role": "auxiliary",
+     "name": "莲瓣红",
+     "pinyin": "lián bàn hóng",
+     "hex": "#ea517f"
+    }
+   ],
+   "body": {
+    "name": "淡松烟",
+    "pinyin": "dàn sōng yān",
+    "hex": "#4d4030",
+    "because": "效果卡写「正文建议搭深松烟」。色谱里没有「深松烟」，同系列《配色原理》的秋实用淡松烟作深色压阵，正文用这一只。艾绿只留在 16% 的浅色块里。"
+   }
+  },
+  {
+   "id": "qiu-shi",
+   "name": "秋实",
+   "book": "theory",
+   "temperament": "秋收丰盛",
+   "headline": "硕果累累，暖意醇厚",
+   "specimen": "橄榄黄绿与榴花红并置，淡松烟兜底压阵，复古又饱满。",
+   "metaphor": "暖的果色铺开，淡松烟在底下压住。",
+   "fits": [
+    "秋天",
+    "丰收",
+    "食品",
+    "复古",
+    "节气"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "鱼肚白",
+     "pinyin": "yú dù bái",
+     "hex": "#f7f4ed"
+    },
+    {
+     "role": "ink",
+     "name": "麂棕",
+     "pinyin": "jǐ zōng",
+     "hex": "#de7622"
+    },
+    {
+     "role": "primary",
+     "name": "橄榄黄绿",
+     "pinyin": "gǎn lǎn huáng lǜ",
+     "hex": "#bec936"
+    },
+    {
+     "role": "accent",
+     "name": "榴花红",
+     "pinyin": "liú huā hóng",
+     "hex": "#f34718"
+    },
+    {
+     "role": "auxiliary",
+     "name": "淡松烟",
+     "pinyin": "dàn sōng yān",
+     "hex": "#4d4030"
+    }
+   ]
+  },
+  {
+   "id": "dong-ye",
+   "name": "冬夜",
+   "book": "theory",
+   "temperament": "静谧深邃",
+   "headline": "长夜寂静，星紫幽微",
+   "specimen": "银白纸面上沉入满天星紫与乌梅紫，冷静克制有纵深感。",
+   "metaphor": "银白纸面往下沉，星紫和乌梅紫做纵深。",
+   "fits": [
+    "夜晚",
+    "冷静",
+    "阅读",
+    "纵深",
+    "静谧"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "银白",
+     "pinyin": "yín bái",
+     "hex": "#f1f0ed"
+    },
+    {
+     "role": "ink",
+     "name": "鱼尾灰",
+     "pinyin": "yú wěi huī",
+     "hex": "#5e616d"
+    },
+    {
+     "role": "primary",
+     "name": "满天星紫",
+     "pinyin": "mǎn tiān xīng zǐ",
+     "hex": "#2e317c"
+    },
+    {
+     "role": "accent",
+     "name": "靛青",
+     "pinyin": "diàn qīng",
+     "hex": "#1661ab"
+    },
+    {
+     "role": "auxiliary",
+     "name": "乌梅紫",
+     "pinyin": "wū méi zǐ",
+     "hex": "#1e131d"
+    }
+   ]
+  },
+  {
+   "id": "shuang-ye-dan-sha",
+   "name": "霜叶丹砂",
+   "book": "theory",
+   "temperament": "秋叶复古",
+   "headline": "霜林染赤，纸上温热",
+   "specimen": "淡赭过渡银白与朱红，既有秋叶萧瑟，又有丹砂的炽热。",
+   "metaphor": "从淡赭走到朱红，纸还是热的。",
+   "fits": [
+    "秋叶",
+    "温暖",
+    "纸",
+    "复古",
+    "出版"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "银白",
+     "pinyin": "yín bái",
+     "hex": "#f1f0ed"
+    },
+    {
+     "role": "ink",
+     "name": "雁灰",
+     "pinyin": "yàn huī",
+     "hex": "#80766e"
+    },
+    {
+     "role": "primary",
+     "name": "淡赭",
+     "pinyin": "dàn zhě",
+     "hex": "#be7e4a"
+    },
+    {
+     "role": "accent",
+     "name": "朱红",
+     "pinyin": "zhū hóng",
+     "hex": "#ed5126"
+    },
+    {
+     "role": "auxiliary",
+     "name": "银朱",
+     "pinyin": "yín zhū",
+     "hex": "#f43e06"
+    }
+   ]
+  },
+  {
+   "id": "guo-chao-jin-zhu",
+   "name": "国潮金朱",
+   "book": "theme",
+   "temperament": "国潮醒目",
+   "headline": "金朱碰撞，一眼抓睛",
+   "specimen": "藤黄配银朱极度醒目，酱紫压尾收住浮躁，海报封面首选。",
+   "metaphor": "藤黄撞上银朱，酱紫负责收住。",
+   "fits": [
+    "国潮",
+    "海报",
+    "封面",
+    "醒目",
+    "活动"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "鱼肚白",
+     "pinyin": "yú dù bái",
+     "hex": "#f7f4ed"
+    },
+    {
+     "role": "ink",
+     "name": "水牛灰",
+     "pinyin": "shuǐ niú huī",
+     "hex": "#2f2f35"
+    },
+    {
+     "role": "primary",
+     "name": "藤黄",
+     "pinyin": "téng huáng",
+     "hex": "#ffd111"
+    },
+    {
+     "role": "accent",
+     "name": "银朱",
+     "pinyin": "yín zhū",
+     "hex": "#f43e06"
+    },
+    {
+     "role": "auxiliary",
+     "name": "酱紫",
+     "pinyin": "jiàng zǐ",
+     "hex": "#4d1018"
+    }
+   ]
+  },
+  {
+   "id": "qing-ci-wu-lan",
+   "name": "青瓷雾岚",
+   "book": "theme",
+   "temperament": "青瓷温润",
+   "headline": "雨过天青，温润如玉",
+   "specimen": "云峰白融合浪花绿与夏云灰，像宋瓷釉面一样耐看克制。",
+   "metaphor": "雨过天青的釉：少，而且耐看。",
+   "fits": [
+    "瓷器",
+    "茶",
+    "器物",
+    "克制",
+    "宋"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "云峰白",
+     "pinyin": "yún fēng bái",
+     "hex": "#d8e3e7"
+    },
+    {
+     "role": "ink",
+     "name": "夏云灰",
+     "pinyin": "xià yún huī",
+     "hex": "#617172"
+    },
+    {
+     "role": "primary",
+     "name": "浪花绿",
+     "pinyin": "làng huā lǜ",
+     "hex": "#92b3a5"
+    },
+    {
+     "role": "accent",
+     "name": "海青",
+     "pinyin": "hǎi qīng",
+     "hex": "#22a2c3"
+    },
+    {
+     "role": "auxiliary",
+     "name": "鱼尾灰",
+     "pinyin": "yú wěi huī",
+     "hex": "#5e616d"
+    }
+   ]
+  },
+  {
+   "id": "shan-cha-nuan-zong",
+   "name": "山茶暖棕",
+   "book": "theme",
+   "temperament": "温暖复古",
+   "headline": "木质余烬，岁月静好",
+   "specimen": "荷花白搭松鼠灰与淡赭，余烬红提亮，极具纸媒手作质感。",
+   "metaphor": "荷花白纸上的余烬，像手作物。",
+   "fits": [
+    "纸媒",
+    "手作",
+    "木质",
+    "温暖",
+    "出版"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "荷花白",
+     "pinyin": "hé huā bái",
+     "hex": "#fbecde"
+    },
+    {
+     "role": "ink",
+     "name": "松鼠灰",
+     "pinyin": "sōng shǔ huī",
+     "hex": "#4f4032"
+    },
+    {
+     "role": "primary",
+     "name": "淡赭",
+     "pinyin": "dàn zhě",
+     "hex": "#be7e4a"
+    },
+    {
+     "role": "accent",
+     "name": "余烬红",
+     "pinyin": "yú jìn hóng",
+     "hex": "#cf7543"
+    },
+    {
+     "role": "auxiliary",
+     "name": "栗棕",
+     "pinyin": "lì zōng",
+     "hex": "#5c1e19"
+    }
+   ]
+  },
+  {
+   "id": "hai-tang-jiang-zi",
+   "name": "海棠绛紫",
+   "book": "theme",
+   "temperament": "艳丽绛紫",
+   "headline": "海棠微醉，绛紫幽香",
+   "specimen": "芡食白中和海棠红与豆蔻紫的浓艳，乌梅紫收束边界。",
+   "metaphor": "芡食白托住浓艳，乌梅紫画边界。",
+   "fits": [
+    "美妆",
+    "节庆",
+    "浓艳",
+    "花",
+    "边界"
+   ],
+   "colors": [
+    {
+     "role": "background",
+     "name": "芡食白",
+     "pinyin": "qiàn shí bái",
+     "hex": "#e2e1e4"
+    },
+    {
+     "role": "ink",
+     "name": "暮云灰",
+     "pinyin": "mù yún huī",
+     "hex": "#4f383e"
+    },
+    {
+     "role": "primary",
+     "name": "海棠红",
+     "pinyin": "hǎi táng hóng",
+     "hex": "#f03752"
+    },
+    {
+     "role": "accent",
+     "name": "豆蔻紫",
+     "pinyin": "dòu kòu zǐ",
+     "hex": "#ad6598"
+    },
+    {
+     "role": "auxiliary",
+     "name": "乌梅紫",
+     "pinyin": "wū méi zǐ",
+     "hex": "#1e131d"
+    }
+   ]
+  }
+ ]
+}
