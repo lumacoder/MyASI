@@ -163,6 +163,7 @@ def main(argv=None):
         perrs = _theme.check_palettes()
         derrs = _theme.check_deeptime()
         oerrs = _theme.check_ocean()
+        gerrs = _theme.check_glass()
         if r1:
             errs.append("原型识别自测失败（python3 scripts/archetype.py --self-test）")
         if r2:
@@ -171,7 +172,8 @@ def main(argv=None):
         errs += [f"传统色配色：{e}" for e in perrs]
         errs += [f"深时配色：{e}" for e in derrs]
         errs += [f"深潜配色：{e}" for e in oerrs]
-        info.append(f"视觉层：原型 {len(arch)} 类、基准 {len(bench)} 条、签名模式 {len(pats)} 个、主题 {len(_theme.load())} 套、传统色 {len(_theme.load_palettes()['palettes'])} 套、深时 {len(_theme.load_deeptime()['palettes'])} 套、深潜 {len(_theme.load_ocean()['palettes'])} 套；原型识别/评分门禁自测与主题 AA 检查{'通过' if not (r1 or r2 or terrs or perrs or derrs or oerrs) else '有失败'}")
+        errs += [f"液态玻璃：{e}" for e in gerrs]
+        info.append(f"视觉层：原型 {len(arch)} 类、基准 {len(bench)} 条、签名模式 {len(pats)} 个、主题 {len(_theme.load())} 套、传统色 {len(_theme.load_palettes()['palettes'])} 套、深时 {len(_theme.load_deeptime()['palettes'])} 套、深潜 {len(_theme.load_ocean()['palettes'])} 套、液态玻璃 {len(_theme.load_glass()['palettes'])} 套；原型识别/评分门禁自测与主题 AA 检查{'通过' if not (r1 or r2 or terrs or perrs or derrs or oerrs or gerrs) else '有失败'}")
     except (OSError, KeyError, ValueError) as e:
         errs.append(f"视觉层文件无法读取：{e}")
     # 6 privacy & junk

@@ -17,3 +17,6 @@
 
 ## 深潜：一条按深度停下的 180° 渐变
 10 套在 `visual/ocean-palettes.json`，用法在 `capabilities/ocean-palettes.md`。FROM 在顶，两个 VIA 在 33% 和 67%，TO 在 100%。渐变是水，正文坐在 TO 上并过 AA。温度、气压和光是这一深度的说明，不是另一套颜色。
+
+## 液态玻璃：一个色相的五个阶
+10 套在 `visual/liquid-glass.json`，用法在 `capabilities/liquid-glass.md`。从左到右是雾面、薄纱、透光、染色、色核。浅的三阶是玻璃，染色和色核才当控件。正文坐在雾面上并过 AA。不要把五个阶排成五个按钮，也不要和传统色、深时、深潜叠在同一页。

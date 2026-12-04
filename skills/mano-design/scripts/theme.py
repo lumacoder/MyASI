@@ -13,7 +13,10 @@
   python3 scripts/theme.py --ocean                                              # 10 套深潜四色渐变
   python3 scripts/theme.py --ocean-pick "珊瑚"                                  # 按深度挑一套
   python3 scripts/theme.py --ocean coral-reef                                   # 0/33/67/100 的 180° 渐变
-  python3 scripts/theme.py --check                                              # 主题、传统色、深时、深潜 WCAG 实测，失败退出 1
+  python3 scripts/theme.py --glass                                              # 10 套液态玻璃五阶
+  python3 scripts/theme.py --glass-pick "青柠"                                  # 按色相挑一套
+  python3 scripts/theme.py --glass frost                                        # 雾面打底，色核当控件
+  python3 scripts/theme.py --check                                              # 主题、传统色、深时、深潜、液态玻璃 WCAG 实测，失败退出 1
 """
 import argparse
 import json
@@ -26,6 +29,8 @@ THEMES = ROOT / "visual" / "themes.json"
 PALETTES = ROOT / "visual" / "chinese-palettes.json"
 DEEPTIME = ROOT / "visual" / "deeptime-palettes.json"
 OCEAN = ROOT / "visual" / "ocean-palettes.json"
+GLASS = ROOT / "visual" / "liquid-glass.json"
+GLASS_STEPS = ("mist", "veil", "glow", "tint", "core")
 ROLES = ("background", "ink", "primary", "accent", "auxiliary")
 TEXT_PAIRS = [("foreground", "background", 4.5), ("foreground", "card", 4.5), ("muted-foreground", "background", 4.5),
               ("muted-foreground", "card", 4.5), ("muted-foreground", "muted", 4.0), ("primary-foreground", "primary", 4.5),
@@ -578,6 +583,138 @@ def ocean_css(doc, p):
     return head + "\n" + css({"id": p["id"], "metaphor": p["metaphor"], "light": light, "dark": dark})
 
 
+def load_glass():
+    return json.loads(GLASS.read_text(encoding="utf-8"))
+
+
+def derive_glass(p):
+    """雾面是底。浅的三阶是玻璃，染色和色核才当控件。五阶原色不改。"""
+    mist, veil, glow, tint, core = p["stops"]
+    named = list(zip(GLASS_STEPS, p["stops"]))
+    bg = mist
+    hue_ink, t_ink = ensure(core, bg, 4.5, "#000000")
+    if t_ink <= 0.62 and contrast(hue_ink, veil) >= 4.5 and contrast(hue_ink, glow) >= 4.5:
+        fg = hue_ink
+    else:
+        fg = ink_for(bg)
+    fg = ensure_away(fg, veil, 4.5)
+    fg = ensure_away(fg, glow, 4.5)
+    picked = fit_button([("tint", tint), ("core", core)], bg)
+    if picked is None:
+        picked = (0, "core", ensure(core, "#ffffff", 4.5, "#000000")[0], "#ffffff")
+    _shift, btn_key, primary, pfg = picked
+    groups = {"success": [], "warning": [], "danger": [], "info": []}
+    for hx in (tint, core):
+        H, sat = hue_sat(hx)
+        if H is None or sat < 0.25:
+            continue
+        if 75 <= H < 165:
+            groups["success"].append((sat, hx))
+        elif 28 <= H < 75:
+            groups["warning"].append((sat, hx))
+        elif H < 18 or H >= 345:
+            groups["danger"].append((sat, hx))
+        elif 190 <= H < 270:
+            groups["info"].append((sat, hx))
+    sem = {name: ensure(max(items)[1], bg, 4.5, "#000000")[0] if items else fg for name, items in groups.items()}
+    charts = []
+    for hx in (glow, tint, core):
+        c = ensure_away(hx, bg, 3.0)
+        if c not in charts:
+            charts.append(c)
+    light = {
+        "background": bg, "foreground": fg, "card": veil, "muted": glow,
+        "muted-foreground": secondary(fg, bg, veil, glow),
+        "border": mix(bg, core, 0.22), "primary": primary, "primary-foreground": pfg,
+        "accent": glow, "ring": primary,
+        "success": sem["success"], "warning": sem["warning"],
+        "danger": sem["danger"], "info": sem["info"], "chart": charts,
+    }
+    page = mix(core, "#100e16", 0.82)
+    if contrast(mist, page) < 4.5:
+        page = ensure(page, mist, 4.5, "#000000")[0]
+    paper = mist if contrast(mist, page) >= 4.5 else ensure_away(mist, page, 4.5)
+    dcard = mix(page, "#000000" if lum(paper) > lum(page) else "#ffffff", 0.06)
+    dmuted = mix(page, "#000000" if lum(paper) > lum(page) else "#ffffff", 0.1)
+    paper = ensure_away(paper, dcard, 4.5)
+    paper = ensure_away(paper, dmuted, 4.5)
+    dpicked = fit_button([("tint", tint), ("core", core)], page) or picked
+    _dshift, _dkey, dprimary, dpfg = dpicked
+    dsem = {name: ensure(max(items)[1], page, 4.5, "#ffffff")[0] if items else paper for name, items in groups.items()}
+    dcharts = []
+    for hx in (glow, tint, core):
+        c = ensure_away(hx, page, 3.0)
+        if c not in dcharts:
+            dcharts.append(c)
+    dark = {
+        "background": page, "foreground": paper, "card": dcard, "muted": dmuted,
+        "muted-foreground": secondary(paper, page, dcard, dmuted),
+        "border": mix(page, mist, 0.28), "primary": dprimary, "primary-foreground": dpfg,
+        "accent": mix(page, tint, 0.35), "ring": dprimary,
+        "success": dsem["success"], "warning": dsem["warning"],
+        "danger": dsem["danger"], "info": dsem["info"], "chart": dcharts,
+    }
+    for key, hx in named:
+        light["swatch-" + key] = dark["swatch-" + key] = hx
+    return light, dark, {"button": btn_key, "ink": "core" if fg == hue_ink else "neutral"}
+
+
+def check_glass(doc=None):
+    doc = doc or load_glass()
+    errs = []
+    if doc.get("steps") != list(GLASS_STEPS):
+        errs.append("液态玻璃的五阶应为 mist/veil/glow/tint/core")
+    if len(doc["palettes"]) != 10:
+        errs.append("液态玻璃应有 10 套，实际 %d" % len(doc["palettes"]))
+    by = {}
+    for p in doc["palettes"]:
+        by[p["id"]] = p
+        hx = p.get("stops") or []
+        if len(hx) != 5 or any(len(c) != 7 or not c.startswith("#") for c in hx):
+            errs.append("%s 不是 5 个 hex" % p["id"])
+            continue
+        light, dark, _meta = derive_glass(p)
+        errs.extend(check([{"id": "glass-" + p["id"], "light": light, "dark": dark}]))
+        if light.get("background") != hx[0] or light.get("swatch-core") != hx[4]:
+            errs.append("%s 雾面或色核被改掉了" % p["id"])
+    frost = by.get("frost", {}).get("stops") or []
+    if frost[:1] != ["#e9f7fe"] or frost[-1:] != ["#01befe"]:
+        errs.append("霜的雾面应为 #e9f7fe，色核应为 #01befe")
+    aqua = by.get("aqua", {}).get("stops") or ["", "", ""]
+    if len(aqua) > 2 and aqua[2] != "#7fc5fe":
+        errs.append("水的第三阶应为 #7fc5fe")
+    orchid = by.get("orchid", {}).get("stops") or []
+    if orchid[-2:] != ["#fe56da", "#fd03cd"]:
+        errs.append("兰的染色应为 #fe56da，色核应为 #fd03cd")
+    return errs
+
+
+def glass_pick(doc, text):
+    text = text.lower()
+    rows = []
+    for p in doc["palettes"]:
+        hits = [w for w in p["fits"] if w.lower() in text]
+        score = 3 * len(hits)
+        if p["name"].lower() in text or p["name_zh"] in text:
+            score += 6
+        rows.append((score, hits, p))
+    rows = [r for r in rows if r[0] > 0]
+    rows.sort(key=lambda r: -r[0])
+    return [{"id": p["id"], "name": p["name"], "name_zh": p["name_zh"], "score": s, "matched": hits,
+             "metaphor": p["metaphor"]} for s, hits, p in rows[:3]]
+
+
+def glass_css(doc, p):
+    light, dark, meta = derive_glass(p)
+    mist, veil, glow, tint, core = p["stops"]
+    head = "\n".join([
+        "/* %s（%s）%s */" % (p["name"], p["name_zh"], p["metaphor"]),
+        "/* %s · 雾面 %s · 薄纱 %s · 透光 %s · 染色 %s · 色核 %s */" % (doc["series"], mist, veil, glow, tint, core),
+        "/* 浅的三阶是玻璃，按钮角色：%s。正文：%s。 */" % (meta["button"], meta["ink"]),
+    ])
+    return head + "\n" + css({"id": p["id"], "metaphor": p["metaphor"], "light": light, "dark": dark})
+
+
 def css(t):
     def block(sel, tok):
         lines = [f"{sel} {{"]
@@ -604,18 +741,36 @@ def main(argv=None):
     ap.add_argument("--deeptime-pick")
     ap.add_argument("--ocean", nargs="?", const="", default=None)
     ap.add_argument("--ocean-pick")
+    ap.add_argument("--glass", nargs="?", const="", default=None)
+    ap.add_argument("--glass-pick")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     themes = load()
     if a.check:
-        errs = check(themes) + check_palettes() + check_deeptime() + check_ocean()
+        errs = check(themes) + check_palettes() + check_deeptime() + check_ocean() + check_glass()
         for e in errs:
             print("✗ " + e)
         n_pal = len(load_palettes()["palettes"])
         n_dt = len(load_deeptime()["palettes"])
         n_oc = len(load_ocean()["palettes"])
-        print(f"主题 {len(themes)} 个、传统色 {n_pal} 套、深时 {n_dt} 套、深潜 {n_oc} 套，对比度检查{'通过' if not errs else f'失败 {len(errs)} 处'}")
+        n_gl = len(load_glass()["palettes"])
+        print(f"主题 {len(themes)} 个、传统色 {n_pal} 套、深时 {n_dt} 套、深潜 {n_oc} 套、液态玻璃 {n_gl} 套，对比度检查{'通过' if not errs else f'失败 {len(errs)} 处'}")
         return 1 if errs else 0
+    if a.glass is not None or a.glass_pick:
+        doc = load_glass()
+        if a.glass_pick:
+            print(json.dumps(glass_pick(doc, a.glass_pick), ensure_ascii=False, indent=1))
+            return 0
+        if a.glass:
+            p = next((p for p in doc["palettes"] if p["id"] == a.glass or p["name"].lower() == a.glass.lower() or p["name_zh"] == a.glass), None)
+            if not p:
+                print("未知液态玻璃；--glass 查看", file=sys.stderr)
+                return 2
+            print(glass_css(doc, p))
+            return 0
+        for p in doc["palettes"]:
+            print(f"{p['index']:2} {p['id']:10} {p['name_zh']:4} {p['metaphor']}")
+        return 0
     if a.ocean is not None or a.ocean_pick:
         doc = load_ocean()
         if a.ocean_pick:
