@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.3.4 — 2026-12-05
+- 从 @67bruh67 的 11 项谷歌设计与动效清单里收下判断，不拷技能全文。内容页不先放营销横幅；首屏不对半加指标；正文最多 3 档字号，首屏不小于 13px。
+- 改已有产品时先抽出 DESIGN.md 的 token。同页状态用视图过渡，跟滚动走的用 scroll-driven animations，组件用 container query。点击区仍是 24/44，量的是可点区域。
+- 不收 enhance-prompt 的扩写、Veo 与 Nano Banana 的提示公式、Atmospheric Glass 的色值，也不把点击区改成 48。取舍记在 `cases/sources/2026-12-05_67bruh67_google-design.md`。
+
 ## 0.3.3 — 2026-12-04
 - 从 @Breajklo 的 10 张液态玻璃卡抽出单色五阶。从左到右是雾面、薄纱、透光、染色、色核。浅的三阶是玻璃，染色和色核才当控件。
 - `visual/liquid-glass.json` 记下原色；`theme.py --glass` 保住五阶原色，正文和按钮调到实测 AA。系统界面用这一套，不和传统色、深时、深潜叠在同一页。

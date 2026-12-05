@@ -27,6 +27,8 @@
 | ① 原型识别 + 模式 | impeccable（modes）、taste-skill（kind decides everything） |
 | ② 逐区块基准 | navbar/footer/cta gallery、scrolltide 分层、refero |
 | ③ DESIGN.md-lite（材质隐喻 + 方向五行） | refero styles、stitch DESIGN.md、frontend-design 两遍法、unslop Direction |
+| ③b 开场跟原型走，正文压住字阶 | [gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design)：内容页不先放营销横幅；首屏不对半加指标；正文最多 3 档，首屏不小于 13px。落到 `visual-design.md` ③⑥、`design-spec.template.md` |
+| ③c 已有产品先抽出 token | [DESIGN.md 规范](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) 的 colors / typography / spacing / rounded / motion 是规范值；[extract-design-md](https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-design/skills/extract-design-md) 用于改已有站点时先抽再决定换不换 |
 | ④ 主题按行业/受众 | refero（真实产品配色）、taste-skill、frontend-design（AI 默认色避让） |
 | ④b 传统材质用面积比，而不是五个等宽色 | [keva7in 16 套效果卡](https://x.com/keva7in/status/2128453066437660935)：背景 42 / 文本 16 / 主色 20 / 强调 13 / 辅助 9；浅色只铺面。落到 `visual/chinese-palettes.json`、`capabilities/chinese-palettes.md`、`theme.py --palette` |
 | ④c 叙事页用一条竖向渐变 | [Breajklo 10 套深时卡](https://x.com/Breajklo/status/2128452358619484545)：180°，FROM → 两个 VIA → TO，字坐在 TO 上。落到 `visual/deeptime-palettes.json`、`capabilities/deeptime-palettes.md`、`theme.py --deeptime` |
@@ -37,6 +39,7 @@
 | ⑥b 改多少（重度/轻度/无 slop） | unslop「Decide how much to change」 |
 | ⑦ 主流组件 + token | hallmark Floor #1（全部走 token）、shadcn/ui 生态 |
 | ⑦ 实现顺序（九遍） | unslop passes：间距→颜色→图标→文案→字体→布局→细节→视觉→动效 |
+| ⑦c 能用平台就不先上库 | [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 与 [web.dev/learn/design](https://web.dev/learn/design)：同页状态用 View Transitions，跟滚动走的用 scroll-driven animations，组件用 container query。点击区仍是 24/44，量可点区域（[a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/main/skills/a11y-debugging) 的测量方式，不改成 48） |
 | ⑧ 确定性检查 | ui_lint/browser_check（vercel web-interface-guidelines、axe-core）+ unslop 视觉卫生规则与 --visual-stats |
 | ⑨ 联系表取证 | 引用文章的 contact.png / phone.png |
 | ⑩ 苛刻评审·先修 3 个 | 引用文章评审提示、hallmark 新会话终审 |

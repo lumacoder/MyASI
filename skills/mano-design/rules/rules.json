@@ -683,7 +683,7 @@
    "detect": "lint",
    "title_zh": "点击目标过小",
    "signal": "按钮、图标按钮、复选框等",
-   "correct": "最小 24×24 CSS px（WCAG 2.5.8），移动端建议 44×44（Apple HIG）",
+   "correct": "最小 24×24 CSS px（WCAG 2.5.8），移动端建议 44×44（Apple HIG）。量包围盒，不量图标字形",
    "anti_patterns": [
     "16px 关闭图标没有额外点击区域"
    ],
