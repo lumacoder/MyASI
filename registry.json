@@ -159,7 +159,7 @@
       "size_kb": 556
     },
     "mano-douyin-cuts": {
-      "description": "当需要策划、写脚本、分镜、剪辑或评审短视频（抖音、视频号、Reels、Shorts 等）的开头钩子、中段留人和剪辑手法时使用；先用拦停、留住、共鸣、完播、转发五步过故事，再按画面、声音、心理三层选法；也用于对照爆款拆解结构并复刻。",
+      "description": "当需要策划、写脚本、分镜、剪辑或评审短视频（抖音、视频号、Reels、Shorts 等），或判断一条片子缺了哪些爆款因素、该怎么改时使用。不锁垂类。先检查封面、标题、第一句与拦停、留住、共鸣、完播、转发是否齐，再按症状改稿；标题和封面只给方法规则；也可对照开头句式、36 种剪法拆解复刻。",
       "tags": [
         "douyin",
         "short-video",
@@ -171,16 +171,22 @@
         "完播",
         "抖音",
         "爆款",
-        "拆解"
+        "拆解",
+        "开头句式",
+        "结尾",
+        "标题",
+        "封面",
+        "诊断",
+        "爆款因素"
       ],
-      "version": "0.2.0",
+      "version": "0.4.0",
       "path": "skills/mano-douyin-cuts",
       "clients": [
         "*"
       ],
       "profiles": [],
       "license": "MIT",
-      "size_kb": 26
+      "size_kb": 51
     },
     "myasi": {
       "description": "当用户按名字提到一个本机没有的 skill（如“用 xxx skill”“装上 xxx”“有没有做某事的 skill”），或要同步、更新、删除 skill，或要把 MCP/CLI 配置同步到 Codex、Claude Code、pi、DeepSeek（dsh / deepseek TUI）时使用；通过 myasi 仓库的 registry.json 按裸名解析并安装，然后加载对应 SKILL.md。",
