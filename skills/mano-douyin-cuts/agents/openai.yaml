@@ -1,0 +1,6 @@
+# 可选界面元数据；不是多agent调度器。
+interface:
+  display_name: "mano-douyin-cuts"
+  short_description: "短视频开头钩子与中段留人剪法：按画面、声音、心理三层选法并对照检查清单"
+policy:
+  allow_implicit_invocation: true

@@ -158,6 +158,28 @@
       "license": "MIT",
       "size_kb": 556
     },
+    "mano-douyin-cuts": {
+      "description": "当需要策划、写脚本、分镜、剪辑或评审短视频（抖音、视频号、Reels、Shorts 等）的开头钩子、中段留人和剪辑手法时使用；按画面、声音、心理三层选法，先过开头三秒，再防止中段掉人。",
+      "tags": [
+        "douyin",
+        "short-video",
+        "hook",
+        "editing",
+        "短视频",
+        "钩子",
+        "剪辑",
+        "完播",
+        "抖音"
+      ],
+      "version": "0.1.0",
+      "path": "skills/mano-douyin-cuts",
+      "clients": [
+        "*"
+      ],
+      "profiles": [],
+      "license": "MIT",
+      "size_kb": 13
+    },
     "myasi": {
       "description": "当用户按名字提到一个本机没有的 skill（如“用 xxx skill”“装上 xxx”“有没有做某事的 skill”），或要同步、更新、删除 skill，或要把 MCP/CLI 配置同步到 Codex、Claude Code、pi、DeepSeek（dsh / deepseek TUI）时使用；通过 myasi 仓库的 registry.json 按裸名解析并安装，然后加载对应 SKILL.md。",
       "tags": [
@@ -182,6 +204,7 @@
   },
   "aliases": {
     "devasi": "mano-asi",
+    "douyin-cuts": "mano-douyin-cuts",
     "hello": "hello-myasi"
   },
   "external": {},

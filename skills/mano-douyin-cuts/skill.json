@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "tags": [
+    "douyin",
+    "short-video",
+    "hook",
+    "editing",
+    "短视频",
+    "钩子",
+    "剪辑",
+    "完播",
+    "抖音"
+  ],
+  "aliases": ["douyin-cuts"],
+  "clients": ["*"],
+  "license": "MIT"
+}
