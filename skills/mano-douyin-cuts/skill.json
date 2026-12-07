@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "douyin",
     "short-video",
@@ -9,9 +9,15 @@
     "钩子",
     "剪辑",
     "完播",
-    "抖音"
+    "抖音",
+    "爆款",
+    "拆解"
   ],
-  "aliases": ["douyin-cuts"],
-  "clients": ["*"],
+  "aliases": [
+    "douyin-cuts"
+  ],
+  "clients": [
+    "*"
+  ],
   "license": "MIT"
 }
