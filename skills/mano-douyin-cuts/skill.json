@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tags": [
     "douyin",
     "short-video",
@@ -11,7 +11,9 @@
     "完播",
     "抖音",
     "爆款",
-    "拆解"
+    "拆解",
+    "开头句式",
+    "结尾"
   ],
   "aliases": [
     "douyin-cuts"
