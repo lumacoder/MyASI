@@ -66,7 +66,7 @@ npx skills add lumacoder/myasi --skill mano-asi -g -a codex -y   # Vercel Skills
 | **`mano-design`** | — | `0.2.2` | 462 KB | **UI 交互与视觉双门禁**：17 类原型识别、51 个领域签名、`ui_lint` / `browser_check`（110 自测用例）与 ≥8 分视觉门禁 | [SKILL.md](skills/mano-design/SKILL.md) |
 | **`mano-code2motion`** | — | `0.5.0` | 395 KB | **代码创作动画与视频**：时间总谱先行、导演简报、18 仓库机制精华、设计帧对照与三门独立像素审阅 | [SKILL.md](skills/mano-code2motion/SKILL.md) |
 | **`mano-3dmodel-gen`** | — | `0.3.0` | 21 KB | **Web 3D 玩具比例工作流**：场景简报 → Three.js / WebGL2 纯函数时间轴 `render(t)` 与 1:1 像素/穿模审核门禁 | [SKILL.md](skills/mano-3dmodel-gen/SKILL.md) |
-| **`mano-douyin-cuts`** | `douyin-cuts` | `0.2.0` | 25 KB | **短视频钩子与留人**：拦停、留住、共鸣、完播、转发五步过故事，再按画面、声音、心理选法；对照爆款拆结构并复刻 | [SKILL.md](skills/mano-douyin-cuts/SKILL.md) |
+| **`mano-douyin-cuts`** | `douyin-cuts` | `0.2.0` | 26 KB | **短视频钩子与留人**：拦停、留住、共鸣、完播、转发五步过故事，再按画面、声音、心理选法；对照爆款拆结构并复刻 | [SKILL.md](skills/mano-douyin-cuts/SKILL.md) |
 | **`myasi`** | — | `0.1.0` | 2 KB | **按名解析与跨端同步元 Skill**：自动查重、别名解析与安全 MCP/CLI 同步 | [SKILL.md](skills/myasi/SKILL.md) |
 | **`gen-aitown-model`** | — | `2.5.0` | 129 KB | **AITown 动画园区模块**：文字、单图或尺寸板 → 自包含 ES Module，`createModel()`，`three@0.186`；`model-starter.js` 与 `check.mjs` 离线检查，`seek` 纯函数、`click-motion` 与 `selfCheck` | [SKILL.md](skills/gen-aitown-model/SKILL.md) |
 | **`hello-myasi`** | `hello` | `0.1.0` | 1 KB | **最小参考模板**：演示 `get / update / remove` 闭环及标准 skill 目录结构 | [SKILL.md](skills/hello-myasi/SKILL.md) |
