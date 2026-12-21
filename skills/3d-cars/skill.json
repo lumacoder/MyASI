@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "tags": [
+    "3d-cars",
+    "3d-model",
+    "sculta",
+    "threejs",
+    "vehicles",
+    "animation",
+    "web-3d",
+    "toy-scale",
+    "anti-clipping"
+  ],
+  "aliases": [],
+  "clients": [
+    "*"
+  ],
+  "license": "MIT"
+}

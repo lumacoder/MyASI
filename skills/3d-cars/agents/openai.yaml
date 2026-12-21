@@ -1,0 +1,6 @@
+# Codex 界面元数据（可选）
+interface:
+  display_name: "3d-cars"
+  short_description: "Sculta + Three.js 高精细 3D 交通工具建模与作业动画；零穿模零闪烁离线单文件 HTML"
+policy:
+  allow_implicit_invocation: true
