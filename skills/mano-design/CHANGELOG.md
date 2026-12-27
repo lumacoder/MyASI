@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.3.5 — 2026-12-27
+- 并入交互 UI 优化与 Showcase 动效实践（有机融合，非原文粘贴）：概念简报与 Swap/Freeze/Set、静止界面起点、完整状态故事、演示编排与单时钟 `renderAt`、Showcase 首帧与跨场景连接、离线浏览器与抽帧验收。
+- 新入口 `capabilities/interactive-ui.md`；稠密表进 `references/{resting-tokens,interaction-stories,motion-render,showcase,interactive-verify}.md`。与既有 150–300ms 微交互、24/44 点击区、主题系统对齐；不强制外部展示名。
+- `SKILL.md` description / 路由 / 工作流、`visual-design.md`、`motion-and-3d.md`、`mechanism-sources.md`、README 同步；取舍记在 `cases/sources/2026-12-27_interactive-ui-motion-fusion.md`。
+
 ## 0.3.4 — 2026-12-05
 - 从 @67bruh67 的 11 项谷歌设计与动效清单里收下判断，不拷技能全文。内容页不先放营销横幅；首屏不对半加指标；正文最多 3 档字号，首屏不小于 13px。
 - 改已有产品时先抽出 DESIGN.md 的 token。同页状态用视图过渡，跟滚动走的用 scroll-driven animations，组件用 container query。点击区仍是 24/44，量的是可点区域。

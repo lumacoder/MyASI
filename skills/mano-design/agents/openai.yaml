@@ -1,4 +1,4 @@
 interface:
   display_name: "Mano-Design"
-  short_description: "视觉+交互把关：原型对标、自动主题、签名创意、视觉评分≥8、组件选型与RSI"
-  default_prompt: "Use $mano-design: recognise the page archetype, benchmark mainstream references, pick a fitting theme, add one domain signature visualization, build with mainstream components, pass ui_lint, and only deliver at visual score ≥8."
+  short_description: "视觉+交互+动效把关：原型对标、主题、签名、Swap/Freeze、renderAt、Showcase、评分≥8与RSI"
+  default_prompt: "Use $mano-design: recognise the page archetype, benchmark mainstream references, pick a fitting theme, add one domain signature visualization (concept brief + Swap/Freeze/Set when interactive), build with mainstream components or a single-clock renderAt scene for demos/showcases, pass ui_lint, verify offline/frames when exporting, and only deliver at visual score ≥8."

@@ -1,7 +1,8 @@
 # Mano-Design｜视觉 + 交互体验把关
-解决「AI 生成的 UI 不好看、没创意、交互不友好」，适用于任何页面类型。两层：
+解决「AI 生成的 UI 不好看、没创意、交互不友好」，适用于任何页面类型。三层：
 - **视觉与创意**：原型识别（17 类）→ 逐区块对标主流基准（65 条种子 + 现找现核实流程）→ DESIGN.md-lite 风格规格 → 按行业/受众自动选主题（8 套，明暗均实测 AA；中国传统材质另有 16 套传统色面积比；叙事页另有 10 套深时四色竖向渐变；海洋和潜水另有 10 套深潜四色竖向渐变；液态玻璃另有 10 套单色五阶）→ 领域签名可视化/交互（51 个模式）→ 截图联系表 + 苛刻评审先修 3 个 → 0—10 视觉评分 ≥8 门禁。机制出处见 `capabilities/mechanism-sources.md`。
 - **交互正确性**：规则 + 静态检查器 + 浏览器检查（多路由、等待真实内容）+ LLM 评审清单 + 自测用例 + RSI 回路。
+- **交互动效与展示**：概念简报与 Swap/Freeze/Set、静止界面起点、完整状态故事、单时钟 `renderAt`、Showcase 首帧与跨场景连接、离线浏览器与抽帧验收（`capabilities/interactive-ui.md` + `references/`）。
 纯 Markdown + JSON + Python 标准库；Playwright 可选。
 
 ## 目录
@@ -9,7 +10,8 @@
 |---|---|
 | `SKILL.md` | 入口与路由 |
 | `rules/` | `rules.json`（全部规则，唯一真源）、组件选型、交互、配色、中文文案、词汇表、资源卫生 |
-| `capabilities/` | **视觉设计主流程** `visual-design.md`、机制出处 `mechanism-sources.md`、基准发现 `benchmark-discovery.md`、生成前组件决策、评审流程、开源方案组合 |
+| `capabilities/` | **视觉设计主流程** `visual-design.md`、**交互界面优化** `interactive-ui.md`、动效判断 `motion-and-3d.md`、机制出处 `mechanism-sources.md`、基准发现 `benchmark-discovery.md`、生成前组件决策、评审流程、开源方案组合 |
+| `references/` | 交互动效稠密表：静止界面起点、状态故事、编排与 renderAt、Showcase 构图、验收排障；以及动效库索引 `motion-libraries.json` |
 | `visual/` | 原型 `archetypes.json`、基准 `benchmarks.json`、签名创意 `creative-patterns.json`、主题 `themes.json`、传统色 `chinese-palettes.json`、深时 `deeptime-palettes.json`、深潜 `ocean-palettes.json`、液态玻璃 `liquid-glass.json`、视觉评分 `rubric.md`、风格规格模板、自测样例 `examples/` |
 | `cases/` | 开源方案目录 `cases.json` + schema + 来源帖 `sources/` |
 | `scripts/` | `archetype.py` 原型识别、`theme.py` 主题、`visual_capture.py` 截图联系表、`visual_score.py` 视觉评分门禁、`ui_lint.py` 静态检查、`browser_check.py` 浏览器检查（可选）、`eval.py` 自测评分、`rules.py` / `query.py` 查询、`validate.py` 校验 |
@@ -27,7 +29,7 @@
 
 ```md
 ## Mano-Design
-生成、重做、评审或修复 UI 时：先读 <skill路径>/mano-design/SKILL.md，新做/重做按 capabilities/visual-design.md（原型→基准→风格规格→主题→签名创意→实现→检查→联系表评审→视觉评分 ≥8）；完成后 ui_lint 无 critical/major；交付写明检查结果、视觉分与未验证项。
+生成、重做、评审或修复 UI 时：先读 <skill路径>/mano-design/SKILL.md，新做/重做按 capabilities/visual-design.md（原型→基准→风格规格→主题→签名创意→实现→检查→联系表评审→视觉评分 ≥8）；交互小组件 / Showcase / 可导出动效另读 capabilities/interactive-ui.md；完成后 ui_lint 无 critical/major；交付写明检查结果、视觉分与未验证项。
 ```
 
 ## 常用命令（Windows 用 `py`）
