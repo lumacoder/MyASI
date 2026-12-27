@@ -48,6 +48,7 @@ Operate/Read 的大胆体现为**精确与克制 + 一个签名可视化**；Per
 它表达哪个领域对象、点了会怎样、动效时长、reduced-motion 降级、用哪个开源组件实现（许可）。
 例：工作流 → 节点图 + 运行回放（@xyflow/react）；看板 → KPI + sparkline；日志 → 时间线；电商 → 规格色块 + 吸底购买栏；文档 → ⌘K 搜索；作品集 → 指针揭示。
 **Spend your boldness in one place**：其余部分保持安静；签名必须同时更好用，不只是好看。
+签名若是可点控件或演示件：用 `capabilities/interactive-ui.md` 写概念简报，过 Swap / Freeze / Set；静止态参考 `references/resting-tokens.md`；状态故事与中断见 `references/interaction-stories.md`。
 
 ## ⑥ 方案自审：反默认（动手写代码前）
 逐条问「这是为这个产品做的选择，还是任何页面都会出现的默认？」（anthropics frontend-design 的 AI 聚类 + hallmark Floor + impeccable 禁令）：
@@ -69,6 +70,7 @@ Operate/Read 的大胆体现为**精确与克制 + 一个签名可视化**；Per
 - 所有颜色/字体走 token（hallmark Floor #1）；`transform/opacity` 动画，不用 `transition: all`；每个动画有 reduced-motion。
 - 同一文档里的状态切换优先用 View Transitions；跟滚动绑定的动效用 CSS scroll-driven animations。组件按自己的容器变布局，页面外壳才用断点。弹出层用 `popover` / `dialog`。这些平台能力不够时才上动效库。
 - 交付形态需要「双击即开」时：Vite + vite-plugin-singlefile 打成单个 HTML（离线可用，不依赖 CDN）。
+- Showcase / Hero / 可导出演示：构图与素材纪律见 `references/showcase.md`；单时钟与 `renderAt` 见 `references/motion-render.md`；验收见 `references/interactive-verify.md`。产品 UI 微交互时长仍跟 `rules/interaction.md`，不要用演示节拍表覆盖按钮过渡。
 
 ## ⑧ 检查（确定性）
 `ui_lint.py`（源码/产物）+ `browser_check.py dist/index.html --routes "#/a,#/b" --wait-for "<真实内容选择器>" --axe-path axe.min.js --visual-stats`（渲染后的字体家族/字号/调色板/奇数间距作为视觉评分证据），明暗各一次。critical/major 必须清零。
