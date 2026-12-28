@@ -622,6 +622,24 @@ class Linter:
                 break
         if re.search(r"@keyframes|animation\s*:", self.all_style) and "prefers-reduced-motion" not in self.all_style:
             self.add("st.no-reduced-motion", None, "有动画但没有 prefers-reduced-motion 适配")
+        # scale(0) / scale(0, 0) — 不含 scale(0.9) 等
+        if re.search(r"scale\(\s*0(?:\s*,\s*0)?\s*\)", self.all_style):
+            self.add("st.scale-from-zero", None, "动效使用 scale(0) 起步")
+        # :hover 改变 transform，却无精细指针门控（仅统计未门控的规则）
+        ungated_hover_xf = False
+        for sel, d, med in self.css_rules:
+            if ":hover" not in sel:
+                continue
+            xf = d.get("transform", "")
+            if not re.search(r"translate|scale\(", xf):
+                continue
+            med_l = (med or "").lower()
+            if "hover: hover" in med_l and "pointer: fine" in med_l:
+                continue
+            ungated_hover_xf = True
+            break
+        if ungated_hover_xf:
+            self.add("st.hover-no-fine-pointer", None, ":hover 改变 transform，缺少 (hover: hover) and (pointer: fine)")
 
     # ---- a11y
     def check_tt_targets(self):
@@ -762,6 +780,20 @@ class Linter:
         if re.search(r"<html|<head", self.src, re.I) and not any(
                 n.tag == "meta" and n.get("name") == "viewport" for n in self.nodes):
             self.add("ly.no-viewport", None, "完整页面缺少 viewport meta")
+        # html/body 用 overflow-x:hidden（或 overflow:hidden）代替 clip
+        for n in self.nodes:
+            if n.tag not in ("html", "body"):
+                continue
+            st = self.styles.of(n)
+            ox = st.get("overflow-x") or ""
+            ov = st.get("overflow") or ""
+            if ox == "hidden" or (ov == "hidden" and "overflow-x" not in st):
+                self.add("ly.overflow-x-hidden", n, f"<{n.tag}> 使用 overflow-x/overflow: hidden，应改为 clip")
+                break
+        if not any(f["rule"] == "ly.overflow-x-hidden" for f in self.findings):
+            # 选择器写在 css 里但未匹配到节点时（片段无 html/body 标签）
+            if re.search(r"(?:html|body)\s*\{[^}]*(?:overflow-x\s*:\s*hidden|overflow\s*:\s*hidden)", self.css_text):
+                self.add("ly.overflow-x-hidden", None, "html/body 规则使用 overflow-x/overflow: hidden")
 
     def check_ly_placeholder_metric(self):
         groups = {}

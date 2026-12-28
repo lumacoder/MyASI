@@ -31,5 +31,49 @@
   "html": "<table><tr><td><span class=\"pill success\">执行成功</span><small>结果已就绪</small></td><td><span class=\"pill success\">业务结论</span><small>业务结果已记录</small></td><td>10月份新开商户7天治理已完成，治理商户77户</td></tr></table>",
   "note": "两列都是绿色胶囊 + 不提供新信息的副文案（结果已就绪/业务结果已记录），每行摘要句重复工作流名。扫读成本高、真正的结论（多少户持续亏损）反而不显眼。建议新增 rubric 规则 cp.redundant-status（minor）：一行一个状态；副文案只在异常时出现并说明原因；结论列只写变化的数字。（minor：不阻断交付，但评审必须列出）",
   "source": "merchant-redesign 2026-11-16 / llm-rubric 截图评审"
+ },
+ {
+  "id": "web-feature-trio-cards",
+  "category": "layout",
+  "verdict": "FAIL",
+  "rules": [
+   "ly.feature-trio-cards"
+  ],
+  "html": "<section class=\"features\"><div class=\"card\"><span class=\"icon\">⚡</span><h3>更快</h3><p>提升效率</p></div><div class=\"card\"><span class=\"icon\">🔒</span><h3>更安全</h3><p>保护数据</p></div><div class=\"card\"><span class=\"icon\">✨</span><h3>更智能</h3><p>自动完成</p></div></section>",
+  "note": "三栏等大特性卡：图标+两词标题+一句套话，无真实演示。结构层 slop。",
+  "source": "mano-design 0.3.6 / anti-slop S2"
+ },
+ {
+  "id": "web-kpi-no-reference",
+  "category": "layout",
+  "verdict": "FAIL",
+  "rules": [
+   "ly.kpi-no-reference"
+  ],
+  "html": "<div class=\"kpi-row\"><div class=\"kpi\"><div class=\"value\">128</div><div class=\"delta up\">+12%</div><span>Orders</span></div><div class=\"kpi\"><div class=\"value\">4.2</div><div class=\"delta down\">-3%</div><span>AOV</span></div><div class=\"kpi\"><div class=\"value\">89%</div><div class=\"delta up\">+1%</div><span>Fill</span></div><div class=\"kpi\"><div class=\"value\">12</div><div class=\"delta up\">+2%</div><span>SLA</span></div></div>",
+  "note": "四张等大 KPI 只有涨跌色，无时间窗口、目标或决策注释。",
+  "source": "mano-design 0.3.6 / anti-slop S8"
+ },
+ {
+  "id": "web-hollow-claim",
+  "category": "copy",
+  "verdict": "FAIL",
+  "rules": [
+   "cp.hollow-claim"
+  ],
+  "html": "<header><h1>重新定义你的工作方式</h1><p>构建未来的协作体验</p><a href=\"#\">开始使用</a></header>",
+  "note": "空洞愿景标题，无法被产品证明。",
+  "source": "mano-design 0.3.6 / anti-slop C1"
+ },
+ {
+  "id": "web-submit-pre-disabled",
+  "category": "state",
+  "verdict": "FAIL",
+  "rules": [
+   "st.submit-pre-disabled"
+  ],
+  "html": "<form><label>邮箱 <input type=\"email\" name=\"email\"></label><button type=\"submit\" disabled>提交</button></form>",
+  "note": "空表单时提交按钮预先禁用，点击前无法得知缺什么。",
+  "source": "mano-design 0.3.6 / form timing"
  }
 ]

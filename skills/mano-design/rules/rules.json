@@ -1,5 +1,5 @@
 {
- "version": "0.2.2",
+ "version": "0.3.6",
  "severity_levels": {
   "critical": "不合格，阻断交付",
   "major": "不合格，需修复",
@@ -26,7 +26,13 @@
   "vercel-guidelines": "https://vercel.com/design/guidelines",
   "impeccable": "https://github.com/pbakaus/impeccable",
   "hallmark": "https://github.com/Nutlope/hallmark",
-  "taste-skill": "https://github.com/Leonxlnx/taste-skill"
+  "taste-skill": "https://github.com/Leonxlnx/taste-skill",
+  "affectui": "https://github.com/flohoeller/affectui",
+  "design-anti-slop": "https://github.com/prathameshagrawal/design-anti-slop",
+  "no-slop-ui": "https://github.com/LeoStehlik/no-slop-ui",
+  "no-slop-design": "https://github.com/agshinrajabov/no-slop-design",
+  "emil-skills": "https://github.com/emilkowalski/skills",
+  "ui-ux-pro-max": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
  },
  "rules": [
   {
@@ -1419,6 +1425,262 @@
    "sources": [
     "https://github.com/heydamir/unslop/blob/main/skills/unslop/references/signs.md",
     "https://github.com/heydamir/unslop/blob/main/skills/unslop/references/tokens.md"
+   ]
+  },
+  {
+   "id": "st.scale-from-zero",
+   "category": "state",
+   "severity": "major",
+   "detect": "lint",
+   "title_zh": "动效从 scale(0) 起步",
+   "signal": "入场、弹层、菜单的 transform 缩放",
+   "correct": "从 scale(0.9–0.97) + opacity:0 起步，保留体积感",
+   "anti_patterns": [
+    "transform: scale(0)",
+    "keyframes 从 scale(0) 开始"
+   ],
+   "rationale": "从零缩放显得玩具感且难中断；参数级动效规范禁止。",
+   "fix_zh": "改为 scale(0.95) 或 scale(0.97)，并配合透明度。",
+   "detection_hints": [
+    "CSS/关键帧中出现 scale(0) 或 scale(0, 0)"
+   ],
+   "sources": [
+    "https://github.com/emilkowalski/skills",
+    "https://github.com/pbakaus/impeccable"
+   ]
+  },
+  {
+   "id": "st.hover-no-fine-pointer",
+   "category": "state",
+   "severity": "minor",
+   "detect": "lint",
+   "title_zh": "位移 hover 缺少精细指针门控",
+   "signal": ":hover 改变 transform（位移/缩放）",
+   "correct": "包在 @media (hover: hover) and (pointer: fine) 内；触屏不触发假 hover",
+   "anti_patterns": [
+    ":hover { transform: translateY(-2px) } 无媒体查询"
+   ],
+   "rationale": "触屏点击会粘住 hover，造成闪烁与错位反馈。",
+   "fix_zh": "把位移/缩放 hover 放进 (hover: hover) and (pointer: fine) 媒体查询。",
+   "detection_hints": [
+    ":hover 规则含 transform translate/scale，且无 hover:hover 与 pointer:fine 媒体条件"
+   ],
+   "sources": [
+    "https://github.com/emilkowalski/skills",
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+   ]
+  },
+  {
+   "id": "ly.overflow-x-hidden",
+   "category": "layout",
+   "severity": "minor",
+   "detect": "lint",
+   "title_zh": "html/body 用 overflow-x:hidden 代替 clip",
+   "signal": "页面根节点横向溢出处理",
+   "correct": "html, body { overflow-x: clip; }；不用 100vw",
+   "anti_patterns": [
+    "html/body { overflow-x: hidden }"
+   ],
+   "rationale": "hidden 可能破坏 sticky/position 行为；clip 是更安全的布局底线。",
+   "fix_zh": "把根节点 overflow-x 改为 clip。",
+   "detection_hints": [
+    "html 或 body 声明 overflow-x: hidden（或 overflow: hidden 作用于 x）"
+   ],
+   "sources": [
+    "https://github.com/Nutlope/hallmark"
+   ]
+  },
+  {
+   "id": "ly.feature-trio-cards",
+   "category": "layout",
+   "severity": "major",
+   "detect": "rubric",
+   "title_zh": "三栏等大特性卡套路",
+   "signal": "营销区块：三个等大卡片，小图标 + 短标题 + 一行说明",
+   "correct": "不知特性先问；一个带真实演示的特性胜过三张图标卡；每格有真实截图或不可照抄主张",
+   "anti_patterns": [
+    "三列 Feature 卡仅图标+两词标题+一句套话"
+   ],
+   "rationale": "结构层 AI 味：等权三卡不论证产品差异。",
+   "fix_zh": "改为一个可演示特性，或给每卡真实内容与主次尺度。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/prathameshagrawal/design-anti-slop",
+    "https://github.com/pbakaus/impeccable"
+   ]
+  },
+  {
+   "id": "ly.kpi-no-reference",
+   "category": "layout",
+   "severity": "major",
+   "detect": "rubric",
+   "title_zh": "KPI 无时间/目标参照",
+   "signal": "仪表盘指标卡：大数字 + 红绿百分比或 sparkline，无决策语境",
+   "correct": "先问支持什么决策；主指标带时间对比、目标或注释；辅助上下文退后",
+   "anti_patterns": [
+    "一行四张等大 KPI，只有数字与涨跌色"
+   ],
+   "rationale": "没有参照的数字不能支持运营决策。",
+   "fix_zh": "为大指标加「较上期 / 距目标」；删掉不服务决策的卡。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/LeoStehlik/no-slop-ui",
+    "https://github.com/prathameshagrawal/design-anti-slop"
+   ]
+  },
+  {
+   "id": "ly.decorative-chart",
+   "category": "layout",
+   "severity": "major",
+   "detect": "rubric",
+   "title_zh": "装饰性图表",
+   "signal": "图表无坐标、图例、时间范围，或不回答任何问题",
+   "correct": "先把图表要回答的问题写成一句话再选型；说不出就删",
+   "anti_patterns": [
+    "无轴无图例的彩色面积图仅作装饰"
+   ],
+   "rationale": "不回答问题的图表增加噪音。",
+   "fix_zh": "补问题、图例与范围，或删除图表。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/prathameshagrawal/design-anti-slop",
+    "https://github.com/LeoStehlik/no-slop-ui"
+   ]
+  },
+  {
+   "id": "ly.generic-nav-ia",
+   "category": "layout",
+   "severity": "minor",
+   "detect": "rubric",
+   "title_zh": "通用仪表盘侧栏标签",
+   "signal": "侧栏为 Overview / Analytics / Reports / Projects / Team / Settings 等无分组堆砌",
+   "correct": "按产品信息架构与用户主任务命名并分组",
+   "anti_patterns": [
+    "复制模板的英文通用导航"
+   ],
+   "rationale": "通用 IA 暴露页面不是为该产品设计的。",
+   "fix_zh": "用真实对象与任务重命名，并分组。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/prathameshagrawal/design-anti-slop",
+    "https://github.com/LeoStehlik/no-slop-ui"
+   ]
+  },
+  {
+   "id": "cp.hollow-claim",
+   "category": "copy",
+   "severity": "major",
+   "detect": "rubric",
+   "title_zh": "空洞愿景式标题",
+   "signal": "H1/主主张无法验证：构建未来、重新定义、下一代工作方式等",
+   "correct": "动词 + 产品具体名词 + 竞品说不出口的点；说不出则留空并标注 claim pending",
+   "anti_patterns": [
+    "Build the future of work",
+    "重新定义你的工作方式"
+   ],
+   "rationale": "概念层 AI 味：口号不能被产品证明。",
+   "fix_zh": "改成可演示的具体主张，或暂时留空。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/prathameshagrawal/design-anti-slop",
+    "https://github.com/anthropics/skills"
+   ]
+  },
+  {
+   "id": "cp.no-point-of-view",
+   "category": "copy",
+   "severity": "minor",
+   "detect": "rubric",
+   "title_zh": "页面没有观点",
+   "signal": "说服页不表态、不说适合谁/不适合谁，竞品可原样照抄",
+   "correct": "写上团队真正持有、竞品会反对的一个观点",
+   "anti_patterns": [
+    "全页中性套话、无差异化主张"
+   ],
+   "rationale": "没有观点的页面无法留下记忆点。",
+   "fix_zh": "明确一个可辩护的观点并贯穿首屏与证据。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/prathameshagrawal/design-anti-slop",
+    "https://github.com/agshinrajabov/no-slop-design"
+   ]
+  },
+  {
+   "id": "cp.overcorrect-anti-slop",
+   "category": "copy",
+   "severity": "minor",
+   "detect": "rubric",
+   "title_zh": "过度纠正型反 AI 味",
+   "signal": "为去 AI 味盲目套粗野主义/终端风/颗粒噪点/编辑衬线服装，且与市场无关",
+   "correct": "风格须有市场或品牌属性支持；问「是选出来的还是碰巧的」",
+   "anti_patterns": [
+    "未点名却全站 2px 黑边硬阴影",
+    "等宽+[ ]标签当服装",
+    "未点名奶油陶土+大斜体衬线"
+   ],
+   "rationale": "反默认本身成为新的统计中心，同样是 slop。",
+   "fix_zh": "按表达强度与品牌属性重选；去掉无来源的反默认装饰。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/agshinrajabov/no-slop-design",
+    "https://github.com/prathameshagrawal/design-anti-slop"
+   ]
+  },
+  {
+   "id": "st.submit-pre-disabled",
+   "category": "state",
+   "severity": "major",
+   "detect": "rubric",
+   "title_zh": "提交按钮预先禁用",
+   "signal": "表单在用户未提交前就禁用主提交按钮",
+   "correct": "按钮可点；点击后指出要改哪里；只在请求进行中禁用",
+   "anti_patterns": [
+    "空表单时 Submit 一直 disabled"
+   ],
+   "rationale": "预先禁用不说明缺什么，增加困惑。",
+   "fix_zh": "允许点击，用校验摘要与字段错误引导。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "https://www.nngroup.com/articles/web-form-design/"
+   ]
+  },
+  {
+   "id": "st.error-persist-after-fix",
+   "category": "state",
+   "severity": "major",
+   "detect": "rubric",
+   "title_zh": "字段改对后错误不清除",
+   "signal": "校验错误在用户修正后仍显示，或 aria-invalid 未更新",
+   "correct": "字段改对后立即清除错误样式与 aria-invalid；错误持续到修复为止",
+   "anti_patterns": [
+    "修正后仍红框，需整表重提交才清"
+   ],
+   "rationale": "错误状态与真实输入不一致会打击信任。",
+   "fix_zh": "在 input/change 后重跑该字段校验并同步 ARIA。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "https://www.nngroup.com/articles/error-message-guidelines/"
+   ]
+  },
+  {
+   "id": "st.one-attention-motion",
+   "category": "state",
+   "severity": "major",
+   "detect": "rubric",
+   "title_zh": "同一区域多个吸睛动效",
+   "signal": "一条消息、一张卡、一个面板或输入区并排放两个以上吸睛动画",
+   "correct": "一个区域最多一个吸睛动效；其余静止或降为次级",
+   "anti_patterns": [
+    "卡片内 shimmer + 数字跳动 + 光晕并排"
+   ],
+   "rationale": "多重点等于无重点，且增加布局跳动风险。",
+   "fix_zh": "只保留一个 Lead 动效，其余改为静态或 Support 淡入。",
+   "detection_hints": [],
+   "sources": [
+    "https://github.com/flohoeller/affectui",
+    "https://github.com/emilkowalski/skills"
    ]
   }
  ]

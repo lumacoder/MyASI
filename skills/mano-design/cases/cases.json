@@ -742,5 +742,151 @@
   "snapshot_timezone": "Asia/Shanghai",
   "verified": true,
   "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README；未安装运行，功能未实测。"
+ },
+ {
+  "id": "mano-flohoeller-affectui",
+  "name": "affectui",
+  "repo_url": "https://github.com/flohoeller/affectui",
+  "stars_snapshot": 2873,
+  "pushed_at": "2026-12-27T20:33:59+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "UI for AI agents. React components for what agents do – agent trees, tool calls, traces, handoffs and approvals – and for the rest of your app.",
+  "category": "组件实现",
+  "combine_role": "AI 产品组件放置规则",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "AI/Agent UI 组件语义与放置：等待态、审批、一区一动效、状态尺寸稳定。",
+  "how_to_combine": "只借 references/ai-product-components.md 的决策表与设计规则；不安装、不绑定该组件库。",
+  "avoid_when": [
+   "非 AI 产品界面且无 agent 工作流"
+  ],
+  "tags": [
+   "ai-ui",
+   "components",
+   "agent",
+   "placement"
+  ],
+  "found_via": "https://x.com/wuyi_ai/status/2137057890007663060",
+  "snapshot_date": "2026-12-28",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README；未安装运行，功能未实测。"
+ },
+ {
+  "id": "mano-prathameshagrawal-design-anti-slop",
+  "name": "design-anti-slop",
+  "repo_url": "https://github.com/prathameshagrawal/design-anti-slop",
+  "stars_snapshot": 200,
+  "pushed_at": "2026-05-11T04:17:14+08:00",
+  "license": "NOASSERTION",
+  "language": null,
+  "api_description": "A Claude skill that stops AI-generated design from looking like AI-generated design.",
+  "category": "反AI味与审查",
+  "combine_role": "三层 slop 方法论（只借思路）",
+  "borrow": "reference",
+  "pick": true,
+  "one_liner_zh": "视觉/结构/概念三层去 AI 味与生成前五轴简报（仓库无 LICENSE，只借思路）。",
+  "how_to_combine": "吸收为 references/anti-slop-layers.md 与 visual-design 0b/⑥；不复制原文；无 LICENSE 不作依赖。",
+  "avoid_when": [
+   "需要可再分发的原文或代码"
+  ],
+  "tags": [
+   "anti-slop",
+   "brief",
+   "structure",
+   "concept"
+  ],
+  "found_via": "https://x.com/wuyi_ai/status/2137057890007663060",
+  "snapshot_date": "2026-12-28",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README；README 声明 MIT 但仓库无 LICENSE 文件，按无 license 只借思路处理。"
+ },
+ {
+  "id": "mano-leostehlik-no-slop-ui",
+  "name": "no-slop-ui",
+  "repo_url": "https://github.com/LeoStehlik/no-slop-ui",
+  "stars_snapshot": 466,
+  "pushed_at": "2026-12-24T19:22:27+08:00",
+  "license": "MIT",
+  "language": "Python",
+  "api_description": "Spot buried actions and hard-to-scan tables in AI-generated UI. A frontend design and review skill for Codex, Claude Code, OpenClaw and Cursor.",
+  "category": "交互规范",
+  "combine_role": "运营仪表盘默认值",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "dashboard/form/table 克制默认值、禁用模式与 PASS/REVISE/ESCALATE 结论。",
+  "how_to_combine": "写入 references/dashboard-operate.md；不吸收紫粉调色板；Operate hover 位移作倾向非硬规则。",
+  "avoid_when": [
+   "Persuade/Experience 营销页需要大胆视觉时"
+  ],
+  "tags": [
+   "dashboard",
+   "operate",
+   "review"
+  ],
+  "found_via": "https://x.com/wuyi_ai/status/2137057890007663060",
+  "snapshot_date": "2026-12-28",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README；未安装运行，功能未实测。"
+ },
+ {
+  "id": "mano-agshinrajabov-no-slop-design",
+  "name": "no-slop-design",
+  "repo_url": "https://github.com/agshinrajabov/no-slop-design",
+  "stars_snapshot": 157,
+  "pushed_at": "2026-09-25T16:46:22+08:00",
+  "license": "MIT",
+  "language": "Python",
+  "api_description": "A design skill for coding agents: research, a real moodboard, design tokens and platform rules — so the output does not read as AI-generated.",
+  "category": "反AI味与审查",
+  "combine_role": "表达强度与表面层级",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "R1–R4 表达强度、视觉锚点、表面层级阶梯与过度纠正型 slop。",
+  "how_to_combine": "写入 design-spec、layout-rhythm、anti-slop-layers、brand-site；风格类型本身不算 slop。",
+  "avoid_when": [],
+  "tags": [
+   "anti-slop",
+   "intensity",
+   "layout",
+   "brand"
+  ],
+  "found_via": "https://x.com/wuyi_ai/status/2137057890007663060",
+  "snapshot_date": "2026-12-28",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README；未安装运行，功能未实测。"
+ },
+ {
+  "id": "mano-emilkowalski-skills",
+  "name": "emilkowalski-skills",
+  "repo_url": "https://github.com/emilkowalski/skills",
+  "stars_snapshot": 68835,
+  "pushed_at": "2026-12-28T13:56:09+08:00",
+  "license": "MIT",
+  "language": "Markdown",
+  "api_description": "Skills for Designers and Engineers.",
+  "category": "交互规范",
+  "combine_role": "动效参数与编排",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "动效频率门禁、缓动时长、scale/origin、可中断、hover 门控与 Lead/Support 编排。",
+  "how_to_combine": "写入 references/motion-craft.md 与 lint st.scale-from-zero / st.hover-no-fine-pointer；不吸收常驻装饰循环。",
+  "avoid_when": [
+   "需要常驻 ambient 装饰循环时（本 skill 禁止）"
+  ],
+  "tags": [
+   "motion",
+   "animation",
+   "choreograph"
+  ],
+  "found_via": "https://x.com/wuyi_ai/status/2137057890007663060",
+  "snapshot_date": "2026-12-28",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README；未安装运行，功能未实测。"
  }
 ]

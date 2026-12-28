@@ -9,15 +9,20 @@
 | 风格起点 | nextlevelbuilder/ui-ux-pro-max-skill | 无设计系统时检索风格/配色/字体候选，再过本 skill 规则 | MIT |
 | 交互规范 | vercel-labs/web-interface-guidelines | 状态、表单、焦点、动效规则来源 | MIT |
 | 反 AI 味检测 | pbakaus/impeccable | `npx impeccable detect --json` 作为第二检测器，结果按 rule 合并 | Apache-2.0 |
-| 门禁分层 | Nutlope/hallmark | Floor/Reflex/Finish → critical/major/minor | MIT |
-| 浏览器终检 | Leonxlnx/taste-skill | 「先定方向、浏览器验收」流程 | MIT |
+| 三层去 AI 味 | prathameshagrawal/design-anti-slop | 只借方法论写入 `anti-slop-layers.md`（无 LICENSE，不复制原文） | NOASSERTION |
+| 表达强度 / 层级 | agshinrajabov/no-slop-design | R1–R4、锚点、表面层级、过度纠正 | MIT |
+| 运营仪表盘 | LeoStehlik/no-slop-ui | 克制默认值与禁用模式 → `dashboard-operate.md` | MIT |
+| AI 组件放置 | flohoeller/affectui | 等待态/审批/一区一动效 → `ai-product-components.md`（不安装库） | MIT |
+| 动效参数 | emilkowalski/skills | 频率门禁、缓动、编排 → `motion-craft.md` | MIT |
+| 门禁分层 | Nutlope/hallmark | Floor/Reflex/Finish → critical/major/minor；品牌事实与任务解剖 | MIT |
+| 浏览器终检 | Leonxlnx/taste-skill | 「先定方向、浏览器验收」流程；区块节奏参考 | MIT |
 | 被动质量门 | MengTo/Skills（no-ai-design-slop） | 「可原样贴到无关产品=可疑」写进 rubric | MIT |
 | 渲染验证 | microsoft/playwright + dequelabs/axe-core | `scripts/browser_check.py`（可选依赖） | Apache-2.0 / MPL-2.0 |
 | agent 浏览 | ChromeDevTools/chrome-devtools-mcp | 宿主 agent 查看真实渲染、性能 | Apache-2.0 |
 | 评审维度 | Jackwwj619/UXBench | 7 个 UX 维度 + 「修复后 Δ」作为 RSI 接受标准的思路 | 无 license，仅借思路 |
 
 ## 其余参考
-vercel-labs/agent-skills（web-design-guidelines）、anthropics/skills（frontend-design）、GoogleChrome/lighthouse、microsoft/playwright-mcp、style-dictionary、IIGROUP/WebRISE（交互契约图）、memi-design/memi（设计 CI）、EliaAlberti/ux-audit-skill（Nielsen 0—4）、nexu-io/open-design、alchaincyf/huashu-design（中文、偏好沉淀）、google-labs-code/stitch-skills、LottieFiles/motion-design-skill、guanmo-ai/design-style（中文风格库，无 license）、dominikmartn/nothing-design-skill。
+vercel-labs/agent-skills（web-design-guidelines）、anthropics/skills（frontend-design）、nextlevelbuilder/ui-ux-pro-max-skill（风格/交互检索）、GoogleChrome/lighthouse、microsoft/playwright-mcp、style-dictionary、IIGROUP/WebRISE（交互契约图）、memi-design/memi（设计 CI）、EliaAlberti/ux-audit-skill（Nielsen 0—4）、nexu-io/open-design、alchaincyf/huashu-design（中文、偏好沉淀）、google-labs-code/stitch-skills、LottieFiles/motion-design-skill、guanmo-ai/design-style（中文风格库，无 license）、dominikmartn/nothing-design-skill。
 
 ## 灵感站点（非开源，不作依赖）
 scrolltide.co、snapblocks.site、scrollshaders.com、navbar.gallery、footer.design、cta.gallery、styles.refero.design（真实网站 DESIGN.md）。来源帖见 `cases/sources/`。

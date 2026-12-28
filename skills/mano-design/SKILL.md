@@ -1,7 +1,7 @@
 ---
 name: mano-design
 description: >-
-  当需要生成、重做、评审或修复任何类型的 Web/App 界面（落地页、SaaS 控制台、后台看板、工作流、电商、内容/文档、移动 H5、数据可视化、表单引导、AI 聊天、作品集、交互小组件、产品演示、Showcase/Hero 动效、3D/游戏等），且要求好看、有创意、交互友好、动效可验证、不像 AI 做的时使用。三层把关：①视觉与创意——识别页面原型与模式、逐区块对标主流基准、写风格规格、按行业/受众自动选主题（中国传统材质改用 16 套传统色的面积比；叙事和电影感改用 10 套深时四色竖向渐变；海洋和潜水改用 10 套深潜四色竖向渐变；系统界面的液态玻璃改用 10 套单色五阶）、做一个领域签名可视化/交互、截图对照苛刻评审、0—10 视觉评分 ≥8 才交付；②交互正确性——组件选型、状态全集、对比度、点击区、中文文案，用 ui_lint/browser_check 检查；③交互动效与展示——概念简报与 Swap/Freeze/Set 检验、静止界面间距与字阶、完整交互状态故事、单时钟确定性编排与 renderAt 导出、Showcase 首帧构图与跨场景连接、离线浏览器与抽帧验收。含自测用例与 RSI 自我改进回路。也用于把「高级感、有创意、流畅」等模糊要求翻译成规格。
+  当需要生成、重做、评审或修复任何类型的 Web/App 界面（落地页、SaaS 控制台、后台看板、工作流、电商、内容/文档、移动 H5、数据可视化、表单引导、AI 聊天、作品集、交互小组件、产品演示、Showcase/Hero 动效、3D/游戏等），且要求好看、有创意、交互友好、动效可验证、不像 AI 做的时使用。三层把关：①视觉与创意——五轴具体化简报、概念→结构→视觉去 AI 味（含过度纠正）、原型与模式、逐区块基准、风格规格（含 R1–R4/锚点/任务解剖）、主题（传统色/深时/深潜/液态玻璃）、领域签名、布局节奏、落地页/仪表盘/品牌站分流、截图有效性与核对轮、视觉评分 ≥8；②交互正确性——组件选型、表单校验时机、状态全集、对比度、点击区、中文文案，ui_lint/browser_check；③交互动效与展示——频率门禁与编排角色、概念简报与 Swap/Freeze/Set、单时钟 renderAt、Showcase 与抽帧验收。含自测与 RSI。也用于把「高级感、有创意、流畅」等模糊要求翻译成规格。
 ---
 # Mano-Design｜视觉 + 交互体验把关
 > 相对路径基于本 skill 目录；只在需要时读取引用文件。大 JSON 用脚本查询，不通读。
@@ -18,6 +18,13 @@ description: >-
 | 场景 | 读取 / 运行 |
 |---|---|
 | **新做/重做任何页面（主流程）** | `capabilities/visual-design.md` |
+| 三层去 AI 味 / 过度纠正 / 五轴简报 | `references/anti-slop-layers.md` |
+| 布局节奏与表面层级 | `references/layout-rhythm.md` |
+| 落地页任务解剖 | `references/landing-anatomy.md` |
+| 运营仪表盘默认值 | `references/dashboard-operate.md` |
+| 品牌官网事实与强度 | `references/brand-site.md` |
+| AI 产品组件放置 | `references/ai-product-components.md` |
+| 动效打磨参数 | `references/motion-craft.md` |
 | 机制出处（3 条帖子 + unslop + 传统色效果卡 → 每一步） | `capabilities/mechanism-sources.md` |
 | 原型识别 → 区块、基准、签名候选 | `python3 scripts/archetype.py "<需求>"`；全表 `visual/archetypes.json` |
 | 找/核实基准 | `capabilities/benchmark-discovery.md`；种子 `visual/benchmarks.json` |
@@ -44,18 +51,18 @@ description: >-
 
 ## 工作流（新做/重做）
 1. **理解**：产品 / 用户 / 本屏任务 / 领域对象；截图先转结构描述。
-2. **原型**：`archetype.py` → 主原型（外壳）+ 次原型（局部）+ 模式。
-3. **基准**：整页 + 逐区块各找参考，写「借什么」；只借思路不抄。
-4. **风格规格**：已有站点或 DESIGN.md 时先抽出 token。再填 DESIGN.md-lite（材质隐喻、开场是直达还是首屏、4—6 色、最多 3 档正文字阶、布局线框、签名、动效预算、不做什么）。
-5. **主题**：未指定 → `theme.py --pick`，说明理由；语义色不与品牌色撞；明暗两套。传统材质先 `--palette-pick`，命中就用那一套的面积比。叙事、电影感、地球史、夜间城市先 `--deeptime-pick`，命中就用那一条 180° 渐变。潜水、珊瑚、水下、海岸先 `--ocean-pick`，命中就用那一条按 0/33/67/100 停靠的 180° 渐变。系统界面、设置、播放器、小组件要液态玻璃时先 `--glass-pick`，命中就用那一套单色五阶。四套模板不要叠在同一页。
-6. **创意 pass**：从 `creative-patterns.json` 选 1 个签名，写交互与降级；签名控件先过 `interactive-ui.md` 的概念简报与 Swap/Freeze/Set。
-7. **反默认自审**：对照 `visual-design.md` ⑥ 清单改掉「默认」。
-8. **组件决策 + 实现**：先出组件决策 JSON，再用主流组件与 token 实现，补齐状态故事（含中断与退出）；演示 / Showcase / 可导出件按 `interactive-ui.md` 用单时钟实现。
-9. **检查**：`ui_lint.py`；`browser_check.py --routes ... --wait-for ...`（明暗各一次，可加 axe）；动效件另按 `references/interactive-verify.md`。
-10. **取证与评审**：`visual_capture.py` 联系表 → 新会话按 `review.md` 苛刻评审，先修最严重 3 个，只重拍受影响视图。
-11. **评分门禁**：`visual_score.py` ≥8（单维 ≥6、≥8 需与基准 par/above、自评 −0.5）。两轮不达标就如实报告分数与差距。
-12. **沉淀**：新问题 → 失败日志 → `rsi/ingest.py` → 改规则/检查器 → `rsi/gate.py`；视觉类补原型/基准/主题/签名与样例。
-13. **交付**：写明运行过的检查、视觉分（逐维理由）、未验证项与清理行；可导出件写明复现 `renderAt` 所需信息。
+2. **具体化简报**：五轴（字体、色彩含正向方向、不要像/愿意像、一句主张、具体实体）；品牌站另加素材/受众/动作/语气；用户不答则自行决定并声明默认。
+3. **原型**：`archetype.py` → 主原型（外壳）+ 次原型（局部）+ 模式；按类型读 landing / dashboard / brand / AI 组件参考。
+4. **基准**：整页 + 逐区块各找参考，写「借什么」；只借思路不抄。
+5. **风格规格**：已有站点或 DESIGN.md 时先抽出 token。再填 DESIGN.md-lite（含表达强度、锚点、任务解剖、结尾方式、材质隐喻、开场、色、字阶、布局、签名、动效预算、不做什么）。
+6. **主题**：未指定 → `theme.py --pick`，说明理由；语义色不与品牌色撞；明暗两套。传统材质先 `--palette-pick`；叙事/电影感先 `--deeptime-pick`；潜水/海岸先 `--ocean-pick`；液态玻璃先 `--glass-pick`。四套模板不要叠在同一页。
+7. **创意 pass**：从 `creative-patterns.json` 选 1 个签名，写交互与降级；签名控件先过 `interactive-ui.md` 的概念简报与 Swap/Freeze/Set。
+8. **反默认自审**：按概念 → 结构 → 视觉顺序对照 `anti-slop-layers.md` 与 `visual-design.md` ⑥，并查过度纠正。
+9. **组件决策 + 实现**：先出组件决策 JSON，再用主流组件与 token 实现，补齐状态故事；动效跟 `motion-craft.md`；演示 / Showcase 按 `interactive-ui.md` 用单时钟实现。
+10. **检查**：`ui_lint.py`；`browser_check.py --routes ... --wait-for ...`（明暗各一次，可加 axe）；动效件另按 `references/interactive-verify.md`。
+11. **取证与评审**：`visual_capture.py` 联系表 → 先验截图有效性 → 新会话双评估隔离苛刻评审，先修最严重 3 个，只重拍受影响视图 → 核对轮。
+12. **评分门禁**：`visual_score.py` ≥8（单维 ≥6、≥8 需与基准 par/above、自评 −0.5）。两轮不达标就如实报告分数与差距。
+13. **沉淀与交付**：失败日志 → RSI；写明检查、视觉分、未验证项与 `renderAt` 复现信息。
 
 ## 速查（交互不合格判定）
 - 二值 + 立即生效 → **Switch**；需保存 → Checkbox。下拉「开/关」= critical。
@@ -63,7 +70,8 @@ description: >-
 - 统计卡不兼做筛选（用带计数的 Tabs）；占位值（—/未启用）不和真实 KPI 同权重；同一对象只有一个状态来源；编号用可读序号 + 尾号 + 复制。
 - 互斥 3—5 → Radio/Segmented；>7 → Select；>15 → 可搜索 Combobox；日期 → Date Picker；危险操作 → AlertDialog 或撤销。
 - 正文对比 ≥4.5:1；点击区 ≥24px（移动 44px）；过渡 150—300ms；有 reduced-motion。
-- 去 AI 味：无紫蓝渐变、彩色发光、渐变字、emoji 标题、卡片套卡片、全大写宽字距眉标、800/900 字重、>2 个字体家族、奇数随意间距、喊叫文案、「赋能/一站式」套话（视觉卫生规则借鉴 heydamir/unslop，CC BY 4.0）。
+- 去 AI 味：概念→结构→视觉；无空洞口号/三栏空特性卡/无参照 KPI/装饰图表；无紫蓝渐变、彩色发光、渐变字、emoji 标题、卡片套卡片、全大写宽字距眉标、800/900 字重、>2 字体家族、奇数随意间距、喊叫文案、「赋能/一站式」；亦防过度纠正（盲套粗野/终端/颗粒）。
+- 动效：不从 scale(0) 起步；hover 位移需 fine pointer 门控；一区一吸睛动效；无空转循环。
 - 交互小组件 / Showcase：去色后主卖点仍在（Swap）；0/35/70/100% 每帧有主体（Freeze）；一拍一个主运动；导出同一时间戳重复像素一致。
 
 ## 自测

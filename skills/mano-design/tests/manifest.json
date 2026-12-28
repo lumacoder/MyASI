@@ -1242,5 +1242,83 @@
   "split": "train",
   "file": "bad/clear-history-still-destructive.html",
   "source": "mano-design 0.2.1 案例 v2 误报的反例"
+ },
+ {
+  "id": "scale-from-zero",
+  "category": "state",
+  "verdict": "FAIL",
+  "rules": [
+   "st.scale-from-zero"
+  ],
+  "note": "关键帧从 scale(0) 起步",
+  "split": "train",
+  "file": "bad/scale-from-zero.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "scale-from-near-ok",
+  "category": "state",
+  "verdict": "PASS",
+  "rules": [],
+  "note": "从 scale(0.95) 起步",
+  "split": "train",
+  "file": "good/scale-from-near-ok.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "h-scale-zero-inline",
+  "category": "state",
+  "verdict": "FAIL",
+  "rules": [
+   "st.scale-from-zero"
+  ],
+  "note": "holdout：静态 scale(0) 隐藏菜单",
+  "split": "holdout",
+  "file": "bad/h-scale-zero-inline.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "overflow-x-hidden",
+  "category": "layout",
+  "verdict": "PASS",
+  "rules": [
+   "ly.overflow-x-hidden"
+  ],
+  "note": "html/body overflow-x:hidden（minor）",
+  "split": "train",
+  "file": "bad/overflow-x-hidden.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "overflow-x-clip-ok",
+  "category": "layout",
+  "verdict": "PASS",
+  "rules": [],
+  "note": "html/body overflow-x:clip",
+  "split": "train",
+  "file": "good/overflow-x-clip-ok.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "hover-no-fine-pointer",
+  "category": "state",
+  "verdict": "PASS",
+  "rules": [
+   "st.hover-no-fine-pointer"
+  ],
+  "note": "位移 hover 无精细指针门控（minor）",
+  "split": "train",
+  "file": "bad/hover-no-fine-pointer.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "hover-fine-pointer-ok",
+  "category": "state",
+  "verdict": "PASS",
+  "rules": [],
+  "note": "hover 位移包在 fine pointer 媒体查询内",
+  "split": "holdout",
+  "file": "good/hover-fine-pointer-ok.html",
+  "source": "mano-design 0.3.6 网页设计增强"
  }
 ]
