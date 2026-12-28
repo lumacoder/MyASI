@@ -10,7 +10,7 @@
 - **交互**：blur 校验、提交不预禁用、改对清错、100ms 反馈、返回/撤销、轮播控制（ui-ux-pro-max）。
 - **动效**：频率门禁、scale(0)、transform-origin、可中断、hover 门控、编排角色、错峰 30–80ms 合计 <300ms（emilkowalski/skills）；产品 UI 以 transform/opacity 为主。
 - **自我审查**：双评估隔离、截图有效性 recapture、四词结论、核对轮、认知负荷、人格走查（impeccable / hallmark）。
-- **机检**：lint `st.scale-from-zero`、`st.hover-no-fine-pointer`、`ly.overflow-x-hidden`；rubric 结构/概念/表单/动效放置规则 + fixtures / rubric_cases。
+- **机检**：lint `st.scale-from-zero`、`st.hover-no-fine-pointer`、`ly.overflow-x-hidden`、`st.paste-blocked`；rubric 结构/概念/表单/动效放置规则 + fixtures / rubric_cases。
 
 ## 不收 / 改写
 - design-anti-slop：无 LICENSE 文件 → 不复制原文，只借判断。
@@ -19,6 +19,9 @@
 - 不照搬 hallmark 发牌/戳记工程、taste-skill gate 脚本、affectui 组件安装步骤。
 - 区块数量 6–9 / ≥8 作参考区间，硬门槛仍是「每区块回答新问题」。
 - 首屏分屏：默认反对；简报需要且图片够强时可成立并写进规格。
+- 动效时长沿用既有 150–300ms 区间；加载指示沿用既有 150ms 阈值。
+- 运营界面可用系统字体或单一无衬线，展示型页面选 Inter 需写理由；衬线字体需有理由。
+- 多角色走查改用角色描述，不沿用外部人格名。
 
 ## 落到哪些文件
-`references/{anti-slop-layers,layout-rhythm,landing-anatomy,dashboard-operate,brand-site,ai-product-components,motion-craft}.md`；`capabilities/{visual-design,ui-review,motion-and-3d}.md`；`rules/{interaction.md,rules.json}`；`scripts/ui_lint.py`；`visual/design-spec.template.md`；`cases/`；`tests/`；入口 `SKILL.md` / README / CHANGELOG。
+`references/{anti-slop-layers,layout-rhythm,landing-anatomy,dashboard-operate,brand-site,ai-product-components,motion-craft}.md`；`capabilities/{visual-design,ui-review,motion-and-3d}.md`；`rules/{interaction.md,rules.json}`；`scripts/ui_lint.py`、`scripts/visual_capture.py`；`rsi/rubric.md`；`visual/design-spec.template.md`；`cases/`；`tests/`；入口 `SKILL.md` / README / CHANGELOG。

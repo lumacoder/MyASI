@@ -1,7 +1,7 @@
 # 动效打磨（参数级）
 
 > 吸收 emilkowalski/skills 与 impeccable animate；与 `rules/interaction.md`、`capabilities/motion-and-3d.md` §5、`interactive-ui.md` 演示节拍对齐。冲突处注明适用范围。
-> **不吸收**常驻装饰循环；与 mano-design「无空转循环」一致。闲置吸引注意循环仅限演示/引导，且用户交互时停止。
+> 与 mano-design「无空转循环」一致：不加常驻装饰循环，也不加闲置时反复吸引注意的循环。
 
 ## 1. 频率门禁（先判断该不该动）
 | 频率 | 决定 |
@@ -25,14 +25,15 @@ Feedback / Spatial consistency / State indication / Preventing a jarring change 
 - Operate 倾向：hover 以颜色/边框为主，不做位移（见 `dashboard-operate.md`）。
 
 ## 4. 缓动与时长
-- 进入/退出 → ease-out；在屏幕上移动/变形 → ease-in-out；hover/颜色 → ease；匀速（进度）→ linear。**UI 上永不用 ease-in 做进入。**
+- 进入/退出 → ease-out；在屏幕上移动/变形 → ease-in-out；hover/颜色 → ease；匀速（进度）→ linear。产品 UI 不用 ease-in。`motion-and-3d.md` §2 的离场 ease-in 只用于插画和角色动画。
 - 推荐变量（使用时必须同时定义）：
   - `--ease-out: cubic-bezier(0.23, 1, 0.32, 1);`
   - `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);`
   - `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);`
-- 时长：按钮按下 100–160ms；tooltip/小弹层 125–200ms；下拉 150–250ms；模态/抽屉 200–500ms；toast 约 400ms（高频确认 200–250ms）。常规 UI < 300ms。
-- 与既有表对齐：微交互 150–200ms、面板 200–300ms、页面转场 ≤400ms；演示/Showcase 另见 `interactive-ui.md`，勿覆盖产品按钮过渡。
-- 退出约为进入的 60–70%，沿进入路径返回。点击后 **100ms 内**给视觉反馈；>1s 用骨架；<300ms 可不显示加载指示。
+- 时长沿用既有区间：微交互 150–200ms，面板 200–300ms，页面转场 ≤400ms，>500ms 视为拖沓（`st.slow-transition`）。
+- 细分：按钮按下 100–160ms；tooltip/小弹层 125–200ms；下拉 150–250ms；模态/抽屉 200–300ms，大面积抽屉最多 400ms；toast 约 250–400ms，高频确认 200–250ms。
+- 演示/Showcase 另见 `interactive-ui.md`，不覆盖产品按钮过渡。
+- 退出约为进入的 60–80%，沿进入路径返回。点击后 **100ms 内**给视觉反馈；加载指示按 `rules/interaction.md`。
 
 ## 5. 可中断与退出
 - 会被快速重复触发的元素用 `transition` 而不是 `keyframes`（transition 从当前值重定向）。
@@ -50,9 +51,9 @@ Feedback / Spatial consistency / State indication / Preventing a jarring change 
 - 禁止完全均匀的错峰；按重要性变化。编排不阻塞交互。
 - 角色：Lead（最先、移动最多）/ Support（更短更小）/ Decoration（只淡入）/ Static（不动）。多个元素都想当主角 → 层级有问题。
 - 关系：Together（默认）/ Overlap（错峰）/ Sequence（仅同时出现会坏时）/ Carry（动父级，子级跟随）。
-- 产品 UI 错峰 **30–80ms**、总计 **< 约 300ms**、**≤ 8 项**；更多项整组进入。营销与首次时刻可用 100–150ms 间隔。
+- 产品 UI 错峰 **30–80ms**、错峰总延迟 **< 300ms**、**≤ 8 项**；更多项整组进入。营销与首次时刻可用 100–150ms 间隔。
 - 退出同时、更短、更简单，不做反向错峰；前进与后退方向一致。
-- 时长随变化幅度调整，例如 `clamp(0.15s, Δheight / 500, 0.27s)`。
+- 时长随变化幅度调整：位移越大，时长越接近该区间上限。
 
 ## 8. 布局跳动与极端数据
 - 慢网、禁用缓存、390 与 1440 两种宽度下检查；修原因（预留空间、明确尺寸、匹配字体度量、`tabular-nums`、与内容同尺寸的骨架）。

@@ -45,3 +45,4 @@
 | ⑩ 苛刻评审·先修 3 个 | 引用文章评审提示、hallmark 新会话终审 |
 | ⑪ 0—10 评分 ≥8 门禁 | open-design critique 锚点、huashu「并排看」、hallmark「编造的通过即 slop」 |
 | ⑤b / ⑦d 交互小组件与 Showcase | 用户并入的交互 UI / 展示动效实践（概念简报、Swap/Freeze/Set、静止界面起点、完整状态故事、单时钟 renderAt、Showcase 首帧与跨场景连接、离线与抽帧验收）。落到 `capabilities/interactive-ui.md` 与 `references/{resting-tokens,interaction-stories,motion-render,showcase,interactive-verify}.md`；与本 skill 既有时长（150–300ms）、点击区（24/44）、主题系统对齐后收录，未拷外部展示名或品牌壳 |
+| 0b / ① / ⑥ / ⑦ / ⑩ 网页设计增强 | [wuyi_ai 的 10 仓清单](https://x.com/wuyi_ai/status/2137057890007663060)：design-anti-slop（无 LICENSE，仅借思路）、no-slop-design、no-slop-ui、affectui、emilkowalski/skills，以及已收录的 impeccable、hallmark、taste-skill、ui-ux-pro-max、frontend-design。落到五轴简报、三层去 AI 味、布局节奏、分场景规范、交互与动效参数、独立评审与核对轮；取舍见 `cases/sources/2026-12-28_wuyi_ai_10-repos-web-craft.md` |

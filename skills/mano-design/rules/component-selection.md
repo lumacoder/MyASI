@@ -26,3 +26,5 @@
 | 可同时展开的长内容（FAQ、筛选分面） | Accordion | — | （合理用法，检查器不报） |
 
 默认实现映射：shadcn/ui `Switch`、`Tabs`、`ToggleGroup`、`RadioGroup`、`Checkbox`、`Slider`、`Calendar/DatePicker`、`AlertDialog`、`Command+Popover`（Combobox）、`Sonner`（Toast）。项目已有组件库时沿用现有库的同类组件。
+
+AI 产品组件（等待态、审批、工具调用、运行追踪）按 `references/ai-product-components.md` 选择；运营界面的默认样式见 `references/dashboard-operate.md`。

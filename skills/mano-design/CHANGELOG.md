@@ -3,8 +3,9 @@
 ## 0.3.6 — 2026-12-28
 - 网页设计能力增强（参考帖 10 仓精华，原创重写）：三层去 AI 味（概念→结构→视觉）+ 过度纠正型；生成前五轴简报；布局节奏与 `overflow-x: clip`；落地页任务解剖、运营仪表盘默认值、品牌事实协议、AI 产品组件放置；表单校验时机与 100ms 反馈；动效频率门禁 / scale(0) / hover 门控 / Lead·Support 编排；评审双评估隔离、截图有效性、核对轮、认知负荷与人格走查。
 - 新参考：`references/{anti-slop-layers,layout-rhythm,landing-anatomy,dashboard-operate,brand-site,ai-product-components,motion-craft}.md`；同步 `visual-design` / `ui-review` / `interaction` / `design-spec` / `motion-and-3d`。
-- 规则：lint `st.scale-from-zero`、`st.hover-no-fine-pointer`、`ly.overflow-x-hidden` + 10 条 rubric；7 个 fixtures（含 2 holdout）与 4 个 rubric_cases；目录补录 affectui、design-anti-slop（无 LICENSE 只借思路）、no-slop-ui、no-slop-design、emilkowalski/skills。取舍见 `cases/sources/2026-12-28_wuyi_ai_10-repos-web-craft.md`。
+- 规则：lint `st.scale-from-zero`、`st.hover-no-fine-pointer`、`ly.overflow-x-hidden`、`st.paste-blocked` + 10 条 rubric；14 个 fixtures（含 6 holdout）与 10 个 rubric_cases；`rsi/rubric.md` 与 `visual_capture.py` 的评审提示同步。目录补录 affectui、design-anti-slop（无 LICENSE 只借思路）、no-slop-ui、no-slop-design、emilkowalski/skills。取舍见 `cases/sources/2026-12-28_wuyi_ai_10-repos-web-craft.md`。
 - 保持点击区 24/44、无常驻装饰循环、不引入紫粉 AI 味配色。
+- eval：124/124，score 100.0，holdout 100.0。先写后测的 holdout `h-paste-blocked-jsx` 首轮漏报（JSX 转换会去掉箭头函数的 `>`），已通用修复。
 
 ## 0.3.5 — 2026-12-27
 - 并入交互 UI 优化与 Showcase 动效实践（有机融合，非原文粘贴）：概念简报与 Swap/Freeze/Set、静止界面起点、完整状态故事、演示编排与单时钟 `renderAt`、Showcase 首帧与跨场景连接、离线浏览器与抽帧验收。

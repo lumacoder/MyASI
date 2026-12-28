@@ -779,7 +779,7 @@
   "repo_url": "https://github.com/prathameshagrawal/design-anti-slop",
   "stars_snapshot": 200,
   "pushed_at": "2026-05-11T04:17:14+08:00",
-  "license": "NOASSERTION",
+  "license": "NONE",
   "language": null,
   "api_description": "A Claude skill that stops AI-generated design from looking like AI-generated design.",
   "category": "反AI味与审查",

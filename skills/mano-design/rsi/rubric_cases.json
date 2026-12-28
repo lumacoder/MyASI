@@ -39,7 +39,7 @@
   "rules": [
    "ly.feature-trio-cards"
   ],
-  "html": "<section class=\"features\"><div class=\"card\"><span class=\"icon\">⚡</span><h3>更快</h3><p>提升效率</p></div><div class=\"card\"><span class=\"icon\">🔒</span><h3>更安全</h3><p>保护数据</p></div><div class=\"card\"><span class=\"icon\">✨</span><h3>更智能</h3><p>自动完成</p></div></section>",
+  "html": "<section class=\"features\"><div class=\"card\"><svg aria-hidden=\"true\"></svg><h3>更快</h3><p>提升效率</p></div><div class=\"card\"><svg aria-hidden=\"true\"></svg><h3>更安全</h3><p>保护数据</p></div><div class=\"card\"><svg aria-hidden=\"true\"></svg><h3>更智能</h3><p>自动完成</p></div></section>",
   "note": "三栏等大特性卡：图标+两词标题+一句套话，无真实演示。结构层 slop。",
   "source": "mano-design 0.3.6 / anti-slop S2"
  },
@@ -75,5 +75,71 @@
   "html": "<form><label>邮箱 <input type=\"email\" name=\"email\"></label><button type=\"submit\" disabled>提交</button></form>",
   "note": "空表单时提交按钮预先禁用，点击前无法得知缺什么。",
   "source": "mano-design 0.3.6 / form timing"
+ },
+ {
+  "id": "web-decorative-chart",
+  "category": "layout",
+  "verdict": "FAIL",
+  "rules": [
+   "ly.decorative-chart"
+  ],
+  "html": "<section class=\"overview\"><h2>数据概览</h2><svg class=\"chart\" viewBox=\"0 0 300 100\"><path d=\"M0 80 C 60 20, 120 90, 180 40 S 260 10, 300 30\" fill=\"none\" stroke=\"#2563eb\"/></svg></section>",
+  "note": "图表没有坐标、图例、时间范围，也看不出要回答什么问题。",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "web-generic-nav-ia",
+  "category": "layout",
+  "verdict": "PASS",
+  "rules": [
+   "ly.generic-nav-ia"
+  ],
+  "html": "<nav aria-label=\"主导航\"><a href=\"#o\">Overview</a><a href=\"#a\">Analytics</a><a href=\"#r\">Reports</a><a href=\"#p\">Projects</a><a href=\"#t\">Team</a><a href=\"#s\">Settings</a></nav><main><h1>冷链车辆调度</h1></main>",
+  "note": "冷链调度后台沿用模板导航，没有按车辆、线路、温控告警等真实对象命名和分组（minor）。",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "web-no-point-of-view",
+  "category": "copy",
+  "verdict": "PASS",
+  "rules": [
+   "cp.no-point-of-view"
+  ],
+  "html": "<header><h1>适合所有团队的项目管理工具</h1><p>功能全面，简单好用，满足各种需求。</p></header>",
+  "note": "说服页没有立场，不说明适合谁、不适合谁，竞品可以原样照搬（minor）。",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "web-overcorrect-anti-slop",
+  "category": "layout",
+  "verdict": "PASS",
+  "rules": [
+   "ly.overcorrect-anti-slop"
+  ],
+  "html": "<style>body{font-family:monospace}.panel{border:2px solid #000;box-shadow:4px 4px 0 #000}</style><section class=\"panel\"><h1>// 社区诊所预约</h1><p>[ 选择科室 ]</p></section>",
+  "note": "社区诊所预约页为了去 AI 味套用终端风和粗野主义，与受众和品牌无关（minor）。",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "web-error-persist-after-fix",
+  "category": "state",
+  "verdict": "FAIL",
+  "rules": [
+   "st.error-persist-after-fix"
+  ],
+  "html": "<form><label for=\"e\">邮箱</label><input id=\"e\" type=\"email\" value=\"lin@example.com\" aria-invalid=\"true\" aria-describedby=\"e-err\"><p id=\"e-err\">请输入有效邮箱</p><button type=\"submit\">注册</button></form>",
+  "note": "邮箱已改成合法格式，错误提示和 aria-invalid 仍然保留。",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "web-one-attention-motion",
+  "category": "state",
+  "verdict": "FAIL",
+  "rules": [
+   "st.one-attention-motion"
+  ],
+  "html": "<article class=\"message\"><span class=\"shimmer\">正在整理</span><span class=\"ticker\">42%</span><span class=\"glow-ring\"></span><p>正在读取 18 份合同。</p></article>",
+  "note": "同一条消息里扫光、数字跳动和光环同时出现，注意力被分散。",
+  "source": "mano-design 0.3.6 网页设计增强"
  }
 ]

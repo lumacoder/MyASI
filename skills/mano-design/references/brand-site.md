@@ -16,7 +16,7 @@
 | 典型 | 应用、后台、文档 | 多数营销站、B2B、服务 | 品牌站、酒店、时尚、机构 | 音乐节、作品集、活动、艺术 |
 | 首屏 | 工作区或事实 | 海报：一图、一主张、一动作 | 满幅图像/视频/字体 | 别处没有的场景或交互 |
 | 字阶比 | 1.125–1.2 | 1.25–1.333 | 1.4–1.6，展示 72–140px | 展示 120–400px |
-| 动效预算 | 只做状态 80–250ms | 一次编排入场 + hover/press | 入场、滚动联动、1–2 签名时刻 | 动效即叙事 |
+| 动效预算 | 只做状态 100–250ms | 一次编排入场 + hover/press | 入场、滚动联动、1–2 签名时刻 | 动效即叙事 |
 
 R1 做好胜过 R4 做坏；但给音乐节选 R1 是错答案。强度写入 `design-spec.template.md`。
 
@@ -32,5 +32,13 @@ surface / chroma / type / density / radius / imagery / layout / motion / control
 - 只问一次（素材、受众、唯一动作、语气极端值）；「clean and modern」不算语气。
 - 先列素材清单（真实 / 图片 / 缺失的证明），形状跟着素材走。
 - 签名 = 访客会记住的那一件事，放在首屏。
-- 布局底线见 `layout-rhythm.md`；任务解剖见 `landing-anatomy.md`。
-- Gate 式自审：Idea（只有这个业务才有的想法）低于 4 分时，不靠打磨，换方向。
+- 任务解剖见 `landing-anatomy.md`；节奏见 `layout-rhythm.md`。
+- 自审：说不出只有这个品牌才有的想法时，换方向。
+
+## 6. 布局底线
+- `html, body { overflow-x: clip; }`，不用 `overflow-x: hidden` 和 `width: 100vw`。
+- 含图片或长文本的 grid 轨道用 `minmax(0, 1fr)`。
+- 展示标题加 `overflow-wrap: break-word; min-width: 0`。
+- 容器有最大宽度并居中，超宽屏增加的是两侧留白。
+- 1280×800 下首屏标题、一句话和主操作都可见。
+- 首屏主图不加 `loading="lazy"`；自动播放的视频要静音。

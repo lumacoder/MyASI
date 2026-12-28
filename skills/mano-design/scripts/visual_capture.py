@@ -27,14 +27,20 @@ REVIEW = """# 视觉评审（新会话执行；不要看生成过程）
 打开 contact-sheet.png（左：你的页面各视图；右：同原型基准）。
 **这不是你做的。你是我认识的最苛刻的设计总监。**
 
+先确认截图有效：桌面和手机截图都在，没有黑屏或空白，内容与文件名相符。无效就只回 recapture。
+不要参考 ui_lint / browser_check 的结果，独立判断。
+
 逐项检查（visual/rubric.md 8 维）：层级、字体排印、配色与主题、组件精致度、密度节奏、动效、创意与领域契合、一致性。
 另外必查：
 - 遮住品牌名，这页能不能原样贴到任何竞品？哪些是「反射」而不是「为这个产品」做的选择？
 - 有没有一个来自领域对象的签名可视化/交互（visual/creative-patterns.json）？它是否服务任务？
 - 手机宽度（*-mobile.png）是否可读、可点？
 - 与右侧基准相比，每一维是 below / par / above？
+- 按概念 → 结构 → 视觉看 AI 味，并排查过度纠正（references/anti-slop-layers.md）。
+- 认知负荷有几项失败？选 2—3 个角色走查主任务（capabilities/ui-review.md）。
 
 列出每个问题（截图文件名 + 区域）。**先修最严重的 3 个，只重拍受影响的视图**，再给新的联系表。
+修复后逐条核对原问题：resolved / partial / unresolved。结论用 recapture / rebuild / fix / ship 之一。
 最后按 visual/rubric.md 的 JSON 格式输出评分，交给 scripts/visual_score.py 判定（≥8 才可交付）。
 
 原型：{archetype}（模式 {mode}）；基准：{benches}

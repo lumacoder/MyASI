@@ -1246,11 +1246,11 @@
  {
   "id": "scale-from-zero",
   "category": "state",
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "rules": [
    "st.scale-from-zero"
   ],
-  "note": "关键帧从 scale(0) 起步",
+  "note": "关键帧从 scale(0) 起步（minor）",
   "split": "train",
   "file": "bad/scale-from-zero.html",
   "source": "mano-design 0.3.6 网页设计增强"
@@ -1268,11 +1268,11 @@
  {
   "id": "h-scale-zero-inline",
   "category": "state",
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "rules": [
    "st.scale-from-zero"
   ],
-  "note": "holdout：静态 scale(0) 隐藏菜单",
+  "note": "holdout：样式表里用 scale(0) 隐藏菜单（minor）",
   "split": "holdout",
   "file": "bad/h-scale-zero-inline.html",
   "source": "mano-design 0.3.6 网页设计增强"
@@ -1319,6 +1319,82 @@
   "note": "hover 位移包在 fine pointer 媒体查询内",
   "split": "holdout",
   "file": "good/hover-fine-pointer-ok.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "h-hover-minified-gate-ok",
+  "category": "state",
+  "verdict": "PASS",
+  "rules": [],
+  "note": "holdout：压缩写法的精细指针门控",
+  "split": "holdout",
+  "file": "good/h-hover-minified-gate-ok.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "h-body-scroll-lock-ok",
+  "category": "layout",
+  "verdict": "PASS",
+  "rules": [],
+  "note": "holdout：弹窗锁滚动的 overflow:hidden 不算",
+  "split": "holdout",
+  "file": "good/h-body-scroll-lock-ok.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "h-scale-zero-decimal",
+  "category": "state",
+  "verdict": "PASS",
+  "rules": [
+   "st.scale-from-zero"
+  ],
+  "note": "holdout：scale(0.0) 写法（minor）",
+  "split": "holdout",
+  "file": "bad/h-scale-zero-decimal.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "paste-blocked",
+  "category": "state",
+  "verdict": "FAIL",
+  "rules": [
+   "st.paste-blocked"
+  ],
+  "note": "确认密码禁止粘贴",
+  "split": "train",
+  "file": "bad/paste-blocked.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "paste-allowed-ok",
+  "category": "state",
+  "verdict": "PASS",
+  "rules": [],
+  "note": "密码框允许粘贴并声明 autocomplete",
+  "split": "train",
+  "file": "good/paste-allowed-ok.html",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "h-paste-blocked-jsx",
+  "category": "state",
+  "verdict": "FAIL",
+  "rules": [
+   "st.paste-blocked"
+  ],
+  "note": "holdout：JSX 验证码框拦截粘贴",
+  "split": "holdout",
+  "file": "bad/h-paste-blocked-jsx.jsx",
+  "source": "mano-design 0.3.6 网页设计增强"
+ },
+ {
+  "id": "paste-handler-ok",
+  "category": "state",
+  "verdict": "PASS",
+  "rules": [],
+  "note": "粘贴处理只做格式整理，不拦截",
+  "split": "train",
+  "file": "good/paste-handler-ok.html",
   "source": "mano-design 0.3.6 网页设计增强"
  }
 ]

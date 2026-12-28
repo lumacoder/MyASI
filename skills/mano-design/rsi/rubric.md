@@ -18,7 +18,8 @@ B. 流程与反馈：主任务步数、加载/空/错/成功四态、错误内�
 C. 层级与一致性：每区一个主按钮；同类组件同样式同位置（ly.hierarchy / ly.consistency）
 D. 配色：暗色模式不用纯黑白；状态不只靠颜色（co.dark-mode-pure / co.color-only-status）
 E. 文案：标点、人称、术语统一；不编造数据（cp.zh-punctuation）
-F. AI 味：遮住品牌名，这页能不能原样贴给任何竞品？哪些选择是「反射」而不是「为这个产品」？
+F. AI 味：遮住品牌名，这页能不能原样贴给任何竞品？哪些选择是「反射」而不是「为这个产品」？按概念 → 结构 → 视觉检查：空洞口号、没有观点（cp.hollow-claim / cp.no-point-of-view）；套路三栏卡、无参照 KPI、装饰图表、通用侧栏（ly.feature-trio-cards / ly.kpi-no-reference / ly.decorative-chart / ly.generic-nav-ia）；为去 AI 味而盲套的风格（ly.overcorrect-anti-slop）。
+G. 表单与动效：提交按钮不预先禁用，改对即清错，一个区域只有一个吸睛动效（st.submit-pre-disabled / st.error-persist-after-fix / st.one-attention-motion）。
 
 UX 维度打分（0—4，参考 UXBench）：目标与状态清晰 / 导航线索 / 操作反馈 / 流程效率 / 错误恢复 / 信任透明 / 可扫读与可访问。
 

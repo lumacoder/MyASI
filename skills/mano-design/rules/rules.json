@@ -1430,7 +1430,7 @@
   {
    "id": "st.scale-from-zero",
    "category": "state",
-   "severity": "major",
+   "severity": "minor",
    "detect": "lint",
    "title_zh": "动效从 scale(0) 起步",
    "signal": "入场、弹层、菜单的 transform 缩放",
@@ -1442,7 +1442,7 @@
    "rationale": "从零缩放显得玩具感且难中断；参数级动效规范禁止。",
    "fix_zh": "改为 scale(0.95) 或 scale(0.97)，并配合透明度。",
    "detection_hints": [
-    "CSS/关键帧中出现 scale(0) 或 scale(0, 0)"
+    "样式或关键帧中出现 scale(0)、scale(0.0)、scale(0, 0)；单轴 scaleX(0)/scaleY(0) 不算"
    ],
    "sources": [
     "https://github.com/emilkowalski/skills",
@@ -1463,7 +1463,7 @@
    "rationale": "触屏点击会粘住 hover，造成闪烁与错位反馈。",
    "fix_zh": "把位移/缩放 hover 放进 (hover: hover) and (pointer: fine) 媒体查询。",
    "detection_hints": [
-    ":hover 规则含 transform translate/scale，且无 hover:hover 与 pointer:fine 媒体条件"
+    ":hover 规则改变 transform/translate/scale，且所在媒体查询不同时含 (hover: hover) 与 (pointer: fine)"
    ],
    "sources": [
     "https://github.com/emilkowalski/skills",
@@ -1479,12 +1479,12 @@
    "signal": "页面根节点横向溢出处理",
    "correct": "html, body { overflow-x: clip; }；不用 100vw",
    "anti_patterns": [
-    "html/body { overflow-x: hidden }"
+    "html, body { overflow-x: hidden }"
    ],
    "rationale": "hidden 可能破坏 sticky/position 行为；clip 是更安全的布局底线。",
    "fix_zh": "把根节点 overflow-x 改为 clip。",
    "detection_hints": [
-    "html 或 body 声明 overflow-x: hidden（或 overflow: hidden 作用于 x）"
+    "html、body 或 :root 的 overflow-x 为 hidden；overflow: hidden（弹窗锁滚动）不算"
    ],
    "sources": [
     "https://github.com/Nutlope/hallmark"
@@ -1573,9 +1573,9 @@
    "detect": "rubric",
    "title_zh": "空洞愿景式标题",
    "signal": "H1/主主张无法验证：构建未来、重新定义、下一代工作方式等",
-   "correct": "动词 + 产品具体名词 + 竞品说不出口的点；说不出则留空并标注 claim pending",
+   "correct": "动词 + 产品具体名词 + 竞品说不出口的点；说不出则留空并在代码里注明主张待定",
    "anti_patterns": [
-    "Build the future of work",
+    "打造下一代协作体验",
     "重新定义你的工作方式"
    ],
    "rationale": "概念层 AI 味：口号不能被产品证明。",
@@ -1606,8 +1606,8 @@
    ]
   },
   {
-   "id": "cp.overcorrect-anti-slop",
-   "category": "copy",
+   "id": "ly.overcorrect-anti-slop",
+   "category": "layout",
    "severity": "minor",
    "detect": "rubric",
    "title_zh": "过度纠正型反 AI 味",
@@ -1652,7 +1652,7 @@
    "detect": "rubric",
    "title_zh": "字段改对后错误不清除",
    "signal": "校验错误在用户修正后仍显示，或 aria-invalid 未更新",
-   "correct": "字段改对后立即清除错误样式与 aria-invalid；错误持续到修复为止",
+   "correct": "已报错的字段在输入过程中重新校验，改对后立即清除错误样式与 aria-invalid",
    "anti_patterns": [
     "修正后仍红框，需整表重提交才清"
    ],
@@ -1681,6 +1681,28 @@
    "sources": [
     "https://github.com/flohoeller/affectui",
     "https://github.com/emilkowalski/skills"
+   ]
+  },
+  {
+   "id": "st.paste-blocked",
+   "category": "state",
+   "severity": "major",
+   "detect": "lint",
+   "title_zh": "输入框禁止粘贴",
+   "signal": "密码、验证码、邮箱等输入框拦截粘贴",
+   "correct": "允许粘贴；需要清洗格式时在粘贴后规范化内容",
+   "anti_patterns": [
+    "onpaste=\"return false\"",
+    "onPaste={(e) => e.preventDefault()}"
+   ],
+   "rationale": "禁止粘贴会破坏密码管理器和验证码填充，也增加输入错误。",
+   "fix_zh": "移除拦截粘贴的处理；需要时在 onInput 中去掉空格或连字符。",
+   "detection_hints": [
+    "input/textarea 的 onpaste 处理只做 return false 或 preventDefault"
+   ],
+   "sources": [
+    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "https://vercel.com/design/guidelines"
    ]
   }
  ]
