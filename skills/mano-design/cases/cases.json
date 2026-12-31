@@ -1405,5 +1405,314 @@
    "marketing",
    "narrow"
   ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-tailwindlabs-tailwindcss",
+  "name": "tailwindcss",
+  "repo_url": "https://github.com/tailwindlabs/tailwindcss",
+  "stars_snapshot": 99385,
+  "pushed_at": "2026-12-10T01:44:28+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "A utility-first CSS framework for rapid UI development.",
+  "category": "设计系统与选型",
+  "combine_role": "工具类样式与设计 token 落地",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "工具类 CSS 框架，与 shadcn / 设计 token 常见搭配。",
+  "how_to_combine": "用 utility 实现间距阶梯与断点；任意值仍受 ly.off-scale-spacing 约束。不替代主题与五角色色板决策。",
+  "avoid_when": [
+   "用任意值绕过间距阶梯",
+   "把 Tailwind 默认色当品牌色"
+  ],
+  "tags": [
+   "css",
+   "utilities",
+   "design-tokens"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-lucide-icons-lucide",
+  "name": "lucide",
+  "repo_url": "https://github.com/lucide-icons/lucide",
+  "stars_snapshot": 26894,
+  "pushed_at": "2026-12-31T14:05:19+08:00",
+  "license": "ISC (with MIT portions from Feather Icons)",
+  "language": "TypeScript",
+  "api_description": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects.",
+  "category": "组件实现",
+  "combine_role": "功能图标集（反 emoji 当图标）",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "一致描边矢量图标库；功能图标用 Lucide，不用 emoji。",
+  "how_to_combine": "配对 cp.emoji-heading / 功能图标规范：导航、操作、状态用 SVG 图标；儿童/社交插画才考虑 emoji。",
+  "avoid_when": [
+   "emoji 当功能图标或标题装饰",
+   "混用多套描边粗细不一致的图标库"
+  ],
+  "tags": [
+   "icons",
+   "svg",
+   "a11y"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-motiondivision-motion",
+  "name": "motion",
+  "repo_url": "https://github.com/motiondivision/motion",
+  "stars_snapshot": 37944,
+  "pushed_at": "2026-12-31T16:07:07+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "A modern animation library for React and JavaScript",
+  "category": "组件实现",
+  "combine_role": "Web 弹簧物理与布局过渡",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "React/JS 动画库：弹簧物理、布局过渡与手势；产品 UI 主力动效依赖。",
+  "how_to_combine": "产品微交互仍 150–300ms；弹簧阻尼勿过低。与 motion-craft 频率门禁、reduced-motion、单项目动效语言对齐。",
+  "avoid_when": [
+   "常驻装饰循环",
+   "把讲解片时长套到按钮过渡",
+   "无 reduced-motion 降级"
+  ],
+  "tags": [
+   "motion",
+   "react",
+   "spring",
+   "layout"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-magicuidesign-magicui",
+  "name": "magicui",
+  "repo_url": "https://github.com/magicuidesign/magicui",
+  "stars_snapshot": 24964,
+  "pushed_at": "2026-12-31T11:29:12+08:00",
+  "license": "MIT",
+  "language": "MDX",
+  "api_description": "UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source.",
+  "category": "组件实现",
+  "combine_role": "官网首屏/展示卡片动效组件",
+  "borrow": "pattern",
+  "pick": false,
+  "one_liner_zh": "可复制粘贴的展示向动效组件；慎用，易堆出 AI 模板味。",
+  "how_to_combine": "仅当任务确需签名展示效果时挑选 1 个；过 anti-slop 与一区一动效规则。不默认整页铺满。",
+  "avoid_when": [
+   "光束/发光/跑马灯/边框流光堆砌造成 AI 模板味",
+   "多组件同屏抢注意力",
+   "后台 Operate 页装饰动效"
+  ],
+  "tags": [
+   "components",
+   "marketing",
+   "motion",
+   "caution"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-floating-ui-floating-ui",
+  "name": "floating-ui",
+  "repo_url": "https://github.com/floating-ui/floating-ui",
+  "stars_snapshot": 33186,
+  "pushed_at": "2026-12-31T16:38:56+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "A JavaScript library to position floating elements and create interactions for them.",
+  "category": "组件实现",
+  "combine_role": "浮层防溢出定位",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "Popover/Tooltip/下拉的视口边界翻转与偏移定位。",
+  "how_to_combine": "弹层必须自动 flip/shift，禁止硬编码 top/left 偏移。与 Radix / shadcn 浮层配套。",
+  "avoid_when": [
+   "硬编码像素偏移导致裁切",
+   "无焦点陷阱的模态冒充浮层"
+  ],
+  "tags": [
+   "popover",
+   "tooltip",
+   "positioning",
+   "a11y"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-emilkowalski-sonner",
+  "name": "sonner",
+  "repo_url": "https://github.com/emilkowalski/sonner",
+  "stars_snapshot": 13872,
+  "pushed_at": "2026-12-21T22:51:35+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "An opinionated toast component for React.",
+  "category": "组件实现",
+  "combine_role": "堆叠式轻提示 Toast",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "非阻塞、可堆叠的 React Toast；瞬态反馈默认选型。",
+  "how_to_combine": "成功/次要错误用 Toast；破坏性确认仍用 Dialog。文案短、可手动关、不挡主操作。",
+  "avoid_when": [
+   "用阻塞弹窗代替轻提示",
+   "Toast 堆叠淹没主界面",
+   "把确认删除做成 Toast"
+  ],
+  "tags": [
+   "toast",
+   "feedback",
+   "react"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-clauderic-dnd-kit",
+  "name": "dnd-kit",
+  "repo_url": "https://github.com/clauderic/dnd-kit",
+  "stars_snapshot": 18275,
+  "pushed_at": "2026-12-22T05:25:20+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "The modern toolkit for building drag and drop interfaces",
+  "category": "组件实现",
+  "combine_role": "可键盘操作的拖拽排序",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "React 拖拽排序与看板；支持键盘无障碍替代路径。",
+  "how_to_combine": "拖拽跟指针、松手缓动；必须提供键盘重排。与 interactive-ui 拖拽要点对齐。",
+  "avoid_when": [
+   "仅指针可拖、无键盘路径",
+   "拖拽过程中布局大幅跳动无占位"
+  ],
+  "tags": [
+   "dnd",
+   "a11y",
+   "react",
+   "sortable"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-recharts-recharts",
+  "name": "recharts",
+  "repo_url": "https://github.com/recharts/recharts",
+  "stars_snapshot": 28001,
+  "pushed_at": "2026-12-31T12:21:40+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "Redefined chart library built with React and D3",
+  "category": "组件实现",
+  "combine_role": "后台与数据分析交互图表",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "React + D3 交互图表库，适合 Operate / 分析页。",
+  "how_to_combine": "图表服务决策：有参照、有单位、避免装饰性空图（ly.decorative-chart）。颜色跟主题，不另起一套霓虹。",
+  "avoid_when": [
+   "无数据含义的装饰图表",
+   "图表色绕开主题对比度"
+  ],
+  "tags": [
+   "charts",
+   "data",
+   "react"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-storybookjs-storybook",
+  "name": "storybook",
+  "repo_url": "https://github.com/storybookjs/storybook",
+  "stars_snapshot": 92117,
+  "pushed_at": "2026-12-30T21:06:50+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
+  "category": "可访问性与浏览器验证",
+  "combine_role": "组件隔离预览与多状态调优",
+  "borrow": "reference",
+  "pick": true,
+  "one_liner_zh": "组件隔离工作台：多状态矩阵预览，不只看整页 happy path。",
+  "how_to_combine": "复用组件须隔离核对 default/hover/focus-visible/disabled/loading/error/empty/长文本/深浅模式。方法论写入 interactive-verify，不强制本仓库搭 Storybook。",
+  "avoid_when": [
+   "只截整页 happy path 就算验收",
+   "故事与产品实现脱节长期不维护"
+  ],
+  "tags": [
+   "storybook",
+   "qa",
+   "states",
+   "isolation"
+  ]
+ },
+ {
+  "found_via": "https://x.com/double_burger_2/status/2127367679514394754",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE；未安装运行，功能未实测。",
+  "id": "mano-penpot-penpot",
+  "name": "penpot",
+  "repo_url": "https://github.com/penpot/penpot",
+  "stars_snapshot": 63980,
+  "pushed_at": "2026-12-31T05:27:51+08:00",
+  "license": "MPL-2.0",
+  "language": "Clojure",
+  "api_description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+  "category": "设计系统与选型",
+  "combine_role": "reference 开源原型与 Design Tokens 导出",
+  "borrow": "reference",
+  "pick": false,
+  "one_liner_zh": "开源设计协作与原型平台；可导出 Design Tokens，不嵌入其源码。",
+  "how_to_combine": "仅作参考与 token 导出工作流；MPL-2.0 文件级 copyleft，不把 Penpot 源码打进交付物。",
+  "avoid_when": [
+   "嵌入或再分发 Penpot 源码",
+   "用它替代本 skill 的视觉门禁与 lint"
+  ],
+  "tags": [
+   "design-tools",
+   "tokens",
+   "prototype",
+   "mpl"
+  ]
  }
 ]

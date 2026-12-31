@@ -125,4 +125,8 @@
 
 按交付物跑 `references/interactive-verify.md`。先修失败再打包。交付先给产物，说明：关键设计决策、改了什么、验了什么、复现渲染还需知道什么。视觉缺陷尽量附同尺寸前后裁切。单体 + 合集时 ZIP 内文件名清楚；合集可另给便于预览。
 
+**组件多状态隔离（Storybook 思路）**：复用控件除整页截图外，须隔离核对 `default / hover / focus-visible / disabled / loading / error / empty / 长文本溢出 / 深浅模式`；只看 happy path 不算过。不必强制搭 Storybook，矩阵表或独立预览页即可。
+
+**浮层与轻提示**：Popover / Tooltip / 下拉须视口边界自动翻转与位移（Floating UI 一类），禁止硬编码偏移导致裁切。瞬态成功/次要反馈用非阻塞可堆叠 Toast（Sonner 一类）；破坏性确认仍用 Dialog，不滥用阻塞弹窗。
+
 标准：**静止时能看懂产品，交互时想自己试一下，导出时同速同分辨率可复现。**

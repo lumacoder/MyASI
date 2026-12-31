@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.3.8 — 2026-12-31
+- 吸收 [double_burger_2 的 17 仓清单](https://x.com/double_burger_2/status/2127367679514394754)：目录新增 10 条（Tailwind、Lucide、Motion、Magic UI、Floating UI、Sonner、dnd-kit、Recharts、Storybook、Penpot）；已有 7 仓不重复。
+- 验收底线（原创精炼）：组件多状态隔离矩阵；浮层视口翻转/位移 + 非阻塞 Toast 克制 → `interactive-ui` §7 / `interactive-verify`。不新增 lint / capability；不动 `theme.py` 与 0b 五轴。
+- 来源：`cases/sources/2026-12-31_double-burger-2_17-repos-ui-studio.md`。
+
 ## 0.3.7 — 2026-12-31
 - 吸收 [Diko6677 20 仓设计工作室清单](https://x.com/Diko6677/status/2138208001563529237)：目录新增 17 条方案（UI Layouts / SmoothUI / canvas-ui 仅参考 / motion-skills / scroll-craft / animate / 字体候选 / Flexoki / Spectral.js / Morphicons / ThreeUI / 3dviz-pro-max 等）；排除 Superdesign、CozyClay、FigmaToCode。
 - 方法论扩展（原创改写）：滚动叙事 §5b（`interactive-ui` + `showcase`）、单项目动效语言（`motion-craft` §9）、3D 检查点与「幻灯片/生成味」处方（`motion-and-3d`）、字体与 Flexoki/Spectral 候选提示（`catalog` + design-spec lite）。不新增 capability / lint；不动 0b 五轴与 `theme.py`；不引入 AGPL/GPL/Commons Clause 代码、不分发字体。

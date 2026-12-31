@@ -24,6 +24,8 @@
 ## 其余参考
 vercel-labs/agent-skills（web-design-guidelines）、anthropics/skills（frontend-design）、GoogleChrome/lighthouse、microsoft/playwright-mcp、style-dictionary、IIGROUP/WebRISE（交互契约图）、memi-design/memi（设计 CI）、EliaAlberti/ux-audit-skill（Nielsen 0—4）、nexu-io/open-design、alchaincyf/huashu-design（中文、偏好沉淀）、google-labs-code/stitch-skills、LottieFiles/motion-design-skill、guanmo-ai/design-style（中文风格库，无 license）、dominikmartn/nothing-design-skill。
 
+UI 工程栈补充（2026-12-31，详见 `cases/sources/2026-12-31_double-burger-2_17-repos-ui-studio.md`）：Tailwind、Lucide（功能图标）、Motion（弹簧/布局过渡）、Floating UI + Sonner（浮层防裁切与轻提示）、dnd-kit、Recharts、Storybook（多状态隔离验收思路）、Penpot（MPL，仅 reference / tokens）。Magic UI 仅签名展示且警惕光束/发光/跑马灯堆砌。
+
 设计工作室补充（2026-12-31，详见 `cases/sources/2026-12-31_diko6677_20-repos-design-studio.md`）：
 - **组件 / 动效**：UI Layouts、SmoothUI（选型后过本 skill 规则）；Morphicons（须 `reducedMotion="user"`）；ThreeUI（远程 CDN 须本地化）；canvas-ui（MIT + Commons Clause，只作参考不复制）。
 - **方法论**：scroll-craft → 滚动叙事；motion-skills / animate → 动效语言与反幻灯片；3dviz-pro-max → 3D 检查点。
