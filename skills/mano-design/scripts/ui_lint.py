@@ -622,6 +622,34 @@ class Linter:
                 break
         if re.search(r"@keyframes|animation\s*:", self.all_style) and "prefers-reduced-motion" not in self.all_style:
             self.add("st.no-reduced-motion", None, "有动画但没有 prefers-reduced-motion 适配")
+        # scale(0) / scale(0.0) / scale(0, 0)；scaleX(0) 一类单轴进度条不算
+        css = re.sub(r"/\*.*?\*/", "", self.all_style, flags=re.S)
+        zero = r"0*(?:\.0*)?"
+        m = re.search(r"(?<![\w-])scale\(\s*(?=\d|\.)" + zero + r"(?:\s*,\s*(?=\d|\.)" + zero + r")?\s*\)", css)
+        if m:
+            self.add("st.scale-from-zero", None, f"动效使用 {m.group(0)} 起步")
+        # :hover 改变 transform，却无精细指针门控
+        for sel, d, med in self.css_rules:
+            if ":hover" not in sel.lower():
+                continue
+            moving = re.search(r"translate|scale", d.get("transform", "")) or any(
+                d.get(k, "none") not in ("none", "0", "0px", "1") for k in ("translate", "scale"))
+            if not moving:
+                continue
+            med_l = re.sub(r"\s+", "", (med or "").lower())
+            if "(hover:hover)" in med_l and "(pointer:fine)" in med_l:
+                continue
+            self.add("st.hover-no-fine-pointer", None, f"{sel[:30]} 改变 transform，缺少 (hover: hover) and (pointer: fine)")
+            break
+
+    def check_st_paste(self):
+        for n in self.nodes:
+            if n.tag not in ("input", "textarea"):
+                continue
+            handler = re.sub(r"\s+", "", n.get("onpaste") or "")
+            # jsx_to_html 会把箭头函数里的 > 换成空格
+            if re.fullmatch(r"(return)?false;?|\(?(\w+)\)?=>?\{?\2\.preventDefault\(\);?\}?|event\.preventDefault\(\);?", handler):
+                self.add("st.paste-blocked", n, f"<{n.tag}> 禁止粘贴：{handler[:40]}")
 
     # ---- a11y
     def check_tt_targets(self):
@@ -762,6 +790,21 @@ class Linter:
         if re.search(r"<html|<head", self.src, re.I) and not any(
                 n.tag == "meta" and n.get("name") == "viewport" for n in self.nodes):
             self.add("ly.no-viewport", None, "完整页面缺少 viewport meta")
+        # 只看根节点上的 overflow-x:hidden；overflow:hidden 常用于弹窗锁滚动，不算
+        root_ox = {}
+        for sel, d, _m in self.css_rules:
+            for s in sel.split(","):
+                s = s.strip().lower()
+                if s in ("html", "body", ":root") and "overflow-x" in d:
+                    root_ox[s] = d["overflow-x"]
+        for n in self.nodes:
+            if n.tag in ("html", "body"):
+                inline = decls(n.get("style") or "")
+                if "overflow-x" in inline:
+                    root_ox[n.tag] = inline["overflow-x"]
+        bad_root = [s for s, v in root_ox.items() if v == "hidden"]
+        if bad_root:
+            self.add("ly.overflow-x-hidden", None, f"{', '.join(bad_root)} 使用 overflow-x: hidden，应改为 clip")
 
     def check_ly_placeholder_metric(self):
         groups = {}

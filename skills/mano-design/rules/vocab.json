@@ -18,7 +18,7 @@
  {
   "term": "丝滑",
   "domain": "动效",
-  "concrete_spec": "motion spring stiffness 300 / damping 30，或 cubic-bezier(.2,.8,.2,1) 200ms；列表错峰 30—50ms。",
+  "concrete_spec": "motion spring stiffness 300 / damping 30，或 cubic-bezier(.2,.8,.2,1) 200ms；列表错峰 30—80ms，总计 <300ms。",
   "acceptance": "录屏逐帧无跳变；60fps；reduced-motion 关闭。",
   "rule_ids": [
    "st.slow-transition",
@@ -221,7 +221,7 @@
  {
   "term": "错峰动画",
   "domain": "动效",
-  "concrete_spec": "列表项 stagger 30—50ms（≤8 项）；anime.js delay: anime.stagger(40) 或 motion staggerChildren: 0.04；从上到下或从中心向外。",
+  "concrete_spec": "列表项 stagger 30—80ms（≤8 项，总计 <300ms）；anime.js delay: anime.stagger(40) 或 motion staggerChildren: 0.04；从上到下或从中心向外。",
   "acceptance": "总时长 <500ms；reduced-motion 关闭 stagger；无视觉跳变。",
   "rule_ids": [
    "st.slow-transition",

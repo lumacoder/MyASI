@@ -1,4 +1,4 @@
 interface:
   display_name: "Mano-Design"
-  short_description: "视觉+交互+动效把关：原型对标、主题、签名、Swap/Freeze、renderAt、Showcase、评分≥8与RSI"
+  short_description: "视觉+交互+动效把关：五轴简报、三层去AI味、分场景规范、动效编排、评分≥8与RSI"
   default_prompt: "Use $mano-design: recognise the page archetype, benchmark mainstream references, pick a fitting theme, add one domain signature visualization (concept brief + Swap/Freeze/Set when interactive), build with mainstream components or a single-clock renderAt scene for demos/showcases, pass ui_lint, verify offline/frames when exporting, and only deliver at visual score ≥8."

@@ -1,5 +1,28 @@
 # 更新记录
 
+## 0.3.9 — 2026-12-31
+- AI Wiki + 意图索引 + 统一审美收敛：`SKILL.md` 瘦身为 Step0 四分流 + 7 类意图路由（约 11.5 KB → ~4.2 KB）；新增 `capabilities/aesthetic-system.md`（五大支柱、Generate-First、R1–R4×模式权限、循环三分法、材质路由器）与 `references/mobile-style-dna.md`（8 骨架 × 5 维 DNA）。
+- 消解 C1–C7：默认直出简报；动效循环三分法；材质按模式权限；动效参数 SSOT；明暗双模按模式；移动骨架补齐；`mechanism-sources.md` 标冷归档并移出热路径。
+- 目录 +2：`komako-workshop/stringers`、`hemoouren/Mose`（59 → 61）；来源 `cases/sources/2026-12-31_leviwoyun_stringers-and-mose.md`。保留 unslop CC BY 4.0 署名。不改 lint/eval 数据结构。
+- 合并前收敛：审美宪章补 §6 通用对标/截图/评审/`visual_score`≥8（SaaS 与移动路由必走）；`dashboard-operate` / `mobile-style-dna` 顶部呼应；压缩 `visual-design.md` 重复段为 SSOT 索引，收紧落地页默认路由体积。
+
+## 0.3.8 — 2026-12-31
+- 吸收 [double_burger_2 的 17 仓清单](https://x.com/double_burger_2/status/2127367679514394754)：目录新增 10 条（Tailwind、Lucide、Motion、Magic UI、Floating UI、Sonner、dnd-kit、Recharts、Storybook、Penpot）；已有 7 仓不重复。
+- 验收底线（原创精炼）：组件多状态隔离矩阵；浮层视口翻转/位移 + 非阻塞 Toast 克制 → `interactive-ui` §7 / `interactive-verify`。不新增 lint / capability；不动 `theme.py` 与 0b 五轴。
+- 来源：`cases/sources/2026-12-31_double-burger-2_17-repos-ui-studio.md`。
+
+## 0.3.7 — 2026-12-31
+- 吸收 [Diko6677 20 仓设计工作室清单](https://x.com/Diko6677/status/2138208001563529237)：目录新增 17 条方案（UI Layouts / SmoothUI / canvas-ui 仅参考 / motion-skills / scroll-craft / animate / 字体候选 / Flexoki / Spectral.js / Morphicons / ThreeUI / 3dviz-pro-max 等）；排除 Superdesign、CozyClay、FigmaToCode。
+- 方法论扩展（原创改写）：滚动叙事 §5b（`interactive-ui` + `showcase`）、单项目动效语言（`motion-craft` §9）、3D 检查点与「幻灯片/生成味」处方（`motion-and-3d`）、字体与 Flexoki/Spectral 候选提示（`catalog` + design-spec lite）。不新增 capability / lint；不动 0b 五轴与 `theme.py`；不引入 AGPL/GPL/Commons Clause 代码、不分发字体。
+- 来源：`cases/sources/2026-12-31_diko6677_20-repos-design-studio.md`；`mechanism-sources` / `catalog` 同步。
+
+## 0.3.6 — 2026-12-28
+- 网页设计能力增强（参考帖 10 仓精华，原创重写）：三层去 AI 味（概念→结构→视觉）+ 过度纠正型；生成前五轴简报；布局节奏与 `overflow-x: clip`；落地页任务解剖、运营仪表盘默认值、品牌事实协议、AI 产品组件放置；表单校验时机与 100ms 反馈；动效频率门禁 / scale(0) / hover 门控 / Lead·Support 编排；评审双评估隔离、截图有效性、核对轮、认知负荷与人格走查。
+- 新参考：`references/{anti-slop-layers,layout-rhythm,landing-anatomy,dashboard-operate,brand-site,ai-product-components,motion-craft}.md`；同步 `visual-design` / `ui-review` / `interaction` / `design-spec` / `motion-and-3d`。
+- 规则：lint `st.scale-from-zero`、`st.hover-no-fine-pointer`、`ly.overflow-x-hidden`、`st.paste-blocked` + 10 条 rubric；14 个 fixtures（含 6 holdout）与 10 个 rubric_cases；`rsi/rubric.md` 与 `visual_capture.py` 的评审提示同步。目录补录 affectui、design-anti-slop（无 LICENSE 只借思路）、no-slop-ui、no-slop-design、emilkowalski/skills。取舍见 `cases/sources/2026-12-28_wuyi_ai_10-repos-web-craft.md`。
+- 保持点击区 24/44、无常驻装饰循环、不引入紫粉 AI 味配色。
+- eval：124/124，score 100.0，holdout 100.0。先写后测的 holdout `h-paste-blocked-jsx` 首轮漏报（JSX 转换会去掉箭头函数的 `>`），已通用修复。
+
 ## 0.3.5 — 2026-12-27
 - 并入交互 UI 优化与 Showcase 动效实践（有机融合，非原文粘贴）：概念简报与 Swap/Freeze/Set、静止界面起点、完整状态故事、演示编排与单时钟 `renderAt`、Showcase 首帧与跨场景连接、离线浏览器与抽帧验收。
 - 新入口 `capabilities/interactive-ui.md`；稠密表进 `references/{resting-tokens,interaction-stories,motion-render,showcase,interactive-verify}.md`。与既有 150–300ms 微交互、24/44 点击区、主题系统对齐；不强制外部展示名。

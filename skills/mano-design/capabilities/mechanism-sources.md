@@ -1,5 +1,7 @@
 # 机制来源：mano-design 的视觉/创意机制从哪里来
 
+> **冷归档（C7）**：仅审计 / 溯源时读取。执行设计任务时**严禁**加载本文件；日常路由见 `SKILL.md` 意图表与 `aesthetic-system.md`。
+
 用户给的 3 条帖子（及其链接资源）以及用户补充的 heydamir/unslop 是本机制的出处。2026-12-04 又补了 @keva7in 的 16 套传统色效果卡，只进入配色这一步。下表把**每个机制步骤 → 来源 → 这个 skill 怎么用**一一对应。帖子原文与链接核实记录见 `cases/sources/`。
 
 ## 三条帖子各自体现的机制
@@ -45,3 +47,7 @@
 | ⑩ 苛刻评审·先修 3 个 | 引用文章评审提示、hallmark 新会话终审 |
 | ⑪ 0—10 评分 ≥8 门禁 | open-design critique 锚点、huashu「并排看」、hallmark「编造的通过即 slop」 |
 | ⑤b / ⑦d 交互小组件与 Showcase | 用户并入的交互 UI / 展示动效实践（概念简报、Swap/Freeze/Set、静止界面起点、完整状态故事、单时钟 renderAt、Showcase 首帧与跨场景连接、离线与抽帧验收）。落到 `capabilities/interactive-ui.md` 与 `references/{resting-tokens,interaction-stories,motion-render,showcase,interactive-verify}.md`；与本 skill 既有时长（150–300ms）、点击区（24/44）、主题系统对齐后收录，未拷外部展示名或品牌壳 |
+| 0b / ① / ⑥ / ⑦ / ⑩ 网页设计增强 | [wuyi_ai 的 10 仓清单](https://x.com/wuyi_ai/status/2137057890007663060)：design-anti-slop（无 LICENSE，仅借思路）、no-slop-design、no-slop-ui、affectui、emilkowalski/skills，以及已收录的 impeccable、hallmark、taste-skill、ui-ux-pro-max、frontend-design。落到五轴简报、三层去 AI 味、布局节奏、分场景规范、交互与动效参数、独立评审与核对轮；取舍见 `cases/sources/2026-12-28_wuyi_ai_10-repos-web-craft.md` |
+| ⑦c / ⑦d / ⑤b 滚动叙事·动效语言·3D 检查 | [Diko6677 的 20 仓清单](https://x.com/Diko6677/status/2138208001563529237)：scroll-craft、motion-skills、animate、3dviz-pro-max，以及 UI Layouts / SmoothUI / Morphicons / ThreeUI / canvas-ui（Commons Clause 仅参考）/ 字体与 Flexoki / Spectral.js。目录 17 条；排除 Superdesign、CozyClay、FigmaToCode。取舍见 `cases/sources/2026-12-31_diko6677_20-repos-design-studio.md` |
+| ⑦ 验收·浮层与 Toast | [double_burger_2 的 17 仓清单](https://x.com/double_burger_2/status/2127367679514394754)：已有 7 仓不重复；新增 Tailwind / Lucide / Motion / Magic UI（慎用）/ Floating UI / Sonner / dnd-kit / Recharts / Storybook / Penpot（MPL reference）。组件多状态隔离与浮层防溢出写入 `interactive-ui` §7 / `interactive-verify`。取舍见 `cases/sources/2026-12-31_double-burger-2_17-repos-ui-studio.md` |
+| AI Wiki · 审美宪章 | [Stringers + Mose 相关帖](https://x.com/leviwoyun/status/2136301718984143132)：意图路由瘦身 `SKILL.md`、`aesthetic-system.md`、`mobile-style-dna.md`；消解 C1–C7；目录 +stringers +Mose。取舍见 `cases/sources/2026-12-31_leviwoyun_stringers-and-mose.md` |
