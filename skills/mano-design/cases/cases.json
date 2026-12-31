@@ -888,5 +888,522 @@
   "snapshot_timezone": "Asia/Shanghai",
   "verified": true,
   "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README；未安装运行，功能未实测。"
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-ui-layouts-uilayouts",
+  "name": "uilayouts",
+  "repo_url": "https://github.com/ui-layouts/uilayouts",
+  "stars_snapshot": 4026,
+  "pushed_at": "2026-12-31T00:19:49+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "Creative React + Tailwind + Motion components and sections for modern UIs.",
+  "category": "组件实现",
+  "combine_role": "创意组件/区块来源",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "创意 React 动效组件与区块库，复制粘贴式接入。",
+  "how_to_combine": "只挑选服务任务的组件接入；过本 skill 状态与无障碍规则后再用。",
+  "avoid_when": [
+   "粒子/sparkles 泛滥",
+   "鼠标拖尾等装饰动效",
+   "与产品对象无关的矩阵/乱码卡片"
+  ],
+  "tags": [
+   "components",
+   "motion",
+   "react"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-educlopez-smoothui",
+  "name": "smoothui",
+  "repo_url": "https://github.com/educlopez/smoothui",
+  "stars_snapshot": 1210,
+  "pushed_at": "2026-12-31T05:22:02+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "React + Tailwind + Motion UI components compatible with shadcn registry.",
+  "category": "组件实现",
+  "combine_role": "顺滑动效组件来源",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "兼容 shadcn registry 的 React Motion 组件库。",
+  "how_to_combine": "优先用于状态切换与微交互；装饰性文字特效不接入。",
+  "avoid_when": [
+   "自定义光标",
+   "乱码/波浪文字装饰",
+   "无意义常驻循环"
+  ],
+  "tags": [
+   "components",
+   "motion",
+   "shadcn"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-davidhdev-canvas-ui",
+  "name": "canvas-ui",
+  "repo_url": "https://github.com/DavidHDev/canvas-ui",
+  "stars_snapshot": 6208,
+  "pushed_at": "2026-12-27T19:50:05+08:00",
+  "license": "MIT + Commons Clause",
+  "language": "TypeScript",
+  "api_description": "Creative canvas components that layer WebGL/WebGPU effects over real HTML.",
+  "category": "组件实现",
+  "combine_role": "签名交互参考（不可再分发组件）",
+  "borrow": "reference",
+  "pick": false,
+  "one_liner_zh": "WebGL 叠在真实 HTML 上的创意效果；MIT + Commons Clause，不可转售/再分发组件本体。",
+  "how_to_combine": "只登记链接与适用场景，不复制组件源码。一页最多一个签名效果，必须有无 WebGL / reduced-motion 静态降级。Live HTML 类效果依赖较新 Chrome，其他浏览器走降级。",
+  "avoid_when": [
+   "把组件源码复制进本仓库或再分发",
+   "非 Chrome 环境依赖完整 Live HTML 效果",
+   "装饰性流体/火焰/雨滴与产品无关"
+  ],
+  "tags": [
+   "webgl",
+   "canvas",
+   "reference",
+   "commons-clause"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-iart-ai-motion-skills",
+  "name": "motion-skills",
+  "repo_url": "https://github.com/iart-ai/motion-skills",
+  "stars_snapshot": 3963,
+  "pushed_at": "2026-12-09T08:18:51+08:00",
+  "license": "MIT",
+  "language": "Markdown",
+  "api_description": "Agent skills for motion and video: kinetic type, charts, explainers, Remotion, canvas.",
+  "category": "交互规范",
+  "combine_role": "动效语言与反幻灯片方法论",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "单项目动效语言规格、反幻灯片与生成感清单、转场衔接。",
+  "how_to_combine": "改写后写入 references/motion-craft.md；产品 UI 时长仍 150–300ms，不采用其 Premium 个性的超长时长。",
+  "avoid_when": [
+   "把讲解视频时长套到产品按钮过渡",
+   "整帧一起淡入淡出的幻灯片式编排"
+  ],
+  "tags": [
+   "motion",
+   "choreograph",
+   "methodology"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-nateherkai-scroll-craft",
+  "name": "scroll-craft",
+  "repo_url": "https://github.com/nateherkai/scroll-craft",
+  "stars_snapshot": 6834,
+  "pushed_at": "2026-09-30T21:31:42+08:00",
+  "license": "MIT",
+  "language": "Markdown",
+  "api_description": "Agent skill for scroll-driven premium landing pages: page grammar, emotion curves, devices.",
+  "category": "交互规范",
+  "combine_role": "滚动叙事工艺",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "滚动当时间轴：情绪曲线单高峰、设备多样性、分层 Hero、逐位置验收。",
+  "how_to_combine": "改写后写入 interactive-ui / showcase；实现优先 CSS scroll-driven；不吸收 8 问访谈与审批式 check-in。",
+  "avoid_when": [
+   "后台/表单/文档页硬套滚动叙事",
+   "用滚动监听做无意义视差",
+   "引入多轮访谈流程"
+  ],
+  "tags": [
+   "scroll",
+   "landing",
+   "narrative",
+   "methodology"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-cth9191-animate",
+  "name": "animate",
+  "repo_url": "https://github.com/cth9191/animate",
+  "stars_snapshot": 3219,
+  "pushed_at": "2026-10-06T04:31:48+08:00",
+  "license": "MIT",
+  "language": "Markdown",
+  "api_description": "Procedural canvas short-film skill with story grammar and deterministic review.",
+  "category": "交互规范",
+  "combine_role": "讲解动效画面检查",
+  "borrow": "pattern",
+  "pick": false,
+  "one_liner_zh": "画面检查清单与故事衔接，偏视频短片与讲解动效。",
+  "how_to_combine": "只借画面/衔接判断补 motion-craft 与 Showcase；不吸收审批流程与音效部分。",
+  "avoid_when": [
+   "产品 UI 微交互",
+   "强依赖外部生成素材的流程"
+  ],
+  "tags": [
+   "animation",
+   "showcase",
+   "methodology"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-subframe7536-maple-font",
+  "name": "maple-mono",
+  "repo_url": "https://github.com/subframe7536/maple-font",
+  "stars_snapshot": 30557,
+  "pushed_at": "2026-12-31T13:02:13+08:00",
+  "license": "OFL-1.1",
+  "language": null,
+  "api_description": "Maple Mono: rounded monospace font with ligatures, Nerd Font, CJK 2:1 alignment.",
+  "category": "设计系统与选型",
+  "combine_role": "代码/文档等宽字体候选",
+  "borrow": "reference",
+  "pick": true,
+  "one_liner_zh": "圆角等宽字体，CJK 2:1 对齐，适合代码、文档、终端。",
+  "how_to_combine": "仅在代码/文档/终端场景推荐；skill 不分发字体文件，页面嵌入时保留 OFL 声明。",
+  "avoid_when": [
+   "给普通营销正文额外加一套等宽字体",
+   "把修改版仍命名为 Maple Mono"
+  ],
+  "tags": [
+   "font",
+   "monospace",
+   "cjk"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-github-mona-sans",
+  "name": "mona-sans",
+  "repo_url": "https://github.com/github/mona-sans",
+  "stars_snapshot": 4266,
+  "pushed_at": "2026-12-26T06:33:28+08:00",
+  "license": "OFL-1.1",
+  "language": null,
+  "api_description": "GitHub variable sans: weight, width, optical size, italic axes.",
+  "category": "设计系统与选型",
+  "combine_role": "展示型可变无衬线候选",
+  "borrow": "reference",
+  "pick": true,
+  "one_liner_zh": "可变无衬线，可用 opsz/wdth 区分标题与正文，展示页替代 Inter 的候选。",
+  "how_to_combine": "一个家族覆盖标题与正文，仍受最多 2 个字体家族约束；中文需另配中文字体栈。skill 不分发字体文件。",
+  "avoid_when": [
+   "未说明理由却默认用 Inter 又再加第三家族",
+   "修改版沿用原字体名"
+  ],
+  "tags": [
+   "font",
+   "variable",
+   "display"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-rektdeckard-departure-mono",
+  "name": "departure-mono",
+  "repo_url": "https://github.com/rektdeckard/departure-mono",
+  "stars_snapshot": 3777,
+  "pushed_at": "2026-09-13T12:04:18+08:00",
+  "license": "OFL-1.1（字体；站点代码 MIT）",
+  "language": null,
+  "api_description": "Pixel monospace typeface; clearest at integer multiples of 11px.",
+  "category": "设计系统与选型",
+  "combine_role": "像素风等宽点缀",
+  "borrow": "reference",
+  "pick": false,
+  "one_liner_zh": "像素等宽字体点缀；字号取 11px 整数倍才清晰。字体 OFL，站点代码 MIT。",
+  "how_to_combine": "只作复古/像素/科技题材点缀，不作正文；不分发字体二进制。",
+  "avoid_when": [
+   "用作正文或大段阅读",
+   "字号不是 11px 整数倍导致糊边"
+  ],
+  "tags": [
+   "font",
+   "pixel",
+   "monospace"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-rvanwijnen-spectral-js",
+  "name": "spectral.js",
+  "repo_url": "https://github.com/rvanwijnen/spectral.js",
+  "stars_snapshot": 1398,
+  "pushed_at": "2026-01-02T00:12:50+08:00",
+  "license": "MIT",
+  "language": "JavaScript",
+  "api_description": "Kubelka-Munk pigment mixing library for natural intermediate colors.",
+  "category": "配色",
+  "combine_role": "颜料式混色（构建期）",
+  "borrow": "direct-dep",
+  "pick": false,
+  "one_liner_zh": "颜料混色模型，避免两色中间发灰发浊；构建期算色值写入 CSS。",
+  "how_to_combine": "只用于品牌色过渡、渐变中点、插画/颜料题材；不放宽紫蓝 AI 渐变与渐变字禁令。不必运行时引入。",
+  "avoid_when": [
+   "用它制造紫蓝跨色相渐变字",
+   "为普通灰阶 UI 强行引入运行时依赖"
+  ],
+  "tags": [
+   "color",
+   "mixing",
+   "pigment"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-kepano-flexoki",
+  "name": "flexoki",
+  "repo_url": "https://github.com/kepano/flexoki",
+  "stars_snapshot": 3984,
+  "pushed_at": "2026-03-08T04:27:36+08:00",
+  "license": "MIT",
+  "language": null,
+  "api_description": "An inky color scheme for prose and code: warm paper, warm black, eight accents.",
+  "category": "配色",
+  "combine_role": "阅读/写作墨水色板候选",
+  "borrow": "reference",
+  "pick": true,
+  "one_liner_zh": "暖纸底+暖黑+8 强调色的阅读色板；仅限阅读/写作型，不作通用默认。",
+  "how_to_combine": "Read 模式文档、博客、笔记类可作候选并写明理由；暖纸接近奶油默认，营销/运营页不用。不改 theme.py。",
+  "avoid_when": [
+   "当作通用默认主题",
+   "Persuade/Operate 页无理由套暖奶油底"
+  ],
+  "tags": [
+   "color",
+   "reading",
+   "palette"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-megh-bari-pattern-craft",
+  "name": "pattern-craft",
+  "repo_url": "https://github.com/megh-bari/pattern-craft",
+  "stars_snapshot": 3143,
+  "pushed_at": "2026-09-02T13:34:00+08:00",
+  "license": "MIT",
+  "language": null,
+  "api_description": "100+ CSS background patterns and gradients as JSX/Tailwind snippets.",
+  "category": "组件实现",
+  "combine_role": "背景纹理参考",
+  "borrow": "reference",
+  "pick": false,
+  "one_liner_zh": "CSS 背景图案与渐变片段参考库。",
+  "how_to_combine": "仅在需要低透明度纹理/网格/纸感且不干扰阅读时参考；多数装饰渐变底不用。",
+  "avoid_when": [
+   "无意义渐变底",
+   "干扰正文对比的高对比图案"
+  ],
+  "tags": [
+   "background",
+   "pattern",
+   "reference"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-microsoft-fluentui-emoji",
+  "name": "fluentui-emoji",
+  "repo_url": "https://github.com/microsoft/fluentui-emoji",
+  "stars_snapshot": 10358,
+  "pushed_at": "2026-08-25T07:53:34+08:00",
+  "license": "MIT",
+  "language": null,
+  "api_description": "Microsoft Fluent Emoji with 3D, Color, Flat, and High Contrast styles.",
+  "category": "组件实现",
+  "combine_role": "表情插画素材",
+  "borrow": "reference",
+  "pick": false,
+  "one_liner_zh": "Fluent 表情四套风格；仅儿童/社交等产品作插画主体，不作 UI 图标。",
+  "how_to_combine": "同一页风格统一；绝不放进标题或功能图标位（见 cp.emoji-heading）。",
+  "avoid_when": [
+   "emoji 当功能图标",
+   "标题/按钮堆表情装饰"
+  ],
+  "tags": [
+   "emoji",
+   "illustration",
+   "reference"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-guillermolg00-morphicons",
+  "name": "morphicons",
+  "repo_url": "https://github.com/guillermolg00/morphicons",
+  "stars_snapshot": 3353,
+  "pushed_at": "2026-12-27T06:03:07+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "Spring morph between any stroke/fill SVG icons; ~7KB gzip, framework-agnostic.",
+  "category": "组件实现",
+  "combine_role": "图标状态弹簧形变",
+  "borrow": "direct-dep",
+  "pick": true,
+  "one_liner_zh": "图标状态弹簧形变（菜单↔关闭等）；接入须 reducedMotion=\"user\"。",
+  "how_to_combine": "显式设置 reducedMotion=\"user\"；可用 progress 接到单时钟 renderAt。弹簧只给小图标，阻尼勿过低。",
+  "avoid_when": [
+   "未设 reducedMotion=user",
+   "大面积装饰图标弹跳",
+   "阻尼过低导致果冻感"
+  ],
+  "tags": [
+   "icons",
+   "motion",
+   "a11y"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-mengto-threeui",
+  "name": "threeui",
+  "repo_url": "https://github.com/MengTo/threeui",
+  "stars_snapshot": 7970,
+  "pushed_at": "2026-11-17T19:42:22+08:00",
+  "license": "MIT",
+  "language": "JavaScript",
+  "api_description": "ThreeUI Community: Fifty Three.js components, heroes, backgrounds, buttons, templates.",
+  "category": "组件实现",
+  "combine_role": "Three.js Hero/场景参考",
+  "borrow": "reference",
+  "pick": true,
+  "one_liner_zh": "Three.js Hero/背景/落地页模板参考；远程 CDN 资源不在 MIT 内，离线须本地化。",
+  "how_to_combine": "只借思路与可复制结构；离线交付替换或本地化远程图片/视频并确认来源。背景循环须可停、离屏停、reduced-motion 静帧。",
+  "avoid_when": [
+   "未本地化远程资源就做离线交付",
+   "无意义常驻装饰循环",
+   "粒子泛滥的背景"
+  ],
+  "tags": [
+   "threejs",
+   "hero",
+   "3d"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-viettranx-3dviz-pro-max",
+  "name": "3dviz-pro-max",
+  "repo_url": "https://github.com/viettranx/3dviz-pro-max",
+  "stars_snapshot": 1964,
+  "pushed_at": "2026-09-11T09:01:12+08:00",
+  "license": "MIT",
+  "language": "Markdown",
+  "api_description": "3D visualization agent skill: subject clarity, lighting judgment, play controls.",
+  "category": "设计系统与选型",
+  "combine_role": "3D 质量检查点",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "3D 主体轮廓、打光方向、播放控制与跟随标注的判断清单。",
+  "how_to_combine": "改写后补 capabilities/motion-and-3d.md §6；不吸收其配方库全文。",
+  "avoid_when": [
+   "黑底小发光体+粒子+角落编号的生成味构图"
+  ],
+  "tags": [
+   "3d",
+   "visualization",
+   "methodology"
+  ]
+ },
+ {
+  "found_via": "https://x.com/Diko6677/status/2138208001563529237",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / skill 文件；未安装运行，功能未实测。",
+  "id": "mano-parthjadhav-app-store-screenshots",
+  "name": "app-store-screenshots",
+  "repo_url": "https://github.com/ParthJadhav/app-store-screenshots",
+  "stars_snapshot": 8462,
+  "pushed_at": "2026-12-30T13:28:58+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "App Store screenshot skill and editor with copy rules and visual principles.",
+  "category": "设计系统与选型",
+  "combine_role": "商店图/宣传图窄场景",
+  "borrow": "reference",
+  "pick": false,
+  "one_liner_zh": "应用商店截图：每张只卖一个想法、缩略图可读、叙事顺序。",
+  "how_to_combine": "仅用户要商店图/宣传图时参考；不照搬「标题挑一词换色」与装饰点缀常态。",
+  "avoid_when": [
+   "普通落地页套商店图模板",
+   "把装饰点缀当默认"
+  ],
+  "tags": [
+   "screenshots",
+   "marketing",
+   "narrow"
+  ]
  }
 ]

@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.3.7 — 2026-12-31
+- 吸收 [Diko6677 20 仓设计工作室清单](https://x.com/Diko6677/status/2138208001563529237)：目录新增 17 条方案（UI Layouts / SmoothUI / canvas-ui 仅参考 / motion-skills / scroll-craft / animate / 字体候选 / Flexoki / Spectral.js / Morphicons / ThreeUI / 3dviz-pro-max 等）；排除 Superdesign、CozyClay、FigmaToCode。
+- 方法论扩展（原创改写）：滚动叙事 §5b（`interactive-ui` + `showcase`）、单项目动效语言（`motion-craft` §9）、3D 检查点与「幻灯片/生成味」处方（`motion-and-3d`）、字体与 Flexoki/Spectral 候选提示（`catalog` + design-spec lite）。不新增 capability / lint；不动 0b 五轴与 `theme.py`；不引入 AGPL/GPL/Commons Clause 代码、不分发字体。
+- 来源：`cases/sources/2026-12-31_diko6677_20-repos-design-studio.md`；`mechanism-sources` / `catalog` 同步。
+
 ## 0.3.6 — 2026-12-28
 - 网页设计能力增强（参考帖 10 仓精华，原创重写）：三层去 AI 味（概念→结构→视觉）+ 过度纠正型；生成前五轴简报；布局节奏与 `overflow-x: clip`；落地页任务解剖、运营仪表盘默认值、品牌事实协议、AI 产品组件放置；表单校验时机与 100ms 反馈；动效频率门禁 / scale(0) / hover 门控 / Lead·Support 编排；评审双评估隔离、截图有效性、核对轮、认知负荷与人格走查。
 - 新参考：`references/{anti-slop-layers,layout-rhythm,landing-anatomy,dashboard-operate,brand-site,ai-product-components,motion-craft}.md`；同步 `visual-design` / `ui-review` / `interaction` / `design-spec` / `motion-and-3d`。

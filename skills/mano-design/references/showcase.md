@@ -42,3 +42,11 @@
 | 可 seek 导出、合集网格、清晰度 | `references/motion-render.md` |
 | 自然语言长片成视频 | `mano-code2motion` |
 | 浏览器与抽帧验收 | `references/interactive-verify.md` |
+
+## 5 滚动叙事与讲解 Hero（补充）
+
+与 `interactive-ui.md` §5b 对齐。活页 / 落地叙事交付时：
+
+- 首屏仍服从 Hero 预算（品牌、一句主张、短支撑、一组 CTA、一个主视觉）；指标条、日程、地址块不进首屏。
+- 讲解型循环动效保持**无缝连续**，不提供暂停/重播控件；`reduced-motion` 下给静止可读帧。
+- 验收至少覆盖：滚动 0% / 高峰前 / 高峰 / 结尾、移动端首屏与高峰、降动态——共 ≥6 张有意义截图，避免只截顶部。
