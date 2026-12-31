@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.3.9 — 2026-12-31
+- AI Wiki + 意图索引 + 统一审美收敛：`SKILL.md` 瘦身为 Step0 四分流 + 7 类意图路由（约 11.5 KB → ~4.2 KB）；新增 `capabilities/aesthetic-system.md`（五大支柱、Generate-First、R1–R4×模式权限、循环三分法、材质路由器）与 `references/mobile-style-dna.md`（8 骨架 × 5 维 DNA）。
+- 消解 C1–C7：默认直出简报；动效循环三分法；材质按模式权限；动效参数 SSOT；明暗双模按模式；移动骨架补齐；`mechanism-sources.md` 标冷归档并移出热路径。
+- 目录 +2：`komako-workshop/stringers`、`hemoouren/Mose`（59 → 61）；来源 `cases/sources/2026-12-31_leviwoyun_stringers-and-mose.md`。保留 unslop CC BY 4.0 署名。不改 lint/eval 数据结构。
+
 ## 0.3.8 — 2026-12-31
 - 吸收 [double_burger_2 的 17 仓清单](https://x.com/double_burger_2/status/2127367679514394754)：目录新增 10 条（Tailwind、Lucide、Motion、Magic UI、Floating UI、Sonner、dnd-kit、Recharts、Storybook、Penpot）；已有 7 仓不重复。
 - 验收底线（原创精炼）：组件多状态隔离矩阵；浮层视口翻转/位移 + 非阻塞 Toast 克制 → `interactive-ui` §7 / `interactive-verify`。不新增 lint / capability；不动 `theme.py` 与 0b 五轴。

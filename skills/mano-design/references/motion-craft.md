@@ -1,7 +1,7 @@
 # 动效打磨（参数级）
 
 > 吸收 emilkowalski/skills 与 impeccable animate；与 `rules/interaction.md`、`capabilities/motion-and-3d.md` §5、`interactive-ui.md` 演示节拍对齐。冲突处注明适用范围。
-> 与 mano-design「无空转循环」一致：不加常驻装饰循环，也不加闲置时反复吸引注意的循环。
+> UI 动效参数 SSOT（可 lint 底线见 `rules/interaction.md`）。循环三分法见 `capabilities/aesthetic-system.md`：禁闲置装饰空转；讲解 Hero 无缝循环；内容轮播须暂停控制。
 
 ## 1. 频率门禁（先判断该不该动）
 | 频率 | 决定 |

@@ -1,6 +1,6 @@
 # Mano-Design｜视觉 + 交互体验把关
 解决「AI 生成的 UI 不好看、没创意、交互不友好」，适用于任何页面类型。三层：
-- **视觉与创意**：原型识别（17 类）→ 逐区块对标主流基准（65 条种子 + 现找现核实流程）→ DESIGN.md-lite 风格规格 → 按行业/受众自动选主题（8 套，明暗均实测 AA；中国传统材质另有 16 套传统色面积比；叙事页另有 10 套深时四色竖向渐变；海洋和潜水另有 10 套深潜四色竖向渐变；液态玻璃另有 10 套单色五阶）→ 领域签名可视化/交互（51 个模式）→ 截图联系表 + 苛刻评审先修 3 个 → 0—10 视觉评分 ≥8 门禁。机制出处见 `capabilities/mechanism-sources.md`。网页设计另有五轴具体化简报、概念→结构→视觉去 AI 味、布局节奏，以及落地页、仪表盘、品牌官网、AI 产品组件的分场景规范。
+- **视觉与创意**：`SKILL.md` 意图路由按需加载；统一审美见 `capabilities/aesthetic-system.md`（Generate-First、R×模式权限、循环三分法）。原型识别（17 类）→ 基准 → DESIGN.md-lite → 主题/材质路由器 → 签名 → 评审 → 视觉 ≥8。移动骨架见 `references/mobile-style-dna.md`。机制溯源冷归档：`capabilities/mechanism-sources.md`（日常勿载）。
 - **交互正确性**：规则 + 静态检查器 + 浏览器检查（多路由、等待真实内容）+ LLM 评审清单 + 自测用例 + RSI 回路。交互规范含表单校验时机、焦点/返回/撤销与 100ms 反馈；评审含证据有效性、独立评审与修复后核对。
 - **交互动效与展示**：UI 动效频率门禁、缓动曲线与编排角色；概念简报与 Swap/Freeze/Set、静止界面起点、完整状态故事、单时钟 `renderAt`、Showcase 首帧与跨场景连接、离线浏览器与抽帧验收（`capabilities/interactive-ui.md` + `references/`）。
 纯 Markdown + JSON + Python 标准库；Playwright 可选。
@@ -10,7 +10,7 @@
 |---|---|
 | `SKILL.md` | 入口与路由 |
 | `rules/` | `rules.json`（全部规则，唯一真源）、组件选型、交互、配色、中文文案、词汇表、资源卫生 |
-| `capabilities/` | **视觉设计主流程** `visual-design.md`、**交互界面优化** `interactive-ui.md`、动效判断 `motion-and-3d.md`、机制出处 `mechanism-sources.md`、基准发现 `benchmark-discovery.md`、生成前组件决策、评审流程、开源方案组合 |
+| `capabilities/` | **审美宪章** `aesthetic-system.md`、**视觉主流程** `visual-design.md`、**交互界面** `interactive-ui.md`、动效判断 `motion-and-3d.md`、冷归档溯源 `mechanism-sources.md`、基准发现、生成前组件决策、评审、开源组合 |
 | `references/` | 网页设计：去 AI 味三层、布局节奏、落地页解剖、仪表盘、品牌官网、AI 产品组件、动效打磨；交互动效稠密表：静止界面起点、状态故事、编排与 renderAt、Showcase 构图、验收排障；以及动效库索引 `motion-libraries.json` |
 | `visual/` | 原型 `archetypes.json`、基准 `benchmarks.json`、签名创意 `creative-patterns.json`、主题 `themes.json`、传统色 `chinese-palettes.json`、深时 `deeptime-palettes.json`、深潜 `ocean-palettes.json`、液态玻璃 `liquid-glass.json`、视觉评分 `rubric.md`、风格规格模板、自测样例 `examples/` |
 | `cases/` | 开源方案目录 `cases.json` + schema + 来源帖 `sources/` |

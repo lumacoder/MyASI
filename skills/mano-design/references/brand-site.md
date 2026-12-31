@@ -28,11 +28,12 @@ R1 做好胜过 R4 做坏；但给音乐节选 R1 是错答案。强度写入 `d
 surface / chroma / type / density / radius / imagery / layout / motion / controls。
 原则：向市场靠拢，与本 skill 惯性拉开。一种风格类型本身不是 slop，它未经处理的默认版本才是。
 
-## 5. 品牌站流程要点
-- 只问一次（素材、受众、唯一动作、语气极端值）；「clean and modern」不算语气。
+## 5. 品牌站流程要点（Generate-First）
+- **默认直出**：从需求与已给素材推断受众、唯一动作、语气极端值并生成；交付声明默认。「clean and modern」不算语气。
+- **仅当**缺真实 Logo / 色值 / 署名评价 / 价格法务等不可猜事实时提问，或标「待确认」；事实永不捏造（见 §1）。
 - 先列素材清单（真实 / 图片 / 缺失的证明），形状跟着素材走。
 - 签名 = 访客会记住的那一件事，放在首屏。
-- 任务解剖见 `landing-anatomy.md`；节奏见 `layout-rhythm.md`。
+- 任务解剖见 `landing-anatomy.md`；节奏见 `layout-rhythm.md`；权限矩阵见 `aesthetic-system.md`。
 - 自审：说不出只有这个品牌才有的想法时，换方向。
 
 ## 6. 布局底线

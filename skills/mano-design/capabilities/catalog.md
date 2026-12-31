@@ -24,6 +24,8 @@
 ## 其余参考
 vercel-labs/agent-skills（web-design-guidelines）、anthropics/skills（frontend-design）、GoogleChrome/lighthouse、microsoft/playwright-mcp、style-dictionary、IIGROUP/WebRISE（交互契约图）、memi-design/memi（设计 CI）、EliaAlberti/ux-audit-skill（Nielsen 0—4）、nexu-io/open-design、alchaincyf/huashu-design（中文、偏好沉淀）、google-labs-code/stitch-skills、LottieFiles/motion-design-skill、guanmo-ai/design-style（中文风格库，无 license）、dominikmartn/nothing-design-skill。
 
+审美 Wiki 补充（2026-12-31，详见 `cases/sources/2026-12-31_leviwoyun_stringers-and-mose.md`）：Stringers（8 骨架 × Visual-DNA，索引先行；过滤 ASO/付费墙/10 选 1）；Mose（交互 Web Components；Shadow DOM 桥接 + NOTICES 媒体约束）。宪章见 `aesthetic-system.md`。
+
 UI 工程栈补充（2026-12-31，详见 `cases/sources/2026-12-31_double-burger-2_17-repos-ui-studio.md`）：Tailwind、Lucide（功能图标）、Motion（弹簧/布局过渡）、Floating UI + Sonner（浮层防裁切与轻提示）、dnd-kit、Recharts、Storybook（多状态隔离验收思路）、Penpot（MPL，仅 reference / tokens）。Magic UI 仅签名展示且警惕光束/发光/跑马灯堆砌。
 
 设计工作室补充（2026-12-31，详见 `cases/sources/2026-12-31_diko6677_20-repos-design-studio.md`）：

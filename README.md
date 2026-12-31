@@ -63,7 +63,7 @@ npx skills add lumacoder/myasi --skill mano-asi -g -a codex -y   # Vercel Skills
 | Skill | 别名 | 版本 | 大小 | 核心能力与定位 | 入口 |
 |---|---|---|---|---|---|
 | **`mano-asi`** | `devasi` | `0.2.0` | 212 KB | **全栈研发 & 网页审美工程师**：317 站实测网页审美规范、单一 `rAF` 滚动模式、60 条案例库与 Playwright 全轨迹验屏 `scrollshot.mjs` | [SKILL.md](skills/mano-asi/SKILL.md) |
-| **`mano-design`** | — | `0.3.8` | 667 KB | **UI 视觉 + 交互 + 动效三门禁**：17 类原型、51 个签名、三层去 AI 味与分场景网页规范、`ui_lint` / 视觉 ≥8，以及 Swap/Freeze/Set、单时钟 `renderAt`、Showcase 构图与抽帧验收 | [SKILL.md](skills/mano-design/SKILL.md) |
+| **`mano-design`** | — | `0.3.9` | 667 KB | **UI 视觉 + 交互 + 动效三门禁**：意图路由 Wiki、统一审美宪章、17 类原型、51 个签名、Generate-First、`ui_lint` / 视觉 ≥8，以及 Swap/Freeze/Set、单时钟 `renderAt`、Showcase 构图与抽帧验收 | [SKILL.md](skills/mano-design/SKILL.md) |
 | **`mano-code2motion`** | — | `0.5.0` | 395 KB | **代码创作动画与视频**：时间总谱先行、导演简报、18 仓库机制精华、设计帧对照与三门独立像素审阅 | [SKILL.md](skills/mano-code2motion/SKILL.md) |
 | **`mano-3dmodel-gen`** | — | `0.3.0` | 21 KB | **Web 3D 玩具比例工作流**：场景简报 → Three.js / WebGL2 纯函数时间轴 `render(t)` 与 1:1 像素/穿模审核门禁 | [SKILL.md](skills/mano-3dmodel-gen/SKILL.md) |
 | **`mano-douyin-cuts`** | `douyin-cuts` | `0.5.0` | 55 KB | **场景无关的短视频爆款规则**：必备因素、诊断改进、标题与封面 12 法，加上 36 种剪法与 10 种开头句式；五步过故事，对照爆款拆结构并复刻 | [SKILL.md](skills/mano-douyin-cuts/SKILL.md) |

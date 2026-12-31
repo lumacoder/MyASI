@@ -38,15 +38,11 @@
 - **转场依据**：同一时空连续用硬切或匹配剪辑；时间流逝用溶解/淡；风格化转场（墨晕、擦除）要与画风同源，且颜色不能脏（检查中间帧是否发灰）。
 - **画幅填满**：主体在画面里太小，动作再好也看不见；先保证构图，再加运动。
 
-## 5. UI 动效（与 `rules/interaction.md` 一致；参数级见 `references/motion-craft.md`）
-- 动效回答"刚才发生了什么、东西去哪了"：元素从哪来回哪去，保持空间连续。先过频率门禁：高频/键盘触发不做动画；说不出 Feedback / Spatial / State / … 目的就不做。
-- 时长：微交互 150–200ms，面板 200–300ms，页面转场 ≤ 400ms。进场用 ease-out（如 `cubic-bezier(0.23, 1, 0.32, 1)`），不用 ease-in，也不要全局一条曲线。产品 UI 以 `transform` / `opacity` 为主；`clip-path` 与短 blur 为记录在案的例外。
-- **不从 `scale(0)` 起步**（用 0.9–0.97）；弹层 `transform-origin` 锚定触发器；可中断；hover 位移放在 `@media (hover: hover) and (pointer: fine)`；hover 不移动元素自身。
-- 编排角色 Lead / Support / Decoration / Static；产品列表错峰 30–80ms、总计 < 约 300ms、≤ 8 项；高频/键盘不错峰。
-- 同一文档里的状态切换用 View Transitions，让旧状态和新状态自己接上。跟滚动走的画面用 `animation-timeline`，不写滚动监听。工具、新闻、数据、侧栏保持原生滚动。
-- 没有空转：不把按钮、图标、背景做成一直呼吸或浮动的循环。智能辅助只在听、想、答时动，答完就停。一区最多一个吸睛动效。
-- `prefers-reduced-motion: reduce`：去掉位移和缩放，改为 ≤ 200ms 淡入，自动播放停止。标题在静止时必须可读，不能停在 `opacity: 0`。
-- **交互小组件、产品演示、Showcase / 可导出 HTML**：概念检验、完整状态故事、演示节拍、单时钟 `renderAt`、首帧构图与抽帧验收见 `capabilities/interactive-ui.md`（稠密表在 `references/motion-render.md` 等）。产品按钮过渡仍用本节时长，勿被演示节拍表拉长。
+## 5. UI 动效（SSOT 指针，避免与 motion-craft 重复抄写）
+产品 UI 时长、频率门禁、`scale(0)`、hover 门控、错峰、reduced-motion → **只读** `rules/interaction.md` + `references/motion-craft.md`。  
+循环三分法与一区一吸睛 → `capabilities/aesthetic-system.md`。  
+Showcase / 单时钟 `renderAt` / 状态故事 → `capabilities/interactive-ui.md` + `references/motion-render.md`。  
+本节以下专注**角色、镜头、轻量 3D**判断；勿把演示节拍套到产品按钮过渡。
 
 ## 6. 轻量 3D 的判断点
 - **主体轮廓**：单帧剪影能读出是什么；主体占画幅足够大，不要漂在大片空黑里的小发光体。

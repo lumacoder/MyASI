@@ -1714,5 +1714,70 @@
    "prototype",
    "mpl"
   ]
+ },
+ {
+  "found_via": "https://x.com/leviwoyun/status/2136301718984143132",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / NOTICES；未安装运行，功能未实测。",
+  "id": "mano-komako-workshop-stringers",
+  "name": "stringers",
+  "repo_url": "https://github.com/komako-workshop/stringers",
+  "stars_snapshot": 2671,
+  "pushed_at": "2026-12-31T16:12:00+08:00",
+  "license": "MIT",
+  "language": "Markdown",
+  "api_description": "Agent skill and Visual-DNA style index for App UI: layout skeletons and craft floor.",
+  "category": "设计系统与选型",
+  "combine_role": "移动布局骨架与 Visual-DNA 索引思路",
+  "borrow": "pattern",
+  "pick": true,
+  "one_liner_zh": "结构优先的 8 骨架 × Visual-DNA 索引；按需查表，不把数百套风格塞进上下文。",
+  "how_to_combine": "改写后写入 references/mobile-style-dna.md 与审美宪章 Step0；不复制 452 套原文；不吸收 ASO/付费墙/10 选 1 阻塞访谈。",
+  "avoid_when": [
+   "把数百套风格全文灌进上下文",
+   "引入 ASO/付费墙/广告增长线",
+   "阻塞式 10 选 1 等用户点选",
+   "未点名时默认 neon-glow 材质"
+  ],
+  "tags": [
+   "mobile",
+   "visual-dna",
+   "skeleton",
+   "methodology"
+  ]
+ },
+ {
+  "found_via": "https://x.com/leviwoyun/status/2136301718984143132",
+  "snapshot_date": "2026-12-31",
+  "snapshot_timezone": "Asia/Shanghai",
+  "verified": true,
+  "verification_scope": "仅核实 GitHub API 仓库元数据（stars/license/pushed_at）与 README / LICENSE / NOTICES；未安装运行，功能未实测。",
+  "id": "mano-hemoouren-mose",
+  "name": "Mose",
+  "repo_url": "https://github.com/hemoouren/Mose",
+  "stars_snapshot": 29,
+  "pushed_at": "2026-12-31T15:44:00+08:00",
+  "license": "MIT",
+  "language": "TypeScript",
+  "api_description": "Designer-tuned interactive Web Components with Shadow DOM, React adapters, and MCP access.",
+  "category": "组件实现",
+  "combine_role": "高质感交互小组件候选",
+  "borrow": "direct-dep",
+  "pick": false,
+  "one_liner_zh": "手调交互 Web Components；Shadow DOM 需桥接宿主 token；第三方媒体见 NOTICES.txt。",
+  "how_to_combine": "一页最多一个签名组件；须桥接 CSS 变量；遵守 reduced-motion 与循环三分法。不照搬 NOTICES 中第三方媒体素材。",
+  "avoid_when": [
+   "多组件堆叠炫技",
+   "未桥接宿主 token 导致样式断裂",
+   "再分发 NOTICES.txt 约束的第三方媒体"
+  ],
+  "tags": [
+   "web-components",
+   "motion",
+   "shadow-dom",
+   "caution"
+  ]
  }
 ]
