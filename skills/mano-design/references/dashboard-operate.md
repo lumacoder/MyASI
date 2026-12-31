@@ -1,6 +1,7 @@
 # 运营仪表盘与表单表格默认值
 
-> 吸收 no-slop-ui 运营界面克制默认值与禁用模式、design-anti-slop 的 S7–S9；不吸收其紫粉调色板，不把「禁用一切 transform」写成硬规则。挂到 `admin-dashboard` 及 Operate 模式。
+> 吸收 no-slop-ui 运营界面克制默认值与禁用模式、design-anti-slop 的 S7–S9；不吸收其紫粉调色板，不把「禁用一切 transform」写成硬规则。挂到 `admin-dashboard` 及 Operate 模式。  
+> **通用对标与验收**（基准、桌面/手机截图有效性、独立评审、`ui_lint` + `visual_score` ≥8）一律执行 `capabilities/aesthetic-system.md` §6，本页只补 Operate 默认值。
 
 ## 1. 动手前
 - 先找相邻页面、产品 token、组件、交互模式和真实数据并复用。

@@ -62,3 +62,14 @@
 | 移动 App / H5 多风格探索 | 8 骨架 × 5 维 DNA | `references/mobile-style-dna.md` |
 
 同一页只走一行路由。组件默认：项目设计系统 > shadcn/Radix + lucide；Toast→Sonner 思路；浮层→Floating UI 思路。
+
+## 6. 通用交付与验收（所有新做 / 重做默认执行）
+
+无论意图路由是否加载 `visual-design.md`（含 SaaS/后台、移动 App/H5），交付前必须走完：
+
+1. **主流产品对标**：`archetype.py` → 主/次原型；用 `archetypes.json` 的 `seed_benchmarks`，不够则按 `benchmark-discovery.md` 现找现核实；**逐区块**写「借什么」，不抄代码/文案/签名特效。说不出对标谁，不能自称 ≥8。
+2. **真实渲染取证**：`visual_capture.py`（桌面 + 手机宽度；Operate/SaaS 另含暗色）→ 先核截图有效（无黑屏空白、内容与文件名相符）。无效 → `recapture`，停止评审。
+3. **独立视觉评审**：新会话按 `review.md` / `ui-review.md` 苛刻评审 → 先修最严重 3 个 → 只重拍受影响视图 → 核对轮（`resolved` / `partial` / `unresolved`；未 resolve 不 ship）。评审者不看 lint 结果再独立判断。
+4. **门禁**：`ui_lint.py` 无 critical/major；按 `visual/rubric.md` 写分 → `visual_score.py` **加权 ≥8**（单维 ≥6、≥8 维须与基准 par/above、有截图；自评 −0.5）。两轮仍 <8：如实报差距，不虚报。
+
+场景细则（落地页解剖、仪表盘默认值、移动骨架等）仍按意图表另载；本节省略的流程细节见 `visual-design.md` ①–⑤、⑧–⑪。
